@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="canonical" href="https://yzeupdates.lat" />
+    <meta charset="UTF-8">
+    <!-- Add this to your <head> section -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YzeUpdates - Stay Updated, Stay Ahead</title>
+    <meta name="description" content="YzeUpdates - Stay Updated, Stay Ahead">
+    <meta name="keywords" content="YzeUpdates, yzeupdates, yze updates, yze updates lat, technology, AI, cybersecurity, money making, gadgets, blog">
+    <meta name="author" content="YzeUpdates">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="YzeUpdates - Stay Updated, Stay Ahead">
+    <meta property="og:description" content="YzeUpdates - Stay Updated, Stay Ahead">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="yzeupdates.lat">
+    <meta property="og:image" content="https://yzeupdates.lat/yze.jpg">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947"
+     crossorigin="anonymous"></script>
+   <style>
+/* Custom Styles */
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-roboto { font-family: 'Roboto', sans-serif; }
+.prose { max-width: none; }
+.prose p { margin-bottom: 1rem; line-height: 1.7; }
+.prose ul { margin-bottom: 1rem; padding-left: 1.5rem; }
+.prose li { margin-bottom: 0.5rem; }
+.prose h2 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2rem; color: #1f2937; }
+.prose h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; margin-top: 1.5rem; color: #374151; }
+.prose strong { font-weight: 600; }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.mobile-menu.active {
+    max-height: 300px;
+}
+
+/* Hover Effects */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Loading Animation */
+.loading-spinner {
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Subscription Form Styles */
+.subscription-form {
+    transition: all 0.3s ease;
+}
+
+.subscription-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.subscription-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 15px;
+    animation: fadeIn 0.6s ease-out;
+}
+</style>
+</head>
+<body class="bg-gray-50">
+    
+<nav class="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-white font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-4">
+                    <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+                    <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Articles</a>
+                    <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+                <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    
+    <main>
+        
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-700 text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 font-inter">
+                    Stay Updated, Stay Ahead
+                </h1>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-roboto">
+                    Get the latest updates on earning money, technology, AI, and essential tools to enhance your life
+                </p>
+                <a href="articles.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 inline-block">
+                    Explore Articles
+                </a>
+            </div>
+        </div>
+
+        <!-- Featured Articles -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 font-inter">
+                Featured Articles
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Article 1: Free Website Builder -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover article-card" 
+     data-category="ai-technology" 
+     data-title="Create Free Business Website with AI - No Domain or Hosting Needed" 
+     data-excerpt="Learn how to create a professional website for any business in minutes using AI tools"
+     data-keywords="free website, AI website builder, no domain, no hosting, business website, mobirise">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE1O1MLTtp5-5z_LRYtAQt5PGq3Qesar90Xg&s" 
+         alt="Free AI Website Builder" 
+         class="w-full h-48 object-cover" />
+    <div class="p-6">
+        <div class="text-sm bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-3 py-1 rounded-full inline-block font-semibold mb-2">
+            AI & Technology
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-gray-800 font-inter">
+            <a href="article-create-free-business-website-with-ai-no-domain-or-hosting-needed.html" class="hover:text-blue-600 transition-colors">
+                Create Free Business Website with AI
+            </a>
+        </h3>
+        <p class="text-gray-600 mb-4 font-roboto">
+            Learn how to create a professional website for any business in minutes using AI tools - no domain or hosting needed!
+        </p>
+        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+            <span>YzeUpdates</span>
+            <span>08/07/2025</span>
+        </div>
+        <div class="flex justify-between items-center">
+            <div class="star-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="rating">4.7</span>
+            </div>
+            <a href="article-create-free-business-website-with-ai-no-domain-or-hosting-needed.html" class="text-blue-600 hover:text-blue-800 font-medium group">
+                Read More <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Article 2: ATM Card Security -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover article-card" 
+     data-category="hacking-tools" 
+     data-title="How Thieves Can Drain Your Account Using Just Your Card Details" 
+     data-excerpt="Discover how criminals can steal your money with just your card details and no OTP authentication"
+     data-keywords="ATM card security, card fraud, online theft, protect ATM card">
+    <img src="https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" 
+         alt="ATM Card Security" 
+         class="w-full h-48 object-cover" />
+    <div class="p-6">
+        <div class="text-sm bg-gradient-to-r from-red-600 to-orange-500 text-white px-3 py-1 rounded-full inline-block font-semibold mb-2">
+            Hacking Tools
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-gray-800 font-inter">
+            <a href="article-how-thieves-can-drain-your-account-using-just-your-card-details.html" class="hover:text-blue-600 transition-colors">
+                How Thieves Can Drain Your Account Using Just Your Card Details
+            </a>
+        </h3>
+        <p class="text-gray-600 mb-4 font-roboto">
+            Discover how criminals can steal your money with just your card details and no OTP authentication required.
+        </p>
+        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+            <span>YzeUpdates</span>
+            <span>08/06/2025</span>
+        </div>
+        <div class="flex justify-between items-center">
+            <div class="star-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="rating">5.0</span>
+            </div>
+            <a href="article-how-thieves-can-drain-your-account-using-just-your-card-details.html" class="text-blue-600 hover:text-blue-800 font-medium group">
+                Read More <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Article 3: Hashtag Strategy -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover article-card" 
+     data-category="technology" 
+     data-title="Why I Don't Use Hashtags on My Videos" 
+     data-excerpt="Discover how banned hashtags can silently hurt your video performance without you realizing"
+     data-keywords="banned hashtags, hashtag strategy, social media algorithm">
+    <img src="https://www.socialpilot.co/wp-content/uploads/2021/09/your-ready-reckoner-on-How-to-Add-Hashtags-to-YouTube-Videos.jpg" 
+         alt="Video Hashtag Strategy" 
+         class="w-full h-48 object-cover" />
+    <div class="p-6">
+        <div class="text-sm bg-gradient-to-r from-purple-600 to-pink-600 text-white px-3 py-1 rounded-full inline-block font-semibold mb-2">
+            Technology
+        </div>
+        <h3 class="text-xl font-bold mb-3 text-gray-800 font-inter">
+            <a href="article-why-i-dont-use-hashtags-on-my-videos.html" class="hover:text-blue-600 transition-colors">
+                Why I Don't Use Hashtags on My Videos
+            </a>
+        </h3>
+        <p class="text-gray-600 mb-4 font-roboto">
+            Discover how banned hashtags can silently hurt your video performance without you realizing.
+        </p>
+        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+            <span>YzeUpdates</span>
+            <span>08/05/2025</span>
+        </div>
+        <div class="flex justify-between items-center">
+            <div class="star-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span class="rating">5.0</span>
+            </div>
+            <a href="article-why-i-don-t-use-hashtags-on-my-videos.html" class="text-blue-600 hover:text-blue-800 font-medium group">
+                Read More <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+                
+    
+                
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="bg-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 font-inter">
+                    Explore Categories
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="articles.html#money-making" class="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-6 rounded-lg text-center hover:from-blue-600 hover:to-purple-700 transition-all duration-300 block">
+                        <h3 class="text-lg font-semibold font-inter">Money Making</h3>
+                        <p class="text-sm mt-2 opacity-90"></p>
+                    </a>
+                    <a href="articles.html#hacking-tools" class="bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-lg text-center hover:from-green-600 hover:to-teal-700 transition-all duration-300 block">
+                        <h3 class="text-lg font-semibold font-inter">Hacking Tools</h3>
+                        <p class="text-sm mt-2 opacity-90"></p>
+                    </a>
+                    <a href="articles.html#ai-technology" class="bg-gradient-to-br from-purple-500 to-pink-600 text-white p-6 rounded-lg text-center hover:from-purple-600 hover:to-pink-700 transition-all duration-300 block">
+                        <h3 class="text-lg font-semibold font-inter">AI & Technology</h3>
+                        <p class="text-sm mt-2 opacity-90"></p>
+                    </a>
+                    <a href="articles.html#technology" class="bg-gradient-to-br from-orange-500 to-red-600 text-white p-6 rounded-lg text-center hover:from-orange-600 hover:to-red-700 transition-all duration-300 block">
+                        <h3 class="text-lg font-semibold font-inter">Technology</h3>
+                        <p class="text-sm mt-2 opacity-90"></p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <div class="bg-gray-100 py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-gray-800 font-inter">Stay Updated</h2>
+                <p class="text-lg text-gray-600 mb-8 font-roboto">Get the latest articles delivered to your inbox</p>
+                
+                <div id="subscription-form-container" class="max-w-md mx-auto">
+                    <form id="subscription-form" class="flex">
+                        <input type="email" id="subscriber-email" placeholder="Enter your email" required 
+                               class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-r-lg hover:bg-blue-700 transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div id="subscription-message" class="mt-4"></div>
+                </div>
+                
+                <p class="text-sm text-gray-500 mt-4">No spam. Unsubscribe at any time.</p>
+            </div>
+        </div>
+      
+    </main>
+    
+    
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </h3>
+                <p class="text-gray-400 font-roboto">
+                    Your source for the latest updates on technology, AI, cybersecurity, and earning opportunities.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                    <li><a href="articles.html" class="text-gray-400 hover:text-white transition-colors">Articles</a></li>
+                    <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="privacy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2">
+                    <li><a href="articles.html#money-making" class="text-gray-400 hover:text-white transition-colors">Money Making</a></li>
+                    <li><a href="articles.html#hacking-tools" class="text-gray-400 hover:text-white transition-colors">Hacking Tools</a></li>
+                    <li><a href="articles.html#ai-technology" class="text-gray-400 hover:text-white transition-colors">AI & Technology</a></li>
+                    <li><a href="articles.html#technology" class="text-gray-400 hover:text-white transition-colors">Technology</a></li>
+                    <li><a href="articles.html#digital-tools" class="text-gray-400 hover:text-white transition-colors">Digital Tools</a></li>
+                    <li><a href="articles.html#scam-alert" class="text-gray-400 hover:text-white transition-colors">Scam Alert</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="https://x.com/oisreal80231?s=21" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://youtube.com/@yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-youtube "></i>
+                    </a>
+                    <a href="https://www.instagram.com/yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+            <p class="text-gray-400 font-roboto">
+                © <script>document.write(new Date().getFullYear())</script> YzeUpdates. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+    
+    <script>
+// Firebase configuration - MUST MATCH YOUR PROJECT
+const firebaseConfig = {
+    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    authDomain: "comment-4e9fa.firebaseapp.com",
+    databaseURL: "https://comment-4e9fa-default-rtdb.firebaseio.com",
+    projectId: "comment-4e9fa",
+    storageBucket: "comment-4e9fa.appspot.com",
+    messagingSenderId: "831081959449",
+    appId: "1:831081959449:web:22f657b7dc6025cb301a88",
+    measurementId: "G-0QMYPPKMBD"
+};
+
+// Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const subscribersRef = database.ref('subscribers');
+
+// Common JavaScript functions
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('active');
+}
+
+// Subscription form handling
+document.getElementById('subscription-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    const emailInput = document.getElementById('subscriber-email');
+    const email = emailInput.value.trim();
+    const messageContainer = document.getElementById('subscription-message');
+    
+    // Validate email
+    if (!isValidEmail(email)) {
+        showMessage('Please enter a valid email address.', 'error');
+        return;
+    }
+    
+    // Check if email already exists
+    subscribersRef.orderByChild('email').equalTo(email).once('value')
+        .then(snapshot => {
+            if (snapshot.exists()) {
+                showMessage('This email is already subscribed!', 'error');
+            } else {
+                // Add new subscriber
+                const newSubscriber = {
+                    email: email,
+                    subscribedAt: Date.now(),
+                    active: true
+                };
+                
+                subscribersRef.push(newSubscriber)
+                    .then(() => {
+                        showMessage('Success! You\'ve been subscribed to our updates.', 'success');
+                        emailInput.value = '';
+                    })
+                    .catch(error => {
+                        console.error('Error adding subscriber:', error);
+                        showMessage('Sorry, there was an error. Please try again.', 'error');
+                    });
+            }
+        })
+        .catch(error => {
+            console.error('Error checking subscriber:', error);
+            showMessage('Sorry, there was an error. Please try again.', 'error');
+        });
+});
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function showMessage(message, type) {
+    const messageContainer = document.getElementById('subscription-message');
+    messageContainer.innerHTML = `
+        <div class="${type === 'success' ? 'subscription-success' : 'subscription-error'}">
+            ${message}
+        </div>
+    `;
+    
+    // Clear message after 5 seconds
+    setTimeout(() => {
+        messageContainer.innerHTML = '';
+    }, 5000);
+}
+
+// Smooth scrolling for anchor links
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+});
+
+// Add fade-in animation to elements
+function addFadeInAnimation() {
+    const elements = document.querySelectorAll('.card-hover, .prose');
+    elements.forEach((el, index) => {
+        setTimeout(() => {
+            el.classList.add('fade-in');
+        }, index * 100);
+    });
+}
+
+// Initialize animations when page loads
+document.addEventListener('DOMContentLoaded', addFadeInAnimation);
+</script>
+</body>
+</html>

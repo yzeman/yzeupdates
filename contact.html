@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="canonical" href="https://yzeupdates.lat/contact.html" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - YzeUpdates</title>
+    <meta name="description" content="Get in touch with YzeUpdates for questions, suggestions, or collaboration opportunities">
+    <meta name="keywords" content="contact YzeUpdates, technology blog, AI, cybersecurity, money making, gadgets">
+    <meta name="author" content="YzeUpdates">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Contact Us - YzeUpdates">
+    <meta property="og:description" content="Get in touch with YzeUpdates for questions, suggestions, or collaboration opportunities">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yzeupdates.lat/contact.html">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://pyf8.com/88/tag.min.js" data-zone="161113" async data-cfasync="false"></script>   
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947"
+     crossorigin="anonymous"></script>
+    <style>
+        /* Custom Styles */
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-roboto { font-family: 'Roboto', sans-serif; }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .mobile-menu.active {
+            max-height: 300px;
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom Form Styles */
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .contact-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .submit-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .info-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .info-item:hover {
+            border-left-color: #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        /* Thank You Page Styles */
+        .thank-you-container {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 5;
+            stroke: #fff;
+            stroke-miterlimit: 10;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+            margin: 0 auto;
+            background: #4CAF50;
+        }
+        
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 5;
+            stroke-miterlimit: 10;
+            stroke: #4CAF50;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    
+<nav class="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-white font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-4">
+                    <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+                    <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Articles</a>
+                    <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">About</a>
+                    <a href="contact.html" class="bg-blue-600 text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+                <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="bg-blue-600 text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    
+    <main>
+        <!-- Thank You Section (Initially Hidden) -->
+        <div id="thankYou" class="thank-you-container">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8 md:p-12 mt-16">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mt-6 mb-4">Thank You!</h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    Your message has been successfully sent. We'll get back to you within 24-48 hours.
+                </p>
+                
+                <div class="bg-blue-50 p-6 rounded-lg mb-8">
+                    <h2 class="text-lg font-semibold text-blue-800 mb-3">What happens next?</h2>
+                    <ul class="text-left text-blue-700 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                            <span>We've received your message and will review it shortly</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                            <span>Our team will respond to your inquiry within 24-48 hours</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                            <span>Check your email for our response (including spam folder)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="index.html" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                        <i class="fas fa-home mr-2"></i> Back to Home
+                    </a>
+                    <a href="articles.html" class="bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+                        <i class="fas fa-newspaper mr-2"></i> Browse Articles
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Form Section (Initially Visible) -->
+        <div id="contactForm">
+            <div class="min-h-screen py-16">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Header Section -->
+                    <div class="text-center mb-16 fade-in">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 font-inter mb-4">
+                            Get in <span class="text-blue-600">Touch</span> With Us
+                        </h1>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto font-roboto">
+                            Have questions, suggestions, or want to collaborate? We'd love to hear from you. 
+                            Reach out and let's start a conversation.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-10">
+                        <!-- Contact Information -->
+                        <div class="md:col-span-1">
+                            <div class="bg-white contact-card shadow-lg rounded-xl p-8 h-full">
+                                <h2 class="text-2xl font-bold mb-6 text-gray-800 font-inter border-b pb-3">Contact Information</h2>
+                                
+                                <div class="space-y-6">
+                                    <div class="info-item p-4 rounded-lg">
+                                        <div class="flex items-center">
+                                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                                <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-700">Email Address</h3>
+                                                <p class="text-gray-600">contact@yzeupdates.lat</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item p-4 rounded-lg">
+                                        <div class="flex items-center">
+                                            <div class="bg-green-100 p-3 rounded-full mr-4">
+                                                <i class="fas fa-phone text-green-600 text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-700">Phone Number</h3>
+                                                <p class="text-gray-600">+2349013104760</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="info-item p-4 rounded-lg">
+                                        <div class="flex items-center">
+                                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                                <i class="fas fa-map-marker-alt text-purple-600 text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-700">Location</h3>
+                                                <p class="text-gray-600">Nigeria</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-10">
+                                    <h3 class="text-lg font-semibold mb-4 text-gray-800">Follow Our Journey</h3>
+                                    <div class="flex space-x-3">
+                                        <a href="https://x.com/oisreal80231?s=21" class="social-icon bg-blue-500 text-white hover:bg-blue-600">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" class="social-icon bg-blue-800 text-white hover:bg-blue-900">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </a>
+                                        <a href="https://youtube.com/@yzeupdates" class="social-icon bg-red-600 text-white hover:bg-red-700">
+                                            <i class="fab fa-youtube"></i>
+                                        </a>
+                                        <a href="https://www.instagram.com/yzeupdates" class="social-icon bg-pink-600 text-white hover:bg-pink-700">
+                                            <i class="fab fa-instagram"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Form -->
+                        <div class="md:col-span-2">
+                            <div class="bg-white contact-card shadow-lg rounded-xl p-8 h-full">
+                                <h2 class="text-2xl font-bold mb-6 text-gray-800 font-inter border-b pb-3">Send Us a Message</h2>
+                                
+                                <!-- FormSubmit.co form with your email -->
+                                <form id="contactFormElement" action="https://formsubmit.co/contact@yzeupdates.lat" method="POST" class="space-y-6">
+                                    <!-- FormSubmit Configuration -->
+                                    <input type="hidden" name="_subject" value="New message from YzeUpdates contact form">
+                                    <input type="hidden" name="_template" value="table">
+                                    <input type="hidden" name="_next" value="#thankyou">
+                                    <input type="hidden" name="_captcha" value="false">
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name <span class="text-red-500">*</span></label>
+                                            <input type="text" name="name" required 
+                                                class="w-full px-4 py-3 form-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                                placeholder="Enter your full name" />
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
+                                            <input type="email" name="email" required 
+                                                class="w-full px-4 py-3 form-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                                placeholder="your@email.com" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Subject <span class="text-red-500">*</span></label>
+                                        <input type="text" name="_subject" required 
+                                            class="w-full px-4 py-3 form-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                            placeholder="What is your message about?" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Message <span class="text-red-500">*</span></label>
+                                        <textarea name="message" rows="5" required 
+                                            class="w-full px-4 py-3 form-input rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                            placeholder="Please share your thoughts, questions, or suggestions..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full submit-btn bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors duration-200 font-semibold text-lg shadow-md">
+                                        Send Message <i class="fas fa-paper-plane ml-2"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Info Section -->
+                    <div class="mt-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 md:p-12 text-center">
+                        <h2 class="text-3xl font-bold text-gray-800 font-inter mb-4">What Happens After You Contact Us?</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8 font-roboto">
+                            We value every message we receive and strive to respond to all inquiries within 24-48 hours. 
+                            Your thoughts and questions help us create better content for our community.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mt-10">
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <div class="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-reply text-blue-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-2">Prompt Response</h3>
+                                <p class="text-gray-600">We typically reply within 24 hours during business days</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <div class="bg-green-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-lightbulb text-green-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-2">Idea Consideration</h3>
+                                <p class="text-gray-600">Your suggestions help shape our future content</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <div class="bg-purple-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-lock text-purple-600 text-xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-lg mb-2">Privacy Assured</h3>
+                                <p class="text-gray-600">Your information is kept confidential and secure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </h3>
+                <p class="text-gray-400 font-roboto">
+                    Your source for the latest updates on technology, AI, cybersecurity, and earning opportunities.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                    <li><a href="articles.html" class="text-gray-400 hover:text-white transition-colors">Articles</a></li>
+                    <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="privacy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2">
+                    <li><a href="articles.html#money-making" class="text-gray-400 hover:text-white transition-colors">Money Making</a></li>
+                    <li><a href="articles.html#hacking-tools" class="text-gray-400 hover:text-white transition-colors">Hacking Tools</a></li>
+                    <li><a href="articles.html#ai-technology" class="text-gray-400 hover:text-white transition-colors">AI & Technology</a></li>
+                    <li><a href="articles.html#technology" class="text-gray-400 hover:text-white transition-colors">Technology</a></li>
+                    <li><a href="articles.html#digital-tools" class="text-gray-400 hover:text-white transition-colors">Digital Tools</a></li>
+                    <li><a href="articles.html#scam-alert" class="text-gray-400 hover:text-white transition-colors">Scam Alert</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="https://x.com/oisreal80231?s=21" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://youtube.com/@yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.instagram.com/yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+            <p class="text-gray-400 font-roboto">
+                © <script>document.write(new Date().getFullYear())</script> YzeUpdates. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+    
+    <script>
+// Common JavaScript functions
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('active');
+}
+
+// Check if URL has thank you hash
+if (window.location.hash === '#thankyou') {
+    showThankYou();
+}
+
+// Form submission handling
+document.getElementById('contactFormElement').addEventListener('submit', function(event) {
+    // Prevent default form submission
+    event.preventDefault();
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div> Sending...';
+    
+    // Store form reference
+    const form = this;
+    
+    // Simulate form submission
+    setTimeout(() => {
+        // Submit the form programmatically
+        form.submit();
+        
+        // Show thank you message
+        showThankYou();
+        
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }, 1500);
+});
+
+function showThankYou() {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('thankYou').style.display = 'block';
+    window.scrollTo(0, 0);
+    
+    // Update URL without reloading page
+    if (window.location.hash !== '#thankyou') {
+        window.history.pushState(null, null, '#thankyou');
+    }
+}
+
+// Add animations to elements when they come into view
+function animateOnScroll() {
+    const elements = document.querySelectorAll('.contact-card, .info-item');
+    
+    elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+        
+        if(elementPosition < screenPosition) {
+            element.classList.add('fade-in');
+        }
+    });
+}
+
+// Initialize animations when page loads and on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    animateOnScroll();
+    window.addEventListener('scroll', animateOnScroll);
+});
+</script>
+</body>
+</html>
