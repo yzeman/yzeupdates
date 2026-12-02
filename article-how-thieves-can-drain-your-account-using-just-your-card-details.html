@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="canonical" href="https://yzeupdates.lat/article-how-thieves-can-drain-your-account-using-just-your-card-details.html" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Thieves Can Drain Your Account Using Just Your Card Details - YzeUpdates</title>
+    <meta name="description" content="Discover how thieves can steal your money using only the numbers on your ATM card without OTP authentication and how to protect yourself">
+    <meta name="keywords" content="ATM card security, card fraud, online theft, protect ATM card, card details theft">
+    <meta name="author" content="YzeUpdates">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="How Thieves Can Drain Your Account Using Just Your Card Details - YzeUpdates">
+    <meta property="og:description" content="Learn how criminals can steal your money with just your card details and no OTP">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="yzeupdates.lat">
+    <meta property="og:image" content="https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947"
+     crossorigin="anonymous"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script src="https://fpyf8.com/88/tag.min.js" data-zone="161113" async data-cfasync="false"></script>
+    <style>
+    /* Custom Styles */
+    .font-inter { font-family: 'Inter', sans-serif; }
+    .font-roboto { font-family: 'Roboto', sans-serif; }
+    .prose { max-width: none; }
+    .prose p { margin-bottom: 1rem; line-height: 1.7; }
+    .prose ul { margin-bottom: 1rem; padding-left: 1.5rem; }
+    .prose li { margin-bottom: 0.5rem; }
+    .prose h2 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2rem; color: #1f2937; }
+    .prose h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; margin-top: 1.5rem; color: #374151; }
+    .prose strong { font-weight: 600; }
+
+    /* Highlight box */
+    .highlight-box {
+        background: linear-gradient(90deg, #3b82f6, #6366f1);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Warning box */
+    .warning-box {
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+
+    .mobile-menu.active {
+        max-height: 300px;
+    }
+    
+    /* Animation */
+    .fade-in {
+        opacity: 0;
+        transition: opacity 0.5s ease-in;
+    }
+    
+    /* Loader */
+    .loader {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #3498db;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 2s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .card-details {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    }
+    
+    .card-details img {
+        max-width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .protection-steps {
+        background: #f0f9ff;
+        border-left: 4px solid #3b82f6;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+    }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+<nav class="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <span class="text-white text-xl font-bold font-inter">
+                        <span class="text-blue-400">Yze</span>Updates
+                    </span>
+                </a>
+                <div class="hidden md:block ml-10">
+                    <div class="flex space-x-4">
+                        <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="articles.html" class="text-white bg-gray-900 px-3 py-2 rounded-md text-sm font-medium">Articles</a>
+                        <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-slate-800">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+            <a href="articles.html" class="text-white bg-gray-900 block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+            <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+            <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="min-h-screen bg-gray-50 py-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-6">
+                <ol class="flex items-center space-x-2 text-sm text-gray-500">
+                    <li><a href="index.html" class="hover:text-blue-600">Home</a></li>
+                    <li><i class="fas fa-chevron-right"></i></li>
+                    <li><a href="articles.html" class="hover:text-blue-600">Articles</a></li>
+                    <li><i class="fas fa-chevron-right"></i></li>
+                    <li class="text-gray-800">ATM Card Security</li>
+                </ol>
+            </nav>
+
+            <!-- Article Header -->
+            <article class="bg-white rounded-lg shadow-lg overflow-hidden mb-8 fade-in" style="opacity: 1;">
+                <img src="https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="ATM Card Security" class="w-full h-64 md:h-96 object-cover" />
+                <div class="p-8">
+                    <div class="text-sm bg-gradient-to-r from-red-600 to-orange-500 text-white px-3 py-1 rounded-full inline-block font-semibold mb-2">
+                        Hacking Tools
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800 font-inter">How Thieves Can Drain Your Account Using Just Your Card Details</h1>
+                    <div class="flex items-center text-gray-500 mb-6 space-x-4">
+                        <span class="flex items-center"><i class="fas fa-user mr-2"></i>By YzeUpdates</span>
+                        <span class="flex items-center"><i class="fas fa-calendar mr-2"></i>08/06/2025</span>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> Someone can drain your entire account using just the numbers on your ATM card!
+                    </div>
+                    
+                    <div class="prose max-w-none font-roboto text-gray-700 leading-relaxed">
+                        <h2>The Silent Threat to Your Bank Account</h2>
+                        <p>Many people don't realize that thieves can actually clear all the money in your account just with the number that is displayed on your ATM card - no authentication required. This alarming security vulnerability affects millions of cardholders worldwide.</p>
+                        
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200 my-6">
+                            <h3 class="text-red-800 font-semibold mb-2"><i class="fas fa-shield-alt mr-2"></i>Critical Insight</h3>
+                            <p class="text-red-800">It's not just about protecting your PIN anymore. Criminals can bypass security measures using only the visible details on your card.</p>
+                        </div>
+                        
+                        <div class="card-details">
+                            <img src="https://plus.unsplash.com/premium_photo-1675276939507-97d222bb488d?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fGNyZWRpdCUyMGNhcmR8ZW58MHx8MHx8fDA%3D" alt="ATM card details" class="w-full max-w-md">
+                        </div>
+                        
+                        <h2>How Card Details Theft Works</h2>
+                        <p>With the rise of online transactions, criminals have found ways to exploit payment systems. When you put the details of your card on certain platforms, they can initiate transactions without sending you an OTP for authentication.</p>
+                        
+                        <div class="warning-box my-6">
+                            <p><i class="fas fa-ban mr-2"></i> <strong>Critical:</strong> Platforms like Alibaba and others can process transactions with just card details and no OTP verification.</p>
+                        </div>
+                        
+                        <h2>What Information Is Vulnerable?</h2>
+                        <p>Criminals need three key pieces of information to potentially drain your account:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-center">
+                                <div class="text-4xl mb-2 text-blue-600"><i class="fas fa-credit-card"></i></div>
+                                <h3 class="font-semibold">Card Number</h3>
+                                <p>The 16-digit number on the front of your card</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-center">
+                                <div class="text-4xl mb-2 text-red-600"><i class="fas fa-key"></i></div>
+                                <h3 class="font-semibold">CVV Code</h3>
+                                <p>The 3-digit security code on the back</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-center">
+                                <div class="text-4xl mb-2 text-green-600"><i class="fas fa-user"></i></div>
+                                <h3 class="font-semibold">Cardholder Name</h3>
+                                <p>The name embossed on the front of the card</p>
+                            </div>
+                        </div>
+                        
+                        <h2>How to Protect Yourself</h2>
+                        <p>If there's something you need to guard very well, it should be the numbers on your ATM card. Here's what you should do:</p>
+                        
+                        <div class="protection-steps">
+                            <h3 class="font-semibold text-lg mb-3"><i class="fas fa-shield-alt mr-2 text-blue-600"></i>Essential Protection Steps</h3>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Never share photos of your card online</li>
+                                <li>Avoid storing card details on unfamiliar websites</li>
+                                <li>Regularly monitor your transaction history</li>
+                                <li>Enable transaction notifications from your bank</li>
+                                <li>Use virtual cards for online purchases</li>
+                                <li>Set lower transaction limits on your card</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h3 class="font-semibold text-lg mb-2"><i class="fas fa-times-circle mr-2 text-red-600"></i>What to Avoid</h3>
+                                <ul class="list-disc pl-5">
+                                    <li>Sharing card photos on social media</li>
+                                    <li>Storing full card details in unsecured apps</li>
+                                    <li>Using public Wi-Fi for financial transactions</li>
+                                    <li>Responding to suspicious calls asking for card details</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h3 class="font-semibold text-lg mb-2"><i class="fas fa-check-circle mr-2 text-green-600"></i>Protective Measures</h3>
+                                <ul class="list-disc pl-5">
+                                    <li>Use card security features from your bank</li>
+                                    <li>Enable two-factor authentication</li>
+                                    <li>Regularly check your account statements</li>
+                                    <li>Report lost or stolen cards immediately</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <i class="fas fa-share-alt mr-2"></i> Share this crucial security information with friends and family to protect their accounts!
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Share Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8 fade-in" style="opacity: 1;">
+                <h3 class="text-lg font-semibold mb-4">Share this security alert</h3>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-twitter mr-2"></i>Twitter
+                    </a>
+                    <a href="#" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-900 transition-colors">
+                        <i class="fab fa-facebook mr-2"></i>Facebook
+                    </a>
+                    <a href="#" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors">
+                        <i class="fab fa-linkedin mr-2"></i>LinkedIn
+                    </a>
+                    <a href="#" class="bg-pink-600 text-white px-4 py-2 rounded hover:bg-pink-700 transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                    </a>
+                    <a href="#" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </a>
+                </div>
+            </div>
+
+            <!-- Combined Comments/Reviews Section -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8 fade-in" style="opacity: 1;">
+                <h3 class="text-2xl font-bold mb-6 text-gray-800 font-inter">User Experiences</h3>
+                
+                <!-- Add Comment/Review Form -->
+                <div class="mb-8 p-6 bg-gray-50 rounded-lg">
+                    <h4 class="text-lg font-semibold mb-4">Have you experienced card fraud? Share your story</h4>
+                    <form id="comment-form">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <input type="text" id="comment-name" placeholder="Your name" required 
+                                   class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+                            <select id="comment-rating" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500">
+                                <option value="0">No rating</option>
+                                <option value="5">5 Stars</option>
+                                <option value="4">4 Stars</option>
+                                <option value="3">3 Stars</option>
+                                <option value="2">2 Stars</option>
+                                <option value="1">1 Star</option>
+                            </select>
+                        </div>
+                        <textarea id="comment-text" placeholder="Share your experience with card fraud or security tips" required 
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-4" rows="3"></textarea>
+                        <button type="button" id="submit-comment" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors">Submit Comment</button>
+                    </form>
+                </div>
+
+                <!-- Comments/Reviews List -->
+                <div class="space-y-4" id="comments-list">
+                    <div id="loading-comments" class="loader"></div>
+                    <!-- Comments will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </h3>
+                <p class="text-gray-400 font-roboto">
+                    Your source for the latest updates on technology, AI, cybersecurity, and earning opportunities.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                    <li><a href="articles.html" class="text-gray-400 hover:text-white transition-colors">Articles</a></li>
+                    <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="privacy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2">
+                    <li><a href="articles.html#money-making" class="text-gray-400 hover:text-white transition-colors">Money Making</a></li>
+                    <li><a href="articles.html#ai-technology" class="text-gray-400 hover:text-white transition-colors">AI & Technology</a></li>
+                    <li><a href="articles.html#technology" class="text-gray-400 hover:text-white transition-colors">Technology</a></li>
+                    <li><a href="articles.html#hacking-tools" class="text-gray-400 hover:text-white transition-colors">Hacking Tools</a></li>
+                    <li><a href="articles.html#digital-tools" class="text-gray-400 hover:text-white transition-colors">Digital Tools</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="https://x.com/oisreal80231?s=21" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://youtube.com/@yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-youtube "></i>
+                    </a>
+                    <a href="https://www.instagram.com/yzeupdates" class="text-gray-400 hover:text-white text-xl transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+            <p class="text-gray-400 font-roboto">
+                ©️ <script>document.write(new Date().getFullYear())</script> YzeUpdates. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Firebase configuration and initialization
+const firebaseConfig = {
+    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    authDomain: "comment-4e9fa.firebaseapp.com",
+    databaseURL: "https://comment-156c0-default-rtdb.firebaseio.com/",
+    projectId: "comment-4e9fa",
+    storageBucket: "comment-4e9fa.firebasestorage.app",
+    messagingSenderId: "831081959449",
+    appId: "1:831081959449:web:22f657b7dc6025cb301a88",
+    measurementId: "G-0QMYPPKMBD"
+};
+
+// Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const commentsRef = database.ref('atm-card-security-comments');
+
+// Function to display comments
+function displayComments(comments) {
+    const commentsList = document.getElementById('comments-list');
+    commentsList.innerHTML = '';
+    
+    // Sort comments by timestamp (newest first)
+    comments.sort((a, b) => b.timestamp - a.timestamp);
+    
+    if(comments.length === 0) {
+        commentsList.innerHTML = '<p class="text-gray-500 text-center py-4">No comments yet. Be the first to share your experience!</p>';
+        return;
+    }
+    
+    comments.forEach(comment => {
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'border-b border-gray-200 pb-4 fade-in';
+        commentDiv.style.opacity = '1';
+        
+        let ratingStars = '';
+        if (comment.rating > 0) {
+            ratingStars = Array(parseInt(comment.rating)).fill('<i class="fas fa-star"></i>').join('');
+        }
+        
+        commentDiv.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+                <span class="font-semibold text-gray-800">${comment.name}</span>
+                ${ratingStars ? `<div class="flex text-yellow-400">${ratingStars}</div>` : ''}
+            </div>
+            <p class="text-gray-700">${comment.comment}</p>
+            <p class="text-sm text-gray-500 mt-2">Posted on ${new Date(comment.timestamp).toLocaleString()}</p>
+        `;
+        
+        commentsList.appendChild(commentDiv);
+    });
+}
+
+// Form submission handler
+function setupCommentSubmission() {
+    document.getElementById('submit-comment').addEventListener('click', function() {
+        const name = document.getElementById('comment-name').value;
+        const rating = document.getElementById('comment-rating').value;
+        const comment = document.getElementById('comment-text').value;
+        
+        if(!name || !comment) {
+            alert('Please fill in all required fields');
+            return;
+        }
+        
+        const newComment = {
+            name: name,
+            rating: rating,
+            comment: comment,
+            timestamp: Date.now()
+        };
+        
+        // Push to Firebase
+        commentsRef.push(newComment)
+            .then(() => {
+                // Show success message
+                const successMessage = document.createElement('div');
+                successMessage.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4';
+                successMessage.innerHTML = '<strong>Success!</strong> Your comment has been posted. Reload to see it';
+                
+                document.getElementById('comment-form').parentNode.insertBefore(successMessage, document.getElementById('comment-form'));
+                document.getElementById('comment-form').reset();
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 5000);
+            })
+            .catch(error => {
+                console.error("Error saving comment:", error);
+                alert("Error posting comment. Please try again.");
+            });
+    });
+}
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('active');
+}
+
+// Initialize animations
+function initAnimations() {
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach((el, index) => {
+        setTimeout(() => {
+            el.style.opacity = '1';
+        }, index * 200);
+    });
+}
+
+// Main initialization when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Load comments
+    commentsRef.on('value', (snapshot) => {
+        const comments = [];
+        snapshot.forEach(childSnapshot => {
+            comments.push({
+                id: childSnapshot.key,
+                ...childSnapshot.val()
+            });
+        });
+        document.getElementById('loading-comments').style.display = 'none';
+        displayComments(comments);
+    });
+    
+    // Setup form submission
+    setupCommentSubmission();
+    
+    // Initialize animations
+    initAnimations();
+});
+</script>
+</body>
+</html>
