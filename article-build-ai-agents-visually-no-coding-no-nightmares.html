@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://yzeupdates.lat/article-build-ai-agents-visually-no-coding-no-nightmares.html" />
+    <meta charset="UTF-8">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Monetag Ad Script -->
+    <script src="https://fpyf8.com/88/tag.min.js" data-zone="161113" async data-cfasync="false"></script>   
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947" crossorigin="anonymous"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build AI Agents Visually Without Coding – No Nightmares | YzeUpdates</title>
+    <meta name="description" content="Discover Airia – the visual platform to build AI agents without coding. Create custom agents with steps, conditions, and model choices. Handles routing, logic, security automatically.">
+    <meta name="keywords" content="Airia, AI agent builder, no-code AI, visual AI development, build AI agents, AI workflow, best seo search, AI technology, digital tools">
+    <meta name="author" content="YzeUpdates">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Airia: Build AI Agents Visually Without Coding – No Nightmares">
+    <meta property="og:description" content="Discover Airia – the visual platform to build AI agents without coding. Create custom agents with steps, conditions, and model choices. Handles routing, logic, security automatically.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://yzeupdates.lat/article-build-ai-agents-visually-no-coding-no-nightmares.html">
+    <meta property="og:image" content="https://media.istockphoto.com/id/2228383776/photo/ai-agent-digital-text-ai-artificial-intelligence-digital-concept-llm-large-language-model.webp?a=1&b=1&s=612x612&w=0&k=20&c=TSvq79Ylo4jdT_6mA5mtJFOxFc3TQhQuraqBYbHQnCA=">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Futuristic AI theme – deep indigo, neon cyan, electric purple */
+        :root {
+            --primary-deep: #0a0c1f;
+            --secondary-dark: #1a1d3a;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #b300ff;
+            --accent-blue: #3b82f6;
+            --soft-bg: #f0f2fa;
+            --card-glow: 0 25px 40px -15px rgba(0, 240, 255, 0.3);
+            --hover-up: 0 30px 45px -12px #00f0ff;
+        }
+
+        body {
+            background: var(--soft-bg);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-roboto { font-family: 'Roboto', sans-serif; }
+
+        /* fade slide */
+        .fade-slide {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFade 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+        @keyframes slideFade { to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* hover lift */
+        .hover-lift {
+            transition: all 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--hover-up);
+        }
+
+        /* custom button */
+        .btn-airia {
+            background: linear-gradient(145deg, #00f0ff, #b300ff);
+            border: none;
+            color: #0a0c1f;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px -5px #00f0ff;
+        }
+        .btn-airia i { margin-right: 12px; font-size: 1.3rem; }
+        .btn-airia:hover {
+            background: linear-gradient(145deg, #b300ff, #00f0ff);
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -8px #b300ff;
+        }
+        .btn-outline-airia {
+            background: transparent;
+            border: 2px solid #00f0ff;
+            color: #0a0c1f;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+        .btn-outline-airia:hover {
+            background: #00f0ff;
+            color: #0a0c1f;
+        }
+
+        /* badge */
+        .badge-airia {
+            background: #0a0c1f;
+            color: #00f0ff;
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid #00f0ff;
+            display: inline-block;
+        }
+
+        /* step card */
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: var(--card-glow);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            margin: 30px 0;
+        }
+        .step-number {
+            background: linear-gradient(145deg, #00f0ff, #b300ff);
+            color: #0a0c1f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,240,255,0.5);
+        }
+
+        /* stat card */
+        .stat-airia {
+            background: #0a0c1f;
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            border-bottom: 4px solid #00f0ff;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00f0ff;
+        }
+
+        /* highlight box */
+        .highlight-airia {
+            background: linear-gradient(145deg, #e6f0ff, #f0e6ff);
+            border-left: 8px solid #00f0ff;
+            border-radius: 24px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        /* mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #0a0c1f;
+        }
+        .mobile-menu.active { max-height: 300px; }
+
+        /* navbar glass */
+        .nav-glass {
+            background: rgba(10, 12, 31, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #00f0ff;
+        }
+
+        /* visual flow mock */
+        .flow-mock {
+            background: #1a1d3a;
+            border-radius: 24px;
+            padding: 20px;
+            color: white;
+            border: 2px solid #00f0ff;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .flow-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #00f0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0c1f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-[#f0f2fa]">
+
+<nav class="nav-glass sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-extrabold text-white font-inter tracking-tight">
+                    <span class="text-[#00f0ff]">Yze</span>Updates
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-6">
+                    <a href="index.html" class="text-gray-200 hover:text-[#00f0ff] px-3 py-2 text-sm font-medium transition">Home</a>
+                    <a href="articles.html" class="text-gray-200 hover:text-[#00f0ff] px-3 py-2 text-sm font-medium transition">Articles</a>
+                    <a href="about.html" class="text-gray-200 hover:text-[#00f0ff] px-3 py-2 text-sm font-medium transition">About</a>
+                    <a href="contact.html" class="text-gray-200 hover:text-[#00f0ff] px-3 py-2 text-sm font-medium transition">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-200 hover:text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#00f0ff] block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="articles.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#00f0ff] block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+                <a href="about.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#00f0ff] block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#00f0ff] block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- breadcrumb -->
+        <nav class="mb-8 flex items-center space-x-2 text-sm text-gray-600">
+            <a href="index.html" class="hover:text-[#00f0ff] transition">Home</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="articles.html" class="hover:text-[#00f0ff] transition">Articles</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="articles.html#ai-technology" class="hover:text-[#00f0ff] transition">AI & Technology</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-gray-800 font-medium">Airia AI Agents</span>
+        </nav>
+
+        <!-- article start -->
+        <article class="bg-white/90 backdrop-blur-sm rounded-[48px] shadow-2xl overflow-hidden mb-10 border-2 border-[#00f0ff] fade-slide">
+            <img src="https://media.istockphoto.com/id/2228383776/photo/ai-agent-digital-text-ai-artificial-intelligence-digital-concept-llm-large-language-model.webp?a=1&b=1&s=612x612&w=0&k=20&c=TSvq79Ylo4jdT_6mA5mtJFOxFc3TQhQuraqBYbHQnCA=" alt="AI agent visual builder" class="w-full h-72 md:h-96 object-cover">
+            <div class="p-8 md:p-12">
+                <!-- badge -->
+                <div class="badge-airia mb-5 fade-slide delay-1"><i class="fas fa-robot mr-2"></i> AI & TECHNOLOGY</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-6 text-[#0a0c1f] leading-tight font-inter tracking-tight fade-slide delay-1">
+                    Build AI Agents Visually – No Coding, No Nightmares
+                </h1>
+                <div class="flex items-center text-gray-500 mb-10 space-x-5 fade-slide delay-2">
+                    <span><i class="fas fa-user mr-2 text-[#00f0ff]"></i> YzeUpdates</span>
+                    <span><i class="fas fa-calendar-alt mr-2 text-[#00f0ff]"></i> 28/02/2025</span>
+                </div>
+
+                <!-- intro highlight -->
+                <div class="highlight-airia fade-slide delay-2">
+                    <p class="text-xl font-medium text-[#0a0c1f]"><i class="fas fa-quote-left text-[#00f0ff] mr-2"></i> "What, boys? I can't even make one AI agent! I'm cooked." "You? Coding agents from scratch? Before the tears, use something normal." That's where <strong>Airia</strong> comes in – build AI agents visually, add steps, set conditions, choose models, and let Airia handle the routing, logic, and security. It's the anti‑nightmare platform.</p>
+                </div>
+
+                <div class="prose max-w-none font-roboto text-gray-700 text-lg leading-relaxed fade-slide delay-3">
+                    
+                    <!-- quick stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 my-8">
+                        <div class="stat-airia hover-lift"><div class="stat-number">5</div><div>minutes to first agent</div></div>
+                        <div class="stat-airia hover-lift"><div class="stat-number">No</div><div>coding required</div></div>
+                        <div class="stat-airia hover-lift"><div class="stat-number">100%</div><div>visual workflow</div></div>
+                        <div class="stat-airia hover-lift"><div class="stat-number">Built-in</div><div>security</div></div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-8 mb-4 text-[#0a0c1f]">What is Airia?</h2>
+                    <p>Airia is a visual platform for building AI agents without writing a single line of code. Think of it as a flowchart tool where each node represents a step, condition, or action for your AI. You define the behavior, choose the underlying AI model (GPT-4, Claude, etc.), and Airia handles all the complex backend – routing, logic execution, security, and scalability. It's perfect for developers who want to prototype quickly, or non‑developers who want to leverage AI without learning programming.</p>
+
+                    <!-- visual flow mock -->
+                    <div class="flow-mock my-10">
+                        <h3 class="text-xl font-bold mb-4 text-[#00f0ff]">Your Agent Flow – Built Visually</h3>
+                        <div class="flow-step">
+                            <div class="flow-dot">1</div>
+                            <div>User input received</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-dot">2</div>
+                            <div>Check condition: "Is question technical?"</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-dot">3</div>
+                            <div>If yes → route to GPT-4 with technical prompt</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-dot">4</div>
+                            <div>If no → route to Claude with general prompt</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-dot">5</div>
+                            <div>Return formatted answer</div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-12 mb-5 text-[#0a0c1f]">⚡ Step-by-Step: Build Your First AI Agent</h2>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">1</div>
+                        <h3 class="text-2xl font-bold mb-3">Go to airia.com and Sign Up</h3>
+                        <p>Open your browser and type <strong>airia.com</strong>. Hit Enter. Create a free account – it takes less than a minute.</p>
+                        <div class="bg-gray-100 p-4 rounded-xl mt-3 flex items-center gap-3">
+                            <i class="fas fa-globe text-3xl text-[#00f0ff]"></i>
+                            <code class="text-sm">https://airia.com</code>
+                        </div>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">2</div>
+                        <h3 class="text-2xl font-bold mb-3">Go to Quick Actions → Create Agent</h3>
+                        <p>Once logged in, navigate to the dashboard. Look for "Quick Actions" and click <strong>"Create Agent"</strong>. Then choose "Add New" to start from scratch.</p>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">3</div>
+                        <h3 class="text-2xl font-bold mb-3">Build Visually</h3>
+                        <p>You're now in the visual builder. Drag and drop steps onto the canvas:</p>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li><strong>Steps:</strong> Define what the agent does (e.g., "search knowledge base", "generate text").</li>
+                            <li><strong>Conditions:</strong> Add if/then logic (e.g., if user asks for price, go to pricing step).</li>
+                            <li><strong>Model choice:</strong> Select which AI model handles each step (GPT-4, Claude, Llama, etc.).</li>
+                            <li><strong>Behavior:</strong> Set tone, length, format, and other parameters.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">4</div>
+                        <h3 class="text-2xl font-bold mb-3">Test & Deploy</h3>
+                        <p>Use the built‑in tester to chat with your agent and see if it behaves as expected. When satisfied, click "Deploy". Airia automatically handles hosting, scaling, and security – you get an API endpoint or embed code.</p>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">5</div>
+                        <h3 class="text-2xl font-bold mb-3">Done! That's it.</h3>
+                        <p>Your AI agent is live. You can integrate it into your app, website, or even share a public link. No coding nightmares, no infrastructure worries. Airia does the heavy lifting.</p>
+                    </div>
+
+                    <!-- why it's a game changer -->
+                    <div class="bg-[#0a0c1f] text-white p-8 rounded-3xl my-12 border-2 border-[#00f0ff]">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i class="fas fa-star text-[#00f0ff] mr-3"></i> What Airia Handles for You</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li><strong>Routing:</strong> Directs conversations to the right step based on conditions.</li>
+                            <li><strong>Logic execution:</strong> Evaluates if/then/else flows automatically.</li>
+                            <li><strong>Security:</strong> Built‑in authentication, rate limiting, and data privacy.</li>
+                            <li><strong>Model management:</strong> Switches between models seamlessly.</li>
+                            <li><strong>Scaling:</strong> Your agent scales with traffic – no server setup.</li>
+                        </ul>
+                        <p class="mt-4 text-[#00f0ff]">"I'm gonna use this from now on."</p>
+                    </div>
+
+                    <!-- call to action buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 items-center justify-center my-12">
+                        <a href="https://airia.com" target="_blank" rel="nofollow noopener" class="btn-airia"><i class="fas fa-robot"></i> Start Building on Airia</a>
+                        <a href="https://airia.com/examples" target="_blank" rel="nofollow noopener" class="btn-outline-airia"><i class="fas fa-eye"></i> See Example Agents</a>
+                    </div>
+
+                    <!-- use cases -->
+                    <h2 class="text-3xl font-bold mt-12 mb-4 text-[#0a0c1f]">Who Needs Airia?</h2>
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#00f0ff]">
+                            <i class="fas fa-code text-3xl text-[#00f0ff] mb-2"></i>
+                            <h5 class="font-bold">Developers</h5>
+                            <p class="text-sm">Prototype AI agents in minutes instead of weeks.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#b300ff]">
+                            <i class="fas fa-briefcase text-3xl text-[#b300ff] mb-2"></i>
+                            <h5 class="font-bold">Product Managers</h5>
+                            <p class="text-sm">Design AI features without waiting for engineering.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#00f0ff]">
+                            <i class="fas fa-graduation-cap text-3xl text-[#00f0ff] mb-2"></i>
+                            <h5 class="font-bold">Startups</h5>
+                            <p class="text-sm">Launch AI‑powered products fast with minimal resources.</p>
+                        </div>
+                    </div>
+
+                    <p class="mt-8">Airia takes the pain out of building AI agents. Whether you're a seasoned dev tired of boilerplate or a non‑tech founder with a vision, Airia lets you focus on the logic, not the infrastructure.</p>
+
+                    <!-- final note -->
+                    <div class="highlight-airia mt-10">
+                        <p><i class="fas fa-lightbulb text-[#00f0ff] mr-2"></i> <strong>Pro tip:</strong> Start with a simple customer support agent. Add steps for FAQs, escalate to human, and handle common queries. You'll be amazed how fast you can go from idea to working agent.</p>
+                    </div>
+
+                    <p class="mt-6">So stop crying over code and head to Airia. Your AI agent is waiting.</p>
+
+                    <div class="text-center mt-12">
+                        <a href="https://x.com/yzeupdates" target="_blank" class="bg-[#0a0c1f] text-white px-10 py-4 rounded-full inline-flex items-center text-xl font-semibold shadow-2xl hover:bg-[#1a1d3a] transition"><i class="fab fa-x-twitter mr-3 text-2xl text-[#00f0ff]"></i> Follow @yzeupdates for more AI tools</a>
+                    </div>
+
+                </div>
+            </div>
+        </article>
+
+        <!-- share section -->
+        <div class="bg-white/90 rounded-[48px] shadow-xl p-8 mb-10 flex flex-wrap items-center justify-between gap-4 border-2 border-[#00f0ff]">
+            <h3 class="text-xl font-bold text-[#0a0c1f]"><i class="fas fa-share-alt text-[#00f0ff] mr-2"></i> Share this AI agent builder</h3>
+            <div class="flex gap-3 flex-wrap">
+                <a href="https://x.com/yzeupdates" target="_blank" class="bg-black text-white px-5 py-3 rounded-full hover:bg-gray-800 transition shadow"><i class="fab fa-x-twitter mr-2"></i>X</a>
+                <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" class="bg-[#1877F2] text-white px-5 py-3 rounded-full hover:bg-blue-700 transition shadow"><i class="fab fa-facebook mr-2"></i>Facebook</a>
+                <a href="https://youtube.com/@yzeupdates" target="_blank" class="bg-red-600 text-white px-5 py-3 rounded-full hover:bg-red-700 transition shadow"><i class="fab fa-youtube mr-2"></i>YouTube</a>
+                <a href="https://www.instagram.com/yzeupdates" target="_blank" class="bg-pink-600 text-white px-5 py-3 rounded-full hover:bg-pink-700 transition shadow"><i class="fab fa-instagram mr-2"></i>Instagram</a>
+            </div>
+        </div>
+
+        <!-- comments -->
+        <div class="bg-white rounded-[48px] shadow-xl p-8 border-2 border-[#00f0ff]">
+            <h3 class="text-2xl font-bold mb-6 text-[#0a0c1f]">💬 AI Agent Builders Community</h3>
+            <div class="mb-8 p-6 bg-[#f0f2fa] rounded-3xl">
+                <h4 class="text-lg font-semibold mb-4">Share your agent creations</h4>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" name="name" placeholder="Your name or alias" required class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00f0ff] bg-white" />
+                        <select name="rating" class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00f0ff] bg-white">
+                            <option value="0">No rating</option> <option value="5">5 Stars</option> <option value="4">4 Stars</option> <option value="3">3 Stars</option> <option value="2">2 Stars</option> <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    <textarea name="comment" placeholder="What agent did you build? Share your experience!" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00f0ff] bg-white mb-4" rows="3"></textarea>
+                    <button type="submit" class="bg-[#0a0c1f] text-white px-8 py-3 rounded-xl hover:bg-[#1a1d3a] transition shadow-md text-lg font-medium">Post comment</button>
+                </form>
+            </div>
+            <div class="space-y-4" id="comments-list"></div>
+        </div>
+    </div>
+</main>
+
+<!-- footer with categories -->
+<footer class="bg-[#0a0c1f] text-white py-12 border-t-2 border-[#00f0ff] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-extrabold mb-4"><span class="text-[#00f0ff]">Yze</span>Updates</h3>
+                <p class="text-gray-400">Get the latest updates on earning money, technology, AI, and essential tools to enhance your life.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="index.html" class="hover:text-[#00f0ff] transition">Home</a></li>
+                    <li><a href="articles.html" class="hover:text-[#00f0ff] transition">Articles</a></li>
+                    <li><a href="about.html" class="hover:text-[#00f0ff] transition">About</a></li>
+                    <li><a href="contact.html" class="hover:text-[#00f0ff] transition">Contact</a></li>
+                    <li><a href="privacy.html" class="hover:text-[#00f0ff] transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="articles.html#money-making" class="hover:text-[#00f0ff] transition">Money Making</a></li>
+                    <li><a href="articles.html#hacking-tools" class="hover:text-[#00f0ff] transition">Hacking Tools</a></li>
+                    <li><a href="articles.html#ai-technology" class="hover:text-[#00f0ff] transition">AI & Technology</a></li>
+                    <li><a href="articles.html#technology" class="hover:text-[#00f0ff] transition">Technology</a></li>
+                    <li><a href="articles.html#digital-tools" class="hover:text-[#00f0ff] transition">Digital Tools</a></li>
+                    <li><a href="articles.html#scam-alert" class="hover:text-[#00f0ff] transition">Scam Alert</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="https://x.com/yzeupdates" target="_blank" class="text-gray-400 hover:text-[#00f0ff] text-2xl transition"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" class="text-gray-400 hover:text-[#00f0ff] text-2xl transition"><i class="fab fa-facebook"></i></a>
+                    <a href="https://youtube.com/@yzeupdates" target="_blank" class="text-gray-400 hover:text-[#00f0ff] text-2xl transition"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/yzeupdates" target="_blank" class="text-gray-400 hover:text-[#00f0ff] text-2xl transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            © 2025 YzeUpdates. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('active'); }
+
+// Firebase config
+const firebaseConfig = {
+    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    authDomain: "comment-4e9fa.firebaseapp.com",
+    databaseURL: "https://comment-4e9fa-default-rtdb.firebaseio.com",
+    projectId: "comment-4e9fa",
+    storageBucket: "comment-4e9fa.appspot.com",
+    messagingSenderId: "831081959449",
+    appId: "1:831081959449:web:22f657b7dc6025cb301a88"
+};
+const app = firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const commentsRef = database.ref('airia-comments');
+
+function handleFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value;
+    const rating = form.rating.value;
+    const comment = form.comment.value;
+    if (!name || !comment) return alert('Please fill in name and comment');
+    commentsRef.push({ name, rating: rating || 0, comment, timestamp: Date.now() })
+        .then(() => {
+            const msg = document.createElement('div');
+            msg.className = 'bg-green-100 border border-green-400 text-green-700 p-4 rounded-xl mb-4';
+            msg.innerText = '✅ Thanks for sharing your AI agent journey!';
+            form.prepend(msg);
+            form.reset();
+            setTimeout(() => msg.remove(), 4000);
+        });
+}
+
+function displayComments(snapshot) {
+    const list = document.getElementById('comments-list');
+    list.innerHTML = '';
+    const comments = [];
+    snapshot.forEach(ch => comments.push({ id: ch.key, ...ch.val() }));
+    comments.sort((a,b) => b.timestamp - a.timestamp);
+    if (!comments.length) {
+        list.innerHTML = '<p class="text-gray-500 italic">No comments yet — be the first to share your agent.</p>';
+        return;
+    }
+    comments.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'border-b border-gray-200 pb-4 mb-4';
+        const stars = c.rating > 0 ? Array(parseInt(c.rating)).fill('<i class="fas fa-star text-yellow-400"></i>').join('') : '';
+        div.innerHTML = `
+            <div class="flex items-center justify-between"><span class="font-bold text-[#0a0c1f]">${c.name}</span>${stars ? '<div>'+stars+'</div>' : ''}</div>
+            <p class="text-gray-700 my-2">${c.comment}</p>
+            <span class="text-xs text-gray-400">${new Date(c.timestamp).toLocaleString()}</span>
+        `;
+        list.appendChild(div);
+    });
+}
+document.addEventListener('DOMContentLoaded', () => commentsRef.on('value', displayComments));
+</script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://yzeupdates.lat/article-create-beautiful-storyboards-without-any-drawing-skills.html" />
+    <meta charset="UTF-8">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Monetag Ad Script -->
+    <script src="https://fpyf8.com/88/tag.min.js" data-zone="161113" async data-cfasync="false"></script>   
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947" crossorigin="anonymous"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Beautiful Storyboards Without Drawing Skills – Free Tool | YzeUpdates</title>
+    <meta name="description" content="Discover Story Tribe – a free online tool to create stunning storyboards with zero drawing skills. Customize characters, poses, expressions, add props and backgrounds instantly.">
+    <meta name="keywords" content="Story Tribe, storyboard creator, no drawing skills, visual storytelling, character design, storyboard tool, free storyboard app, best seo search, digital tools, creative tools">
+    <meta name="author" content="YzeUpdates">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Story Tribe: Create Beautiful Storyboards Without Drawing Skills – Free Tool">
+    <meta property="og:description" content="Discover Story Tribe – a free online tool to create stunning storyboards with zero drawing skills. Customize characters, poses, expressions, add props and backgrounds instantly.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://yzeupdates.lat/article-create-beautiful-storyboards-without-any-drawing-skills.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1726831662572-ea2bb962dc4f?w=800&auto=format&fit=crop">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Creative, artistic theme – vibrant purple, teal, pink */
+        :root {
+            --primary-deep: #1a0b2e;
+            --secondary-dark: #2d1a4a;
+            --accent-teal: #2dd4bf;
+            --accent-pink: #f472b6;
+            --accent-purple: #a78bfa;
+            --soft-bg: #faf5ff;
+            --card-glow: 0 25px 40px -15px rgba(45, 212, 191, 0.3);
+            --hover-up: 0 30px 45px -12px #2dd4bf;
+        }
+
+        body {
+            background: var(--soft-bg);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-roboto { font-family: 'Roboto', sans-serif; }
+
+        /* fade slide */
+        .fade-slide {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFade 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+        @keyframes slideFade { to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* hover lift */
+        .hover-lift {
+            transition: all 0.25s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--hover-up);
+        }
+
+        /* custom button */
+        .btn-story {
+            background: linear-gradient(145deg, #2dd4bf, #a78bfa);
+            border: none;
+            color: #1a0b2e;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px -5px #2dd4bf;
+        }
+        .btn-story i { margin-right: 12px; font-size: 1.3rem; }
+        .btn-story:hover {
+            background: linear-gradient(145deg, #a78bfa, #2dd4bf);
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -8px #a78bfa;
+        }
+        .btn-outline-story {
+            background: transparent;
+            border: 2px solid #2dd4bf;
+            color: #1a0b2e;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+        .btn-outline-story:hover {
+            background: #2dd4bf;
+            color: #1a0b2e;
+        }
+
+        /* badge */
+        .badge-story {
+            background: #1a0b2e;
+            color: #2dd4bf;
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid #2dd4bf;
+            display: inline-block;
+        }
+
+        /* step card */
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: var(--card-glow);
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            margin: 30px 0;
+        }
+        .step-number {
+            background: linear-gradient(145deg, #2dd4bf, #a78bfa);
+            color: #1a0b2e;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(45,212,191,0.5);
+        }
+
+        /* stat card */
+        .stat-story {
+            background: #1a0b2e;
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            border-bottom: 4px solid #2dd4bf;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2dd4bf;
+        }
+
+        /* highlight box */
+        .highlight-story {
+            background: linear-gradient(145deg, #e6fffa, #f0e6ff);
+            border-left: 8px solid #2dd4bf;
+            border-radius: 24px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        /* mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #1a0b2e;
+        }
+        .mobile-menu.active { max-height: 300px; }
+
+        /* navbar glass */
+        .nav-glass {
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #2dd4bf;
+        }
+
+        /* character preview */
+        .character-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .char-card {
+            background: #2d1a4a;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            border: 2px solid #2dd4bf;
+        }
+        .char-card i {
+            font-size: 3rem;
+            color: #2dd4bf;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="bg-[#faf5ff]">
+
+<nav class="nav-glass sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-extrabold text-white font-inter tracking-tight">
+                    <span class="text-[#2dd4bf]">Yze</span>Updates
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-6">
+                    <a href="index.html" class="text-gray-200 hover:text-[#2dd4bf] px-3 py-2 text-sm font-medium transition">Home</a>
+                    <a href="articles.html" class="text-gray-200 hover:text-[#2dd4bf] px-3 py-2 text-sm font-medium transition">Articles</a>
+                    <a href="about.html" class="text-gray-200 hover:text-[#2dd4bf] px-3 py-2 text-sm font-medium transition">About</a>
+                    <a href="contact.html" class="text-gray-200 hover:text-[#2dd4bf] px-3 py-2 text-sm font-medium transition">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-200 hover:text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#2dd4bf] block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="articles.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#2dd4bf] block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+                <a href="about.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#2dd4bf] block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-gray-800 hover:text-[#2dd4bf] block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- breadcrumb -->
+        <nav class="mb-8 flex items-center space-x-2 text-sm text-gray-600">
+            <a href="index.html" class="hover:text-[#2dd4bf] transition">Home</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="articles.html" class="hover:text-[#2dd4bf] transition">Articles</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="articles.html#digital-tools" class="hover:text-[#2dd4bf] transition">Digital Tools</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-gray-800 font-medium">Story Tribe</span>
+        </nav>
+
+        <!-- article start -->
+        <article class="bg-white/90 backdrop-blur-sm rounded-[48px] shadow-2xl overflow-hidden mb-10 border-2 border-[#2dd4bf] fade-slide">
+            <img src="https://images.unsplash.com/photo-1726831662572-ea2bb962dc4f?w=800&auto=format&fit=crop" alt="Digital storyboarding on tablet" class="w-full h-72 md:h-96 object-cover">
+            <div class="p-8 md:p-12">
+                <!-- badge -->
+                <div class="badge-story mb-5 fade-slide delay-1"><i class="fas fa-paint-brush mr-2"></i> DIGITAL TOOLS</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-6 text-[#1a0b2e] leading-tight font-inter tracking-tight fade-slide delay-1">
+                    Create Beautiful Storyboards Without Any Drawing Skills
+                </h1>
+                <div class="flex items-center text-gray-500 mb-10 space-x-5 fade-slide delay-2">
+                    <span><i class="fas fa-user mr-2 text-[#2dd4bf]"></i> YzeUpdates</span>
+                    <span><i class="fas fa-calendar-alt mr-2 text-[#2dd4bf]"></i> 28/02/2026</span>
+                </div>
+
+                <!-- intro highlight -->
+                <div class="highlight-story fade-slide delay-2">
+                    <p class="text-xl font-medium text-[#1a0b2e]"><i class="fas fa-quote-left text-[#2dd4bf] mr-2"></i> Did you know if you go to <strong>StoryTribeApp.com</strong>, you can create stunning storyboards even if you can't draw a straight line? Customize characters' hair, poses, facial expressions, pick from tons of props, and drop in backgrounds instantly. It's a visual storyteller's dream. Let's dive in.</p>
+                </div>
+
+                <div class="prose max-w-none font-roboto text-gray-700 text-lg leading-relaxed fade-slide delay-3">
+                    
+                    <!-- quick stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 my-8">
+                        <div class="stat-story hover-lift"><div class="stat-number">1000+</div><div>assets</div></div>
+                        <div class="stat-story hover-lift"><div class="stat-number">∞</div><div>character combos</div></div>
+                        <div class="stat-story hover-lift"><div class="stat-number">Free</div><div>no drawing</div></div>
+                        <div class="stat-story hover-lift"><div class="stat-number">Drag</div><div>& drop</div></div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-8 mb-4 text-[#1a0b2e]">What is Story Tribe?</h2>
+                    <p>Story Tribe is a free, browser-based storyboarding tool designed for writers, filmmakers, educators, and anyone who needs to visualize a scene without picking up a pencil. It features a massive library of customizable characters, props, backgrounds, and visual elements – all drag-and-drop. You can adjust every detail: hair style, facial expression, pose, clothing, and more. It's like a digital dollhouse for storytellers.</p>
+
+                    <!-- character customization preview -->
+                    <div class="character-showcase my-10">
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-user-circle"></i>
+                            <p>Hair styles</p>
+                        </div>
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-smile"></i>
+                            <p>Expressions</p>
+                        </div>
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-running"></i>
+                            <p>Poses</p>
+                        </div>
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-tshirt"></i>
+                            <p>Clothing</p>
+                        </div>
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-couch"></i>
+                            <p>Props</p>
+                        </div>
+                        <div class="char-card hover-lift">
+                            <i class="fas fa-mountain"></i>
+                            <p>Backgrounds</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mt-12 mb-5 text-[#1a0b2e]">🎨 Step-by-Step: Create Your First Storyboard</h2>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">1</div>
+                        <h3 class="text-2xl font-bold mb-3">Go to StoryTribeApp.com</h3>
+                        <p>Open your browser and type <strong>storytribeapp.com</strong> in the address bar. Hit Enter. The site loads with a clean "Create New" button.</p>
+                        <div class="bg-gray-100 p-4 rounded-xl mt-3 flex items-center gap-3">
+                            <i class="fas fa-globe text-3xl text-[#2dd4bf]"></i>
+                            <code class="text-sm">https://storytribeapp.com</code>
+                        </div>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">2</div>
+                        <h3 class="text-2xl font-bold mb-3">Start a New Project</h3>
+                        <p>Click "Create New Storyboard" or "Start from Scratch". You'll see a blank canvas with a toolbar on the left containing all the asset libraries.</p>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">3</div>
+                        <h3 class="text-2xl font-bold mb-3">Add & Customize Characters</h3>
+                        <p>Browse the character library. Click on a character to add it to your canvas. Then use the customization panel to:</p>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Change hair style and color</li>
+                            <li>Select pose (standing, sitting, running, etc.)</li>
+                            <li>Adjust facial expression (happy, sad, angry, surprised)</li>
+                            <li>Modify clothing and accessories</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">4</div>
+                        <h3 class="text-2xl font-bold mb-3">Add Props & Backgrounds</h3>
+                        <p>From the same toolbar, choose "Props" – you'll find hundreds of items like furniture, vehicles, animals, and objects. Drag them onto the canvas. For backgrounds, search and drop in instantly – from forests to cityscapes, rooms to fantasy landscapes.</p>
+                    </div>
+
+                    <div class="step-card hover-lift">
+                        <div class="step-number">5</div>
+                        <h3 class="text-2xl font-bold mb-3">Arrange & Export</h3>
+                        <p>Move elements around, resize them, layer them. You can create multiple panels for a full storyboard. When done, export as PNG or PDF – ready to share or print.</p>
+                    </div>
+
+                    <!-- features list -->
+                    <div class="bg-[#1a0b2e] text-white p-8 rounded-3xl my-12 border-2 border-[#2dd4bf]">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i class="fas fa-star text-[#2dd4bf] mr-3"></i> Why Story Tribe Stands Out</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li><strong>No drawing skills needed</strong> – all assets are pre-drawn.</li>
+                            <li><strong>Infinite combinations</strong> – mix and match to create unique characters.</li>
+                            <li><strong>Huge prop library</strong> – from medieval swords to modern laptops.</li>
+                            <li><strong>Instant backgrounds</strong> – search and drop, no uploading.</li>
+                            <li><strong>Free forever</strong> – with optional paid plans for extra assets.</li>
+                            <li><strong>Perfect for filmmakers, teachers, and authors.</strong></li>
+                        </ul>
+                    </div>
+
+                    <!-- call to action buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 items-center justify-center my-12">
+                        <a href="https://storytribeapp.com" target="_blank" rel="nofollow noopener" class="btn-story"><i class="fas fa-paint-brush"></i> Start Storyboarding</a>
+                        <a href="https://storytribeapp.com/gallery" target="_blank" rel="nofollow noopener" class="btn-outline-story"><i class="fas fa-images"></i> View Gallery</a>
+                    </div>
+
+                    <!-- use cases -->
+                    <h2 class="text-3xl font-bold mt-12 mb-4 text-[#1a0b2e]">Who Should Use Story Tribe?</h2>
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#2dd4bf]">
+                            <i class="fas fa-video text-3xl text-[#2dd4bf] mb-2"></i>
+                            <h5 class="font-bold">Filmmakers</h5>
+                            <p class="text-sm">Visualize scenes, plan camera angles, and communicate vision to crew.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#a78bfa]">
+                            <i class="fas fa-chalkboard-teacher text-3xl text-[#a78bfa] mb-2"></i>
+                            <h5 class="font-bold">Teachers</h5>
+                            <p class="text-sm">Create visual aids for storytelling lessons or history scenes.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#f472b6]">
+                            <i class="fas fa-pen-fancy text-3xl text-[#f472b6] mb-2"></i>
+                            <h5 class="font-bold">Writers</h5>
+                            <p class="text-sm">Bring your book's scenes to life and share with publishers.</p>
+                        </div>
+                    </div>
+
+                    <!-- example scenario -->
+                    <div class="highlight-story mt-10">
+                        <p><i class="fas fa-lightbulb text-[#2dd4bf] mr-2"></i> <strong>Example:</strong> Imagine you're writing a fantasy novel. You need a scene where a knight meets a dragon in a forest. With Story Tribe, you can create a knight character (choose armor, pose, expression), add a dragon prop, drop in a forest background, and arrange them. In 5 minutes, you have a visual reference for your chapter.</p>
+                    </div>
+
+                    <p class="mt-6">Story Tribe is also great for creating social media comics, planning animations, or even just having fun designing characters. The best part? It's completely free to start, with a huge library of assets that grows regularly.</p>
+
+                    <div class="text-center mt-12">
+                        <a href="https://x.com/yzeupdates" target="_blank" class="bg-[#1a0b2e] text-white px-10 py-4 rounded-full inline-flex items-center text-xl font-semibold shadow-2xl hover:bg-[#2d1a4a] transition"><i class="fab fa-x-twitter mr-3 text-2xl text-[#2dd4bf]"></i> Follow @yzeupdates for more creative tools</a>
+                    </div>
+
+                </div>
+            </div>
+        </article>
+
+        <!-- share section -->
+        <div class="bg-white/90 rounded-[48px] shadow-xl p-8 mb-10 flex flex-wrap items-center justify-between gap-4 border-2 border-[#2dd4bf]">
+            <h3 class="text-xl font-bold text-[#1a0b2e]"><i class="fas fa-share-alt text-[#2dd4bf] mr-2"></i> Share this storyboarding tool</h3>
+            <div class="flex gap-3 flex-wrap">
+                <a href="https://x.com/yzeupdates" target="_blank" class="bg-black text-white px-5 py-3 rounded-full hover:bg-gray-800 transition shadow"><i class="fab fa-x-twitter mr-2"></i>X</a>
+                <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" class="bg-[#1877F2] text-white px-5 py-3 rounded-full hover:bg-blue-700 transition shadow"><i class="fab fa-facebook mr-2"></i>Facebook</a>
+                <a href="https://youtube.com/@yzeupdates" target="_blank" class="bg-red-600 text-white px-5 py-3 rounded-full hover:bg-red-700 transition shadow"><i class="fab fa-youtube mr-2"></i>YouTube</a>
+                <a href="https://www.instagram.com/yzeupdates" target="_blank" class="bg-pink-600 text-white px-5 py-3 rounded-full hover:bg-pink-700 transition shadow"><i class="fab fa-instagram mr-2"></i>Instagram</a>
+            </div>
+        </div>
+
+        <!-- comments -->
+        <div class="bg-white rounded-[48px] shadow-xl p-8 border-2 border-[#2dd4bf]">
+            <h3 class="text-2xl font-bold mb-6 text-[#1a0b2e]">💬 Creative Community</h3>
+            <div class="mb-8 p-6 bg-[#faf5ff] rounded-3xl">
+                <h4 class="text-lg font-semibold mb-4">Share your storyboards</h4>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" name="name" placeholder="Your name or alias" required class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#2dd4bf] bg-white" />
+                        <select name="rating" class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#2dd4bf] bg-white">
+                            <option value="0">No rating</option> <option value="5">5 Stars</option> <option value="4">4 Stars</option> <option value="3">3 Stars</option> <option value="2">2 Stars</option> <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    <textarea name="comment" placeholder="What story did you visualize? Share a link if you can!" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#2dd4bf] bg-white mb-4" rows="3"></textarea>
+                    <button type="submit" class="bg-[#1a0b2e] text-white px-8 py-3 rounded-xl hover:bg-[#2d1a4a] transition shadow-md text-lg font-medium">Post comment</button>
+                </form>
+            </div>
+            <div class="space-y-4" id="comments-list"></div>
+        </div>
+    </div>
+</main>
+
+<!-- footer with categories -->
+<footer class="bg-[#1a0b2e] text-white py-12 border-t-2 border-[#2dd4bf] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-extrabold mb-4"><span class="text-[#2dd4bf]">Yze</span>Updates</h3>
+                <p class="text-gray-400">Get the latest updates on earning money, technology, AI, and essential tools to enhance your life.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="index.html" class="hover:text-[#2dd4bf] transition">Home</a></li>
+                    <li><a href="articles.html" class="hover:text-[#2dd4bf] transition">Articles</a></li>
+                    <li><a href="about.html" class="hover:text-[#2dd4bf] transition">About</a></li>
+                    <li><a href="contact.html" class="hover:text-[#2dd4bf] transition">Contact</a></li>
+                    <li><a href="privacy.html" class="hover:text-[#2dd4bf] transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="articles.html#money-making" class="hover:text-[#2dd4bf] transition">Money Making</a></li>
+                    <li><a href="articles.html#hacking-tools" class="hover:text-[#2dd4bf] transition">Hacking Tools</a></li>
+                    <li><a href="articles.html#ai-technology" class="hover:text-[#2dd4bf] transition">AI & Technology</a></li>
+                    <li><a href="articles.html#technology" class="hover:text-[#2dd4bf] transition">Technology</a></li>
+                    <li><a href="articles.html#digital-tools" class="hover:text-[#2dd4bf] transition">Digital Tools</a></li>
+                    <li><a href="articles.html#scam-alert" class="hover:text-[#2dd4bf] transition">Scam Alert</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                <div class="flex space-x-4">
+                    <a href="https://x.com/yzeupdates" target="_blank" class="text-gray-400 hover:text-[#2dd4bf] text-2xl transition"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" class="text-gray-400 hover:text-[#2dd4bf] text-2xl transition"><i class="fab fa-facebook"></i></a>
+                    <a href="https://youtube.com/@yzeupdates" target="_blank" class="text-gray-400 hover:text-[#2dd4bf] text-2xl transition"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/yzeupdates" target="_blank" class="text-gray-400 hover:text-[#2dd4bf] text-2xl transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            © 2025 YzeUpdates. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('active'); }
+
+// Firebase config
+const firebaseConfig = {
+    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    authDomain: "comment-4e9fa.firebaseapp.com",
+    databaseURL: "https://comment-4e9fa-default-rtdb.firebaseio.com",
+    projectId: "comment-4e9fa",
+    storageBucket: "comment-4e9fa.appspot.com",
+    messagingSenderId: "831081959449",
+    appId: "1:831081959449:web:22f657b7dc6025cb301a88"
+};
+const app = firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const commentsRef = database.ref('storytribe-comments');
+
+function handleFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value;
+    const rating = form.rating.value;
+    const comment = form.comment.value;
+    if (!name || !comment) return alert('Please fill in name and comment');
+    commentsRef.push({ name, rating: rating || 0, comment, timestamp: Date.now() })
+        .then(() => {
+            const msg = document.createElement('div');
+            msg.className = 'bg-green-100 border border-green-400 text-green-700 p-4 rounded-xl mb-4';
+            msg.innerText = '✅ Thanks for sharing your story!';
+            form.prepend(msg);
+            form.reset();
+            setTimeout(() => msg.remove(), 4000);
+        });
+}
+
+function displayComments(snapshot) {
+    const list = document.getElementById('comments-list');
+    list.innerHTML = '';
+    const comments = [];
+    snapshot.forEach(ch => comments.push({ id: ch.key, ...ch.val() }));
+    comments.sort((a,b) => b.timestamp - a.timestamp);
+    if (!comments.length) {
+        list.innerHTML = '<p class="text-gray-500 italic">No comments yet — be the first to share your storyboard.</p>';
+        return;
+    }
+    comments.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'border-b border-gray-200 pb-4 mb-4';
+        const stars = c.rating > 0 ? Array(parseInt(c.rating)).fill('<i class="fas fa-star text-yellow-400"></i>').join('') : '';
+        div.innerHTML = `
+            <div class="flex items-center justify-between"><span class="font-bold text-[#1a0b2e]">${c.name}</span>${stars ? '<div>'+stars+'</div>' : ''}</div>
+            <p class="text-gray-700 my-2">${c.comment}</p>
+            <span class="text-xs text-gray-400">${new Date(c.timestamp).toLocaleString()}</span>
+        `;
+        list.appendChild(div);
+    });
+}
+document.addEventListener('DOMContentLoaded', () => commentsRef.on('value', displayComments));
+</script>
+
+
+</script>
+</body>
+</html>
