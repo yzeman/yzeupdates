@@ -108,6 +108,55 @@ articles.sort((a, b) => {
 fs.writeFileSync(path.join(root, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
 console.log("Generated articles.json with " + articles.length + " article pages.");
 
+// Keep the article directory crawlable without JavaScript by writing the same
+// article cards into the initial HTML. The client-side search still hydrates
+// and filters this grid after articles.json loads successfully.
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+function renderStaticArticleCard(article) {
+  const title = escapeHtml(article.title);
+  const image = escapeHtml(article.image);
+  const category = escapeHtml(article.category);
+  const categoryClass = escapeHtml(article.categoryClass);
+  const excerpt = escapeHtml(article.excerpt);
+  const date = escapeHtml(article.date || "");
+  const url = escapeHtml(article.url);
+  const rating = article.rating
+    ? '<span class="text-yellow-400" aria-label="' + escapeHtml(article.rating) + ' out of 5 stars">' +
+      '<i class="fas fa-star" aria-hidden="true"></i> ' + escapeHtml(article.rating) + '</span>'
+    : '<span class="text-gray-400 text-sm">No rating yet</span>';
+  return [
+    '<article class="article-card">',
+    '  <div class="h-48 overflow-hidden"><img src="' + image + '" alt="' + title + '" width="480" height="192" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>',
+    '  <div class="p-6">',
+    '    <div class="category-badge text-white ' + categoryClass + ' inline-block mb-3">' + category + '</div>',
+    '    <h3 class="text-xl font-bold mb-3 text-gray-800 font-inter">' + title + '</h3>',
+    '    <p class="text-gray-600 mb-4 font-roboto">' + excerpt + '</p>',
+    '    <div class="flex justify-between items-center text-sm text-gray-500 mb-4"><span>YzeUpdates</span><span>' + date + '</span></div>',
+    '    <div class="flex justify-between items-center"><div class="flex items-center">' + rating + '</div>',
+    '      <a href="' + url + '" class="text-blue-600 hover:text-blue-800 font-medium group">Read <span class="sr-only">' + title + '</span> <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></a>',
+    '    </div>',
+    '  </div>',
+    '</article>'
+  ].join("\n");
+}
+const articlesPagePath = path.join(root, "articles.html");
+if (fs.existsSync(articlesPagePath)) {
+  let articlesPage = fs.readFileSync(articlesPagePath, "utf8");
+  const marker = "<!-- YZEUPDATES_STATIC_ARTICLE_CARDS -->";
+  if (articlesPage.includes(marker)) {
+    const staticCards = articles.map(renderStaticArticleCard).join("\n");
+    articlesPage = articlesPage.replace(marker, marker + "\n" + staticCards);
+    fs.writeFileSync(articlesPagePath, articlesPage);
+    console.log("Rendered " + articles.length + " crawlable article cards into articles.html.");
+  } else {
+    console.warn("Static article-card marker missing; articles.html was not modified.");
+  }
+}
+
  
 // Keep search-engine discovery files in sync with the actual published pages.
 const siteUrl = "https://yzeupdates.onrender.com";
