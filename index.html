@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YzeUpdates - Stay Updated, Stay Ahead</title>
     <meta name="description" content="Discover practical guides, technology news, AI tools, cybersecurity tips, digital tools, and ways to make money online with YzeUpdates.">
-    <meta name="keywords" content="YzeUpdates, yzeupdates, yze updates, yze updates lat, technology, AI, cybersecurity, money making, gadgets, blog">
+    <meta name="keywords" content="YzeUpdates, technology, artificial intelligence, cybersecurity, digital tools, online opportunities, practical guides">
     <meta name="author" content="YzeUpdates">
     
     <!-- Open Graph Meta Tags -->
@@ -132,6 +132,18 @@
     margin-top: 15px;
     animation: fadeIn 0.6s ease-out;
 }
+
+/* YzeUpdates homepage polish — visual-only; existing interactions remain unchanged. */
+.yze-home-hero{position:relative;isolation:isolate;overflow:hidden;background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.14),transparent 32%),radial-gradient(circle at 88% 80%,rgba(56,189,248,.18),transparent 30%)}
+.yze-home-hero h1{letter-spacing:-.035em;text-wrap:balance}
+.yze-home-hero p{color:rgba(255,255,255,.88);line-height:1.75;text-wrap:balance}
+.yze-home-hero a{box-shadow:0 10px 28px rgba(15,23,42,.18)}
+#featured-articles-grid .article-card{border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.07);transition:transform .22s ease,box-shadow .22s ease}
+#featured-articles-grid .article-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(15,23,42,.13)}
+#featured-articles-grid .article-card>img{height:210px;object-fit:cover;background:#e2e8f0}
+#featured-articles-grid .article-card h3{line-height:1.35}
+@media(max-width:640px){.yze-home-hero{padding-top:4.25rem;padding-bottom:4.25rem}#featured-articles-grid .article-card>img{height:190px}}
+
 </style>
 </head>
 <body class="bg-gray-50">
@@ -173,13 +185,13 @@
     <main>
         
         <!-- Hero Section -->
-        <div class="bg-gradient-to-r from-blue-600 to-purple-700 text-white py-20">
+        <div class="yze-home-hero bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <h1 class="text-3xl md:text-5xl font-bold mb-6 font-inter">
                     Stay Updated, Stay Ahead
                 </h1>
                 <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-roboto">
-                    Get the latest updates on earning money, technology, AI, and essential tools to enhance your life
+                    Practical guides on technology, AI, online safety, digital tools, and real-world ways to make the most of the internet.
                 </p>
                 <a href="articles.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 inline-block">
                     Explore Articles
