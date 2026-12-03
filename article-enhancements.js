@@ -43,6 +43,21 @@ main article .prose th,main article .prose td{border:1px solid #e2e8f0;padding:.
 .yze-post-link small{display:block;padding:12px 13px 0;color:#64748b;font-size:.75rem}
 .yze-post-link span{padding-top:5px}
 @media(max-width:640px){main article{border-radius:12px!important}main article>div{padding:20px 17px!important}main article .prose{font-size:1rem}.yze-post-nav-grid{grid-template-columns:1fr}}
+
+/* Accessible contrast for dark call-to-action buttons found in older articles. */
+main article button[class*="bg-gray-7"],main article button[class*="bg-gray-8"],main article button[class*="bg-gray-9"],
+main article a[class*="bg-gray-7"],main article a[class*="bg-gray-8"],main article a[class*="bg-gray-9"],
+main article button[class*="bg-slate-7"],main article button[class*="bg-slate-8"],main article button[class*="bg-slate-9"],
+main article a[class*="bg-slate-7"],main article a[class*="bg-slate-8"],main article a[class*="bg-slate-9"],
+main article button[class*="bg-blue-"],main article button[class*="bg-indigo-"],main article button[class*="bg-purple-"],
+main article button[class*="bg-red-"],main article button[class*="bg-green-"],main article button[class*="bg-emerald-"],
+main article button[class*="bg-teal-"],main article button[class*="bg-cyan-"],main article button[class*="bg-orange-"],
+main article a[class*="bg-blue-"],main article a[class*="bg-indigo-"],main article a[class*="bg-purple-"],
+main article a[class*="bg-red-"],main article a[class*="bg-green-"],main article a[class*="bg-emerald-"],
+main article a[class*="bg-teal-"],main article a[class*="bg-cyan-"],main article a[class*="bg-orange-"]{
+ color:#fff!important;
+}
+main article button[class*="bg-"] *,main article a[class*="bg-"] *{color:inherit!important}
 `;
 document.head.appendChild(css);
 
