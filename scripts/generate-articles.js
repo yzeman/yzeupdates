@@ -127,10 +127,7 @@ function renderStaticArticleCard(article) {
   const excerpt = escapeHtml(article.excerpt);
   const date = escapeHtml(article.date || "");
   const url = escapeHtml(article.url);
-  const rating = article.rating
-    ? '<span class="text-yellow-400" aria-label="' + escapeHtml(article.rating) + ' out of 5 stars">' +
-      '<i class="fas fa-star" aria-hidden="true"></i> ' + escapeHtml(article.rating) + '</span>'
-    : '<span class="text-gray-400 text-sm">No rating yet</span>';
+  const rating = '<span class="text-gray-500 text-sm" data-yze-rating="1" data-article-slug="' + escapeHtml(article.url.replace(/\\.html$/i, "")) + '">No rating yet</span>';
   return [
     '<article class="article-card">',
     '  <div class="h-48 overflow-hidden"><img src="' + image + '" alt="' + title + '" width="480" height="192" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>',
@@ -234,6 +231,10 @@ for (const file of files) {
   const enhancementScript = '<script src="/article-enhancements.js" defer></script>';
   if (!html.includes('/article-enhancements.js')) {
     html = html.replace(/<\/body>/i, enhancementScript + '\n</body>');
+  }
+  const ratingsScript = '<script src="/article-ratings.js" defer></script>';
+  if (!html.includes('/article-ratings.js')) {
+    html = html.replace(/<\/body>/i, ratingsScript + '\n</body>');
   }
   fs.writeFileSync(filePath, html);
 }
