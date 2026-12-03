@@ -165,7 +165,7 @@
                 </div>
             </div>
             <div class="md:hidden">
-                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
+                <button type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
             </div>
@@ -566,6 +566,29 @@ document.addEventListener('DOMContentLoaded', addFadeInAnimation);
 </script>
 
 <script>
+// Request appropriately sized versions from image CDNs that support resizing.
+function optimizeArticleImage(source) {
+    try {
+        const imageUrl = new URL(source, window.location.href);
+        if (imageUrl.hostname === 'images.unsplash.com') {
+            imageUrl.searchParams.set('auto', 'format');
+            imageUrl.searchParams.set('fit', 'crop');
+            imageUrl.searchParams.set('w', '640');
+            imageUrl.searchParams.set('q', '65');
+        } else if (imageUrl.hostname === 'images.pexels.com') {
+            imageUrl.searchParams.set('auto', 'compress');
+            imageUrl.searchParams.set('cs', 'tinysrgb');
+            imageUrl.searchParams.set('w', '640');
+            imageUrl.searchParams.set('h', '400');
+            imageUrl.searchParams.set('dpr', '1');
+            imageUrl.searchParams.set('q', '70');
+        }
+        return imageUrl.toString();
+    } catch (error) {
+        return source;
+    }
+}
+
 // Automatically refresh the homepage Featured Articles from the shared article catalogue.
 // Existing cards remain visible if the catalogue cannot be loaded.
 document.addEventListener('DOMContentLoaded', async function () {
@@ -596,9 +619,13 @@ document.addEventListener('DOMContentLoaded', async function () {
             card.dataset.keywords = article.keywords || '';
 
             const image = makeElement('img', 'w-full h-48 object-cover');
-            image.src = article.image || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800';
+            image.src = optimizeArticleImage(article.image || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800');
             image.alt = article.title;
-            image.loading = 'lazy';
+            image.width = 640;
+            image.height = 360;
+            image.loading = featured.indexOf(article) === 0 ? 'eager' : 'lazy';
+            image.decoding = 'async';
+            if (featured.indexOf(article) === 0) image.fetchPriority = 'high';
             image.onerror = function () {
                 this.onerror = null;
                 this.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800';
