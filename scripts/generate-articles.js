@@ -113,8 +113,16 @@ for (const file of files) {
   for (const key of Object.keys(schema)) if (schema[key] === undefined) delete schema[key];
   const block = '<!-- YZEUPDATES_ARTICLE_SCHEMA -->\n<script type="application/ld+json">\n' +
     JSON.stringify(schema, null, 2) + '\n</script>';
-  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonicalUrl + '">');
-  html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + canonicalUrl + '">');
+  if (/<link\s+rel=["']canonical["']/i.test(html)) {
+    html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonicalUrl + '">');
+  } else {
+    html = html.replace(/<head[^>]*>/i, (head) => head + '\n<link rel="canonical" href="' + canonicalUrl + '">');
+  }
+  if (/<meta\s+property=["']og:url["']/i.test(html)) {
+    html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + canonicalUrl + '">');
+  } else {
+    html = html.replace(/<head[^>]*>/i, (head) => head + '\n<meta property="og:url" content="' + canonicalUrl + '">');
+  }
   if (/<!-- YZEUPDATES_ARTICLE_SCHEMA -->[\s\S]*?<\/script>/i.test(html)) {
     html = html.replace(/<!-- YZEUPDATES_ARTICLE_SCHEMA -->[\s\S]*?<\/script>/i, block);
   } else {
