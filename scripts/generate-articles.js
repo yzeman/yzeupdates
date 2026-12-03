@@ -52,10 +52,12 @@ const articles = files.map((file) => {
     ((html.match(/<article\b[\s\S]{0,6000}?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1]) ||
     "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800";
   const date = firstMatch(html, /fa-calendar(?:-alt)?[^>]*>[\s\S]*?<\/i>\s*([^<]{4,30})/i);
+  const ratingMatch = html.match(/"ratingValue"\s*:\s*"?([1-5](?:\.\d+)?)"?/i) || html.match(/class=["'][^"']*rating[^"']*["'][^>]*>\s*([1-5](?:\.\d+)?)/i);
+  const rating = ratingMatch ? Number(ratingMatch[1]) : null;
   return {
     title, excerpt: description || "Read the latest update: " + title + ".",
     category, categoryClass: categoryStyles[category.toLowerCase()] || "bg-gradient-to-r from-blue-500 to-cyan-500",
-    keywords, date, rating: 4.7, image, url: file
+    keywords, date, rating, image, url: file
   };
 });
 articles.sort((a, b) => {
