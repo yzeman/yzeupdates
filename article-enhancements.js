@@ -23,7 +23,7 @@ main article .prose h2{font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.25;lett
 main article .prose h3{font-size:clamp(1.18rem,2.5vw,1.45rem);line-height:1.35;margin:1.8rem 0 .75rem;scroll-margin-top:6rem}
 main article .prose ul,main article .prose ol{padding-left:1.5rem;margin:0 0 1.35rem}
 main article .prose li{padding-left:.2rem;margin:.45rem 0;line-height:1.75}
-main article .prose a{color:#2563eb;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+main article .prose a{color:#2563eb;text-decoration:none;overflow-wrap:anywhere}main article .prose a:hover{text-decoration:underline;text-underline-offset:3px}
 main article .prose img{max-width:100%;height:auto;border-radius:12px}
 main article .prose iframe{max-width:100%;border-radius:12px}
 main article .prose blockquote{border-left:4px solid #60a5fa;background:#f8fafc;padding:1rem 1.2rem;border-radius:0 10px 10px 0;margin:1.5rem 0;color:#475569}
