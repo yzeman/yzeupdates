@@ -121,10 +121,10 @@ for (const file of files) {
   const filePath = path.join(root, file);
   let html = fs.readFileSync(filePath, "utf8");
   const canonicalUrl = siteUrl + "/" + file;
-  const sourceTitle = meta(html, "og:title") || firstMatch(html, /<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || file;
+  const sourceTitle = meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
   const title = makeSeoTitle(sourceTitle);
   const description = makeSeoDescription(meta(html, "description") || meta(html, "og:description"));
-  html = html.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i, "<title>" + title.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</title>");
+  html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, "<title>" + title.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</title>");
   html = setMetaContent(html, "og:title", title);
   if (description) {
     html = setMetaContent(html, "description", description);
