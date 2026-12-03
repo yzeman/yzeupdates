@@ -178,7 +178,7 @@
             <h2 class="text-3xl font-bold text-center mb-12 text-gray-800 font-inter">
                 Featured Articles
             </h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="featured-articles-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
                 <!-- Article 1: Free Website Builder -->
 <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover article-card" 
@@ -538,5 +538,86 @@ function addFadeInAnimation() {
 // Initialize animations when page loads
 document.addEventListener('DOMContentLoaded', addFadeInAnimation);
 </script>
+
+<script>
+// Automatically refresh the homepage Featured Articles from the shared article catalogue.
+// Existing cards remain visible if the catalogue cannot be loaded.
+document.addEventListener('DOMContentLoaded', async function () {
+    const grid = document.getElementById('featured-articles-grid');
+    if (!grid) return;
+
+    const makeElement = (tag, className, value) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (value !== undefined) element.textContent = value;
+        return element;
+    };
+
+    try {
+        const response = await fetch('articles.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load article catalogue');
+        const articles = await response.json();
+        if (!Array.isArray(articles) || !articles.length) throw new Error('Article catalogue is empty');
+
+        const featured = articles.filter(article => article && article.url && article.title).slice(0, 3);
+        if (!featured.length) throw new Error('No valid featured articles found');
+
+        const cards = featured.map(article => {
+            const card = makeElement('article', 'bg-white rounded-lg shadow-lg overflow-hidden card-hover article-card');
+            card.dataset.category = article.category || '';
+            card.dataset.title = article.title || '';
+            card.dataset.excerpt = article.excerpt || '';
+            card.dataset.keywords = article.keywords || '';
+
+            const image = makeElement('img', 'w-full h-48 object-cover');
+            image.src = article.image || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800';
+            image.alt = article.title;
+            image.loading = 'lazy';
+            image.onerror = function () {
+                this.onerror = null;
+                this.src = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800';
+            };
+            card.appendChild(image);
+
+            const content = makeElement('div', 'p-6');
+            const category = makeElement('div', 'text-sm text-white px-3 py-1 rounded-full inline-block font-semibold mb-2', article.category || 'Technology');
+            const categoryClasses = (article.categoryClass || 'bg-gradient-to-r from-blue-500 to-cyan-500').split(/\s+/).filter(Boolean);
+            category.classList.add(...categoryClasses);
+            content.appendChild(category);
+
+            const heading = makeElement('h3', 'text-xl font-bold mb-3 text-gray-800 font-inter');
+            const titleLink = makeElement('a', 'hover:text-blue-600 transition-colors', article.title);
+            titleLink.href = article.url;
+            heading.appendChild(titleLink);
+            content.appendChild(heading);
+
+            content.appendChild(makeElement('p', 'text-gray-600 mb-4 font-roboto', article.excerpt || 'Read the latest update from YzeUpdates.'));
+
+            const meta = makeElement('div', 'flex justify-between items-center text-sm text-gray-500 mb-4');
+            meta.appendChild(makeElement('span', '', 'YzeUpdates'));
+            const validDate = /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(article.date || '');
+            meta.appendChild(makeElement('span', '', validDate ? article.date : ''));
+            content.appendChild(meta);
+
+            const footer = makeElement('div', 'flex justify-end items-center');
+            const readMore = makeElement('a', 'text-blue-600 hover:text-blue-800 font-medium group', 'Read More ');
+            readMore.href = article.url;
+            const arrow = makeElement('i', 'fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1');
+            arrow.setAttribute('aria-hidden', 'true');
+            readMore.appendChild(arrow);
+            footer.appendChild(readMore);
+            content.appendChild(footer);
+
+            card.appendChild(content);
+            return card;
+        });
+
+        grid.replaceChildren(...cards);
+    } catch (error) {
+        console.warn('Featured Articles stayed on the existing homepage cards:', error);
+    }
+});
+</script>
+
 </body>
 </html>
