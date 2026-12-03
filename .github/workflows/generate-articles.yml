@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add article-*.html articles.json sitemap.xml robots.txt article-enhancements.js
+          git add article-*.html articles.html articles.json sitemap.xml robots.txt article-enhancements.js
           if git diff --cached --quiet; then
             echo "Article catalogue is already up to date."
           else
