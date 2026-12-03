@@ -180,7 +180,10 @@ console.log("Generated sitemap.xml with " + uniquePages.length + " public URLs a
 // URL with the currently active Render preview domain.
 for (const file of files) {
   const filePath = path.join(root, file);
-  let html = fs.readFileSync(filePath, "utf8");\n  html = /<footer\\b[\\s\\S]*?<\\/footer>/i.test(html)\n    ? html.replace(/<footer\\b[\\s\\S]*?<\\/footer>/i, sharedFooter)\n    : html.replace(/<\\/body>/i, sharedFooter + "\\n</body>");
+  let html = fs.readFileSync(filePath, "utf8");
+  html = /<footer\b[\s\S]*?<\/footer>/i.test(html)
+    ? html.replace(/<footer\b[\s\S]*?<\/footer>/i, sharedFooter)
+    : html.replace(/<\/body>/i, sharedFooter + "\n</body>");
   const canonicalUrl = siteUrl + "/" + file;
   const sourceTitle = firstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
   const title = makeSeoTitle(sourceTitle);
