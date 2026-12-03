@@ -235,3 +235,5 @@ for (const file of files) {
   fs.writeFileSync(filePath, html);
 }
 console.log("Added BlogPosting structured data and preview-domain canonical URLs to " + files.length + " articles.");
+
+// Retry catalogue generation after shared footer rollout.
