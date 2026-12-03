@@ -350,7 +350,7 @@ function renderArticles(articlesToRender) {
                         </div>
                         <span class="text-gray-500">${escapeHtml(article.rating)}</span>
                     </div>
-                    <a href="article-${articleSlug}.html" class="text-blue-600 hover:text-blue-800 font-medium group">
+                    <a href="${escapeHtml(article.url || `article-${articleSlug}.html`)}" class="text-blue-600 hover:text-blue-800 font-medium group">
                         Read More <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
                     </a>
                 </div>
