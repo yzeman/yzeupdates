@@ -1,0 +1,37 @@
+name: Generate article catalogue
+on:
+  push:
+    branches: [main]
+    paths:
+      - "article-*.html"
+      - "articles.html"
+      - "scripts/generate-articles.js"
+      - ".github/workflows/generate-articles.yml"
+permissions:
+  contents: write
+jobs:
+  generate-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate article catalogue
+        run: node scripts/generate-articles.js
+      - name: Commit updated catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles.json
+          if git diff --cached --quiet; then
+            echo "Article catalogue is already up to date."
+          else
+            git commit -m "Update automatic article catalogue"
+            git push
+          fi
