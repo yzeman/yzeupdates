@@ -57,6 +57,15 @@ function makeSeoDescription(value) {
   if (!/[.!?]$/.test(shortened)) shortened += ".";
   return shortened;
 }
+function normalizeHeadingLevels(html) {
+  let previousLevel = 0;
+  return html.replace(/<(h[1-6])(\\b[^>]*)>([\\s\\S]*?)<\\/\\1>/gi, (full, tag, attributes, content) => {
+    let level = Number(tag.slice(1));
+    if (previousLevel && level > previousLevel + 1) level = previousLevel + 1;
+    previousLevel = level;
+    return "<h" + level + attributes + ">" + content + "</h" + level + ">";
+  });
+}
 const categoryStyles = {
   "ai & technology": "bg-gradient-to-r from-purple-500 to-indigo-500",
   "ai and technology": "bg-gradient-to-r from-purple-500 to-indigo-500",
@@ -130,6 +139,7 @@ for (const file of files) {
     html = setMetaContent(html, "description", description);
     html = setMetaContent(html, "og:description", description);
   }
+  html = normalizeHeadingLevels(html);
   const image = meta(html, "og:image");
   const articleDate = firstMatch(html, /fa-calendar(?:-alt)?[^>]*>[\s\S]*?<\/i>\s*([^<]{4,30})/i);
   const dateMatch = articleDate.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
