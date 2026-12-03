@@ -207,7 +207,7 @@
             <div class="results-container">
                 <h2 class="text-2xl font-bold mb-6 text-gray-800 font-inter">Search Results</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="articles-grid">
-                    <!-- Articles will be displayed here -->
+                    <!-- YZEUPDATES_STATIC_ARTICLE_CARDS -->
                 </div>
                 
                 <div id="no-results" class="text-center py-12 hidden">
@@ -550,8 +550,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!Array.isArray(catalogue)) throw new Error('Article catalogue has an invalid format.');
         articles = catalogue;
     } catch (error) {
+        // Keep the server-rendered article links visible if the catalogue request fails.
         console.error('YzeUpdates article catalogue:', error);
-        articles = [];
+        return;
     }
     initPage();
 });
