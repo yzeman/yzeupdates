@@ -43,7 +43,8 @@ const articles = files.map((file) => {
   const pageTitle = meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const title = (h1 || pageTitle || file.replace(/^article-/, "").replace(/\.html$/i, "").replace(/-/g, " "))
     .replace(/\s*[-|]\s*YzeUpdates\s*$/i, "").trim();
-  const category = firstMatch(html, /<div\b[^>]*class=["'][^"']*(?:category|text-sm bg-gradient)[^"']*["'][^>]*>([\s\S]*?)<\/div>/i) || "Technology";
+  const categoryLink = html.match(/<a\b[^>]*href=["']articles\.html#([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
+  const category = (categoryLink ? cleanText(categoryLink[2]) : firstMatch(html, /<div\b[^>]*class=["'][^"']*(?:category|text-sm bg-gradient)[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)) || "Technology";
   const description = meta(html, "og:description") || meta(html, "description");
   const keywords = meta(html, "keywords");
   const image = meta(html, "og:image") ||
