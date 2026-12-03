@@ -162,7 +162,7 @@
                 </div>
             </div>
             <div class="md:hidden">
-                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
+                <button type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
             </div>
@@ -289,6 +289,29 @@ function toggleMobileMenu() {
     menu.classList.toggle('active');
 }
 
+// Request appropriately sized versions from image CDNs that support resizing.
+function optimizeArticleImage(source) {
+    try {
+        const imageUrl = new URL(source, window.location.href);
+        if (imageUrl.hostname === 'images.unsplash.com') {
+            imageUrl.searchParams.set('auto', 'format');
+            imageUrl.searchParams.set('fit', 'crop');
+            imageUrl.searchParams.set('w', '640');
+            imageUrl.searchParams.set('q', '65');
+        } else if (imageUrl.hostname === 'images.pexels.com') {
+            imageUrl.searchParams.set('auto', 'compress');
+            imageUrl.searchParams.set('cs', 'tinysrgb');
+            imageUrl.searchParams.set('w', '640');
+            imageUrl.searchParams.set('h', '400');
+            imageUrl.searchParams.set('dpr', '1');
+            imageUrl.searchParams.set('q', '70');
+        }
+        return imageUrl.toString();
+    } catch (error) {
+        return source;
+    }
+}
+
 // Article data is generated from every article-*.html page.
 let articles = [];
 
@@ -331,7 +354,7 @@ function renderArticles(articlesToRender) {
         articleEl.className = 'article-card';
         articleEl.innerHTML = `
             <div class="h-48 overflow-hidden">
-                <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" class="w-full h-full object-cover">
+                <img src="${escapeHtml(optimizeArticleImage(article.image))}" alt="${escapeHtml(article.title)}" width="480" height="192" loading="lazy" decoding="async" class="w-full h-full object-cover">
             </div>
             <div class="p-6">
                 <div class="category-badge text-white ${article.categoryClass} inline-block mb-3">
@@ -355,7 +378,7 @@ function renderArticles(articlesToRender) {
                         </div><span class="text-gray-500">${escapeHtml(article.rating)}</span>` : '<span class="text-gray-400 text-sm">No rating yet</span>'}
                     </div>
                     <a href="${escapeHtml(article.url || `article-${articleSlug}.html`)}" class="text-blue-600 hover:text-blue-800 font-medium group">
-                        Read More <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        Read <span class="sr-only">${escapeHtml(article.title)}</span> <i class="fas fa-arrow-right ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
