@@ -11,6 +11,7 @@
     appId: "1:831081959449:web:22f657b7dc6025cb301a88"
   };
   function loadScript(src) {
+    if (window.firebase && ((src.indexOf("firebase-app-compat") !== -1 && window.firebase.initializeApp) || (src.indexOf("firebase-database-compat") !== -1 && window.firebase.database))) return Promise.resolve();
     return new Promise(function(resolve, reject) {
       var existing = document.querySelector('script[src="' + src + '"]');
       if (existing) {
