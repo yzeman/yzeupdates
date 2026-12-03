@@ -46,7 +46,40 @@ main article .prose th,main article .prose td{border:1px solid #e2e8f0;padding:.
 `;
 document.head.appendChild(css);
 
+function initGuideShare(){
+ const section=document.getElementById("yze-share-guide");
+ if(!section||section.dataset.yzeShareReady==="true")return;
+ section.dataset.yzeShareReady="true";
+ const heading=section.querySelector("h3");
+ const title=(document.querySelector("main article h1")||heading)?.textContent?.trim()||document.title;
+ const url=location.href;
+ const status=section.querySelector("[data-yze-share-status]");
+ const encodedUrl=encodeURIComponent(url),encodedText=encodeURIComponent(title+" "+url);
+ const links={
+  whatsapp:"https://wa.me/?text="+encodedText,
+  facebook:"https://www.facebook.com/sharer/sharer.php?u="+encodedUrl,
+  x:"https://twitter.com/intent/tweet?text="+encodeURIComponent(title)+"&url="+encodedUrl
+ };
+ section.querySelectorAll("[data-yze-share]").forEach(control=>{
+  const type=control.getAttribute("data-yze-share");
+  if(links[type]){control.href=links[type];return;}
+  if(type==="copy")control.addEventListener("click",async()=>{
+   try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
+    else {const field=document.createElement("textarea");field.value=url;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable");}
+    control.innerHTML='<i class="fas fa-check mr-2" aria-hidden="true"></i>Copied!';
+    if(status)status.textContent="Article link copied. You can now paste and share it.";
+    setTimeout(()=>{control.innerHTML='<i class="fas fa-link mr-2" aria-hidden="true"></i>Copy link';},2200);
+   }catch(error){if(status)status.textContent="Could not copy automatically. Please copy the page address from your browser.";}
+  });
+  if(type==="native")control.addEventListener("click",async()=>{
+   if(navigator.share){try{await navigator.share({title,text:"Read this guide:",url});}catch(error){if(error.name!=="AbortError"&&status)status.textContent="Sharing was unavailable. Try WhatsApp, Facebook or X instead.";}}
+   else if(status)status.textContent="Your browser does not support the share menu. Use one of the other share buttons.";
+  });
+ });
+}
 function init(){
+ initGuideShare();
  const article=document.querySelector("main article"),content=article&&article.querySelector(".prose"),h1=article&&article.querySelector("h1");
  if(!article||!content||!h1)return;
 
