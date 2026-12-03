@@ -14,10 +14,9 @@ function cleanText(value = "") {
   return decodeHtml(value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")).trim();
 }
 function meta(html, key) {
-  const escaped = key.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
   const patterns = [
-    new RegExp('<meta\\s+[^>]*(?:property|name)="' + escaped + '"[^>]*content="([^"]*)"[^>]*>', "i"),
-    new RegExp('<meta\\s+[^>]*content="([^"]*)"[^>]*(?:property|name)="' + escaped + '"[^>]*>', "i")
+    new RegExp('<meta\\s+[^>]*(?:property|name)="' + key + '"[^>]*content="([^"]*)"[^>]*>', "i"),
+    new RegExp('<meta\\s+[^>]*content="([^"]*)"[^>]*(?:property|name)="' + key + '"[^>]*>', "i")
   ];
   for (const pattern of patterns) {
     const match = html.match(pattern);
