@@ -72,7 +72,7 @@ console.log("Generated articles.json with " + articles.length + " article pages.
 
  
 // Keep search-engine discovery files in sync with the actual published pages.
-const siteUrl = "https://yzeupdates.lat";
+const siteUrl = "https://yzeupdates.onrender.com";
 const publicPages = ["/", "/articles.html", "/about.html", ...files.map((file) => "/" + file)];
 const uniquePages = [...new Set(publicPages)];
 const sitemap = [
@@ -84,3 +84,43 @@ const sitemap = [
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + siteUrl + "/sitemap.xml\n");
 console.log("Generated sitemap.xml with " + uniquePages.length + " public URLs and robots.txt.");
+
+
+// Add static BlogPosting structured data to each article and align its canonical
+// URL with the currently active Render preview domain.
+for (const file of files) {
+  const filePath = path.join(root, file);
+  let html = fs.readFileSync(filePath, "utf8");
+  const canonicalUrl = siteUrl + "/" + file;
+  const title = meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
+  const description = meta(html, "description") || meta(html, "og:description");
+  const image = meta(html, "og:image");
+  const articleDate = firstMatch(html, /fa-calendar(?:-alt)?[^>]*>[\s\S]*?<\/i>\s*([^<]{4,30})/i);
+  const dateMatch = articleDate.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+    "headline": title.replace(/\s*[-|]\s*YzeUpdates\s*$/i, "").trim(),
+    "description": description || undefined,
+    "image": image || undefined,
+    "author": { "@type": "Organization", "name": "YzeUpdates" },
+    "publisher": { "@type": "Organization", "name": "YzeUpdates" }
+  };
+  if (dateMatch) {
+    schema.datePublished = new Date(+dateMatch[3], +dateMatch[2] - 1, +dateMatch[1]).toISOString().slice(0, 10);
+  }
+  for (const key of Object.keys(schema)) if (schema[key] === undefined) delete schema[key];
+  const block = '<!-- YZEUPDATES_ARTICLE_SCHEMA -->\n<script type="application/ld+json">\n' +
+    JSON.stringify(schema, null, 2) + '\n</script>';
+  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonicalUrl + '">');
+  html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + canonicalUrl + '">');
+  if (/<!-- YZEUPDATES_ARTICLE_SCHEMA -->[\s\S]*?<\/script>/i.test(html)) {
+    html = html.replace(/<!-- YZEUPDATES_ARTICLE_SCHEMA -->[\s\S]*?<\/script>/i, block);
+  } else {
+    html = html.replace(/<\/head>/i, block + '\n</head>');
+  }
+  html = html.replace(/https:\/\/yzeupdates\.lat/gi, siteUrl);
+  fs.writeFileSync(filePath, html);
+}
+console.log("Added BlogPosting structured data and preview-domain canonical URLs to " + files.length + " articles.");
