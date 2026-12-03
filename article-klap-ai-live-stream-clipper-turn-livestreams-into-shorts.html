@@ -453,7 +453,7 @@
                       
                       <!-- Add Comment/Review Form -->
                       <div class="mb-8 p-6 bg-gray-50 rounded-lg">
-                          <h4 class="text-lg font-semibold mb-4">Have you created a website with this method? Share your experience</h4>
+                          <h4 class="text-lg font-semibold mb-4">Have you tried an AI livestream clipping tool? Share your experience</h4>
                           <form onsubmit="handleFormSubmit(event)">
                               <div class="grid md:grid-cols-2 gap-4 mb-4">
                                   <input type="text" name="name" placeholder="Your name" required 
@@ -467,7 +467,7 @@
                                       <option value="1">1 Star</option>
                                   </select>
                               </div>
-                              <textarea name="comment" placeholder="Share your experience creating a free website..." required 
+                              <textarea name="comment" placeholder="Share what worked well, or what you would improve..." required 
                                         class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-4" rows="3"></textarea>
                               <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors">Submit</button>
                           </form>
@@ -554,7 +554,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
-const commentsRef = database.ref('website-builder-comments');
+const commentsRef = database.ref('klap-livestream-clipper-comments');
 
 // Handle form submission
 function handleFormSubmit(event) {
@@ -611,32 +611,40 @@ function displayComments(snapshot) {
     // Sort by timestamp (newest first)
     newComments.sort((a, b) => b.timestamp - a.timestamp);
 
-    // Clear only dynamically added comments (keep samples)
-    const allComments = commentsList.querySelectorAll('.border-b');
-    if (allComments.length > 2) {
-        for (let i = 2; i < allComments.length; i++) {
-            commentsList.removeChild(allComments[i]);
-        }
-    }
+    // Rebuild the list on every Firebase update to prevent duplicate or stale entries.
+    commentsList.replaceChildren();
 
-    // Add new comments
     newComments.forEach(comment => {
         const commentDiv = document.createElement('div');
         commentDiv.className = 'border-b border-gray-200 pb-4';
-        
-        const stars = comment.rating > 0 
-            ? Array(parseInt(comment.rating)).fill('<i class="fas fa-star"></i>').join('')
-            : '';
-        
-        commentDiv.innerHTML = `
-            <div class="flex items-center justify-between mb-2">
-                <span class="font-semibold text-gray-800">${comment.name}</span>
-                ${stars ? `<div class="flex text-yellow-400">${stars}</div>` : ''}
-            </div>
-            <p class="text-gray-700">${comment.comment}</p>
-            <p class="text-sm text-gray-500 mt-2">Posted on ${new Date(comment.timestamp).toLocaleString()}</p>
-        `;
-        
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between mb-2';
+
+        const name = document.createElement('span');
+        name.className = 'font-semibold text-gray-800';
+        name.textContent = comment.name || 'Reader';
+        header.appendChild(name);
+
+        const rating = Math.max(0, Math.min(5, Number(comment.rating) || 0));
+        if (rating > 0) {
+            const stars = document.createElement('span');
+            stars.className = 'text-yellow-400';
+            stars.textContent = '★'.repeat(rating);
+            stars.setAttribute('aria-label', rating + ' out of 5 stars');
+            header.appendChild(stars);
+        }
+
+        const message = document.createElement('p');
+        message.className = 'text-gray-700';
+        message.textContent = comment.comment || '';
+
+        const posted = document.createElement('p');
+        posted.className = 'text-sm text-gray-500 mt-2';
+        const timestamp = Number(comment.timestamp);
+        posted.textContent = timestamp ? 'Posted on ' + new Date(timestamp).toLocaleString() : '';
+
+        commentDiv.append(header, message, posted);
         commentsList.appendChild(commentDiv);
     });
 }
