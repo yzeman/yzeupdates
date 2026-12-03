@@ -502,22 +502,27 @@
                   </article>
 
                   <!-- Share Section -->
-                  <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                  <div class="bg-white rounded-lg shadow-lg p-6 mb-8" id="yze-share-guide">
                       <h3 class="text-lg font-semibold mb-4">Share this guide</h3>
+                      <p class="text-sm text-gray-600 mb-4">Found this guide helpful? Share it with someone who may need it.</p>
                       <div class="flex flex-wrap gap-2">
-                          <a href="https://x.com/oisreal80231?s=21" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
-                              <i class="fab fa-twitter mr-2"></i>Twitter
+                          <a data-yze-share="whatsapp" href="#" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors" target="_blank" rel="noopener noreferrer">
+                              <i class="fab fa-whatsapp mr-2"></i>WhatsApp
                           </a>
-                          <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-900 transition-colors">
-                              <i class="fab fa-facebook mr-2"></i>Facebook
+                          <a data-yze-share="facebook" href="#" class="bg-blue-800 text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors" target="_blank" rel="noopener noreferrer">
+                              <i class="fab fa-facebook-f mr-2"></i>Facebook
                           </a>
-                          <a href="https://youtube.com/@yzeupdates" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
-                              <i class="fab fa-youtube mr-2"></i>YouTube
+                          <a data-yze-share="x" href="#" class="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors" target="_blank" rel="noopener noreferrer">
+                              <i class="fab fa-x-twitter mr-2"></i>X
                           </a>
-                          <a href="https://www.instagram.com/yzeupdates" class="bg-pink-600 text-white px-4 py-2 rounded hover:bg-pink-700 transition-colors">
-                              <i class="fab fa-instagram mr-2"></i>Instagram
-                          </a>
+                          <button type="button" data-yze-share="copy" class="bg-gray-100 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                              <i class="fas fa-link mr-2"></i>Copy link
+                          </button>
+                          <button type="button" data-yze-share="native" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                              <i class="fas fa-share-alt mr-2"></i>More
+                          </button>
                       </div>
+                      <p class="text-xs text-gray-500 mt-3" data-yze-share-status aria-live="polite"></p>
                   </div>
 
                   <!-- Combined Comments/Reviews Section -->
