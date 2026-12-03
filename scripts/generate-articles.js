@@ -35,19 +35,19 @@ function shortenAtWord(value, maxLength) {
   const lastSpace = shortened.lastIndexOf(" ");
   if (lastSpace > Math.floor(maxLength * 0.6)) shortened = shortened.slice(0, lastSpace);
   else shortened = shortened.slice(0, maxLength);
-  return shortened.replace(/[\\s,;:–—-]+$/, "");
+  return shortened.replace(/[\s,;:–—-]+$/, "");
 }
 function makeSeoTitle(value) {
   const suffix = " | YzeUpdates";
-  const core = cleanText(value).replace(/\\s*[-|]\\s*YzeUpdates\\s*$/i, "").trim();
+  const core = cleanText(value).replace(/\s*[-|]\s*YzeUpdates\s*$/i, "").trim();
   return shortenAtWord(core, 60 - suffix.length) + suffix;
 }
 function setMetaContent(html, key, value) {
   const safeValue = String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  return html.replace(/<meta\\b[^>]*>/gi, (tag) => {
-    const identity = tag.match(/\\b(?:name|property)\\s*=\\s*(["'])(.*?)\\1/i);
+  return html.replace(/<meta\b[^>]*>/gi, (tag) => {
+    const identity = tag.match(/\b(?:name|property)\s*=\s*(["'])(.*?)\1/i);
     if (!identity || identity[2].toLowerCase() !== key.toLowerCase()) return tag;
-    return tag.replace(/\\bcontent\\s*=\\s*(["']).*?\\1/i, 'content="' + safeValue + '"');
+    return tag.replace(/\bcontent\s*=\s*(["']).*?\1/i, 'content="' + safeValue + '"');
   });
 }
 function makeSeoDescription(value) {
