@@ -181,6 +181,11 @@ for (const file of files) {
   html = /<footer\b[\s\S]*?<\/footer>/i.test(html)
     ? html.replace(/<footer\b[\s\S]*?<\/footer>/i, sharedFooter)
     : html.replace(/<\/body>/i, sharedFooter + "\n</body>");
+  // Add the current Monetag zone to every article head, including future articles.
+  const monetagArticleTag = '<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>';
+  if (!html.includes('https://quge5.com/88/tag.min.js')) {
+    html = html.replace(/<\\/head>/i, monetagArticleTag + "\n</head>");
+  }
   const canonicalUrl = siteUrl + "/" + file;
   const sourceTitle = firstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
   const title = makeSeoTitle(sourceTitle);
