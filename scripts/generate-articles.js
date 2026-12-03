@@ -129,6 +129,11 @@ for (const file of files) {
     html = html.replace(/<\/head>/i, block + '\n</head>');
   }
   html = html.replace(/https:\/\/yzeupdates\.lat/gi, siteUrl);
+  // Load shared reading-experience enhancements without changing article-specific scripts.
+  const enhancementScript = '<script src="/article-enhancements.js" defer></script>';
+  if (!html.includes('/article-enhancements.js')) {
+    html = html.replace(/<\/body>/i, enhancementScript + '\n</body>');
+  }
   fs.writeFileSync(filePath, html);
 }
 console.log("Added BlogPosting structured data and preview-domain canonical URLs to " + files.length + " articles.");
