@@ -131,16 +131,7 @@
         }
         
 
-        .discovery-section { margin: 0 auto 36px; }
-        .discovery-heading { color:#1f2937; font:700 1.35rem 'Inter',sans-serif; margin:0 0 14px; }
-        .latest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
-        .latest-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; border-radius:14px; background:#fff; text-decoration:none; transition:transform .2s,box-shadow .2s; }
-        .latest-card:hover { transform:translateY(-3px); box-shadow:0 12px 24px rgba(15,23,42,.09); }
-        .latest-card img { width:100%; height:135px; object-fit:cover; background:#e2e8f0; }
-        .latest-card-body { padding:14px; }
-        .latest-card-category { color:#2563eb; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
-        .latest-card-title { color:#1f2937; font-weight:700; line-height:1.4; margin-top:6px; }
-        @media(max-width:640px){ #search-input{height:54px;font-size:16px}.latest-grid{grid-template-columns:1fr} }
+        @media(max-width:640px){ #search-input{height:54px;font-size:16px} }
 
         /* Animations */
         @keyframes fadeIn {
@@ -212,12 +203,6 @@
                     <!-- Suggestions will appear here -->
                 </div>
             </div>
-            <!-- Latest articles -->
-            <section class="discovery-section" aria-labelledby="latest-heading">
-                <h2 id="latest-heading" class="discovery-heading">Latest articles</h2>
-                <div id="latest-articles" class="latest-grid"></div>
-            </section>
-
             <!-- Articles Grid -->
             <div class="results-container">
                 <h2 class="text-2xl font-bold mb-6 text-gray-800 font-inter">Search Results</h2>
@@ -314,35 +299,6 @@ const clearSearchBtn = document.getElementById('clear-search');
 const resetSearchBtn = document.getElementById('reset-search');
 const noResults = document.getElementById('no-results');
 const articlesGrid = document.getElementById('articles-grid');
-
-// Build category navigation and a small latest-articles shelf from the live catalogue.
-function renderDiscoverySections() {
-    const latestContainer = document.getElementById('latest-articles');
-    if (!latestContainer) return;
-
-    latestContainer.innerHTML = '';
-    articles.slice(0, 3).forEach(article => {
-        const card = document.createElement('a');
-        card.className = 'latest-card';
-        card.href = article.url || ('article-'+createSlug(article.title)+'.html');
-        const image = document.createElement('img');
-        image.src = article.image || '';
-        image.alt = '';
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        const body = document.createElement('div');
-        body.className = 'latest-card-body';
-        const category = document.createElement('div');
-        category.className = 'latest-card-category';
-        category.textContent = article.category || 'Technology';
-        const title = document.createElement('div');
-        title.className = 'latest-card-title';
-        title.textContent = article.title || 'Read article';
-        body.append(category, title);
-        card.append(image, body);
-        latestContainer.appendChild(card);
-    });
-}
 
 // Create URL-friendly slug from text
 function createSlug(text) {
@@ -574,7 +530,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error('YzeUpdates article catalogue:', error);
         articles = [];
     }
-    renderDiscoverySections();
     initPage();
 });
 </script>
