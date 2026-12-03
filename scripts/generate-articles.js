@@ -69,4 +69,18 @@ articles.sort((a, b) => {
 });
 fs.writeFileSync(path.join(root, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
 console.log("Generated articles.json with " + articles.length + " article pages.");
-\n\n// Keep search-engine discovery files in sync with the actual published pages.\nconst siteUrl = "https://yzeupdates.lat";\nconst publicPages = ["/", "/articles.html", "/about.html", ...files.map((file) => "/" + file)];\nconst uniquePages = [...new Set(publicPages)];\nconst sitemap = [\n  '<?xml version="1.0" encoding="UTF-8"?>',\n  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',\n  ...uniquePages.map((page) => "  <url><loc>" + siteUrl + page + "</loc></url>"),\n  '</urlset>'\n].join("\\n") + "\\n";\nfs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);\nfs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\\nAllow: /\\n\\nSitemap: " + siteUrl + "/sitemap.xml\\n");\nconsole.log("Generated sitemap.xml with " + uniquePages.length + " public URLs and robots.txt.");\n
+
+ 
+// Keep search-engine discovery files in sync with the actual published pages.
+const siteUrl = "https://yzeupdates.lat";
+const publicPages = ["/", "/articles.html", "/about.html", ...files.map((file) => "/" + file)];
+const uniquePages = [...new Set(publicPages)];
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...uniquePages.map((page) => "  <url><loc>" + siteUrl + page + "</loc></url>"),
+  '</urlset>'
+].join("\n") + "\n";
+fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);
+fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + siteUrl + "/sitemap.xml\n");
+console.log("Generated sitemap.xml with " + uniquePages.length + " public URLs and robots.txt.");
