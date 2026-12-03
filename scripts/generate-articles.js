@@ -241,3 +241,4 @@ for (const file of files) {
 console.log("Added BlogPosting structured data and preview-domain canonical URLs to " + files.length + " articles.");
 
 // Retry catalogue generation after shared footer rollout.
+// Reader ratings are loaded by article-ratings.js on every article and the catalogue.
