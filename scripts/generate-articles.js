@@ -59,7 +59,7 @@ function makeSeoDescription(value) {
 }
 function normalizeHeadingLevels(html) {
   let previousLevel = 0;
-  return html.replace(/<(h[1-6])(\\b[^>]*)>([\\s\\S]*?)<\\/\\1>/gi, (full, tag, attributes, content) => {
+  return html.replace(/<(h[1-6])(\b[^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attributes, content) => {
     let level = Number(tag.slice(1));
     if (previousLevel && level > previousLevel + 1) level = previousLevel + 1;
     previousLevel = level;
