@@ -28,6 +28,35 @@ function firstMatch(html, pattern) {
   const match = html.match(pattern);
   return match ? cleanText(match[1]) : "";
 }
+function shortenAtWord(value, maxLength) {
+  const text = cleanText(value);
+  if (text.length <= maxLength) return text;
+  let shortened = text.slice(0, maxLength + 1);
+  const lastSpace = shortened.lastIndexOf(" ");
+  if (lastSpace > Math.floor(maxLength * 0.6)) shortened = shortened.slice(0, lastSpace);
+  else shortened = shortened.slice(0, maxLength);
+  return shortened.replace(/[\\s,;:–—-]+$/, "");
+}
+function makeSeoTitle(value) {
+  const suffix = " | YzeUpdates";
+  const core = cleanText(value).replace(/\\s*[-|]\\s*YzeUpdates\\s*$/i, "").trim();
+  return shortenAtWord(core, 60 - suffix.length) + suffix;
+}
+function setMetaContent(html, key, value) {
+  const safeValue = String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return html.replace(/<meta\\b[^>]*>/gi, (tag) => {
+    const identity = tag.match(/\\b(?:name|property)\\s*=\\s*(["'])(.*?)\\1/i);
+    if (!identity || identity[2].toLowerCase() !== key.toLowerCase()) return tag;
+    return tag.replace(/\\bcontent\\s*=\\s*(["']).*?\\1/i, 'content="' + safeValue + '"');
+  });
+}
+function makeSeoDescription(value) {
+  const text = cleanText(value);
+  if (text.length <= 160) return text;
+  let shortened = shortenAtWord(text, 159);
+  if (!/[.!?]$/.test(shortened)) shortened += ".";
+  return shortened;
+}
 const categoryStyles = {
   "ai & technology": "bg-gradient-to-r from-purple-500 to-indigo-500",
   "ai and technology": "bg-gradient-to-r from-purple-500 to-indigo-500",
@@ -92,8 +121,15 @@ for (const file of files) {
   const filePath = path.join(root, file);
   let html = fs.readFileSync(filePath, "utf8");
   const canonicalUrl = siteUrl + "/" + file;
-  const title = meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
-  const description = meta(html, "description") || meta(html, "og:description");
+  const sourceTitle = meta(html, "og:title") || firstMatch(html, /<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || file;
+  const title = makeSeoTitle(sourceTitle);
+  const description = makeSeoDescription(meta(html, "description") || meta(html, "og:description"));
+  html = html.replace(/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i, "<title>" + title.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</title>");
+  html = setMetaContent(html, "og:title", title);
+  if (description) {
+    html = setMetaContent(html, "description", description);
+    html = setMetaContent(html, "og:description", description);
+  }
   const image = meta(html, "og:image");
   const articleDate = firstMatch(html, /fa-calendar(?:-alt)?[^>]*>[\s\S]*?<\/i>\s*([^<]{4,30})/i);
   const dateMatch = articleDate.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
