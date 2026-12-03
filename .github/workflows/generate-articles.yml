@@ -6,6 +6,7 @@ on:
       - "article-*.html"
       - "articles.html"
       - "scripts/generate-articles.js"
+      - "article-enhancements.js"
       - ".github/workflows/generate-articles.yml"
 concurrency:
   group: yzeupdates-article-catalogue
@@ -31,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add article-*.html articles.json sitemap.xml robots.txt
+          git add article-*.html articles.json sitemap.xml robots.txt article-enhancements.js
           if git diff --cached --quiet; then
             echo "Article catalogue is already up to date."
           else
