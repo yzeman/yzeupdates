@@ -137,7 +137,7 @@ function renderStaticArticleCard(article) {
     '    <p class="text-gray-600 mb-4 font-roboto">' + excerpt + '</p>',
     '    <div class="flex justify-between items-center text-sm text-gray-500 mb-4"><span>YzeUpdates</span><span>' + date + '</span></div>',
     '    <div class="flex justify-between items-center"><div class="flex items-center">' + rating + '</div>',
-    '      <a href="' + url + '" class="text-blue-600 hover:text-blue-800 font-medium group">Read <span class="sr-only">' + title + '</span> <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></a>',
+    '      <a href="' + url + '" class="article-read-link">Read <span class="sr-only">' + title + '</span> <i class="fas fa-arrow-right ml-1" aria-hidden="true"></i></a>',
     '    </div>',
     '  </div>',
     '</article>'
