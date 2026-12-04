@@ -100,7 +100,7 @@ const articles = files.map((file) => {
   return {
     title, excerpt: description || "Read the latest update: " + title + ".",
     category, categoryClass: categoryStyles[category.toLowerCase()] || "bg-gradient-to-r from-blue-500 to-cyan-500",
-    keywords, date, rating, image, url: file
+    keywords, date, rating, image, priority: Number(meta(html, "article-priority")) || 0, url: file
   };
 });
 articles.sort((a, b) => {
@@ -108,7 +108,7 @@ articles.sort((a, b) => {
     const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     return match ? new Date(+match[3], +match[2] - 1, +match[1]).getTime() : 0;
   };
-  return parseDate(b.date) - parseDate(a.date) || a.title.localeCompare(b.title);
+  return parseDate(b.date) - parseDate(a.date) || (b.priority || 0) - (a.priority || 0) || a.title.localeCompare(b.title);
 });
 fs.writeFileSync(path.join(root, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
 console.log("Generated articles.json with " + articles.length + " article pages.");
