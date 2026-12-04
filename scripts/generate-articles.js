@@ -85,9 +85,9 @@ const articles = files.map((file) => {
   const title = (h1 || pageTitle || file.replace(/^article-/, "").replace(/\.html$/i, "").replace(/-/g, " "))
     .replace(/\s*[-|]\s*YzeUpdates\s*$/i, "").trim();
   // Read category metadata from the article itself, never from footer topic links.
-  const articleContent = html.split(/<footer\\b/i)[0];
-  const categoryLink = articleContent.match(/<a\\b[^>]*href=["\'](?:\\.\\/|\\/)?articles\\.html#([^"\']+)["\'][^>]*>([\\s\\S]*?)<\\/a>/i);
-  let category = (categoryLink ? cleanText(categoryLink[2]) : firstMatch(articleContent, /<div\\b[^>]*class=["\'][^"\']*(?:category|text-sm bg-gradient)[^"\']*["\'][^>]*>([\\s\\S]*?)<\\/div>/i)) || "Technology";
+  const articleContent = html.split(/<footer\b/i)[0];
+  const categoryLink = articleContent.match(/<a\b[^>]*href=["\'](?:\.\/|\/)?articles\.html#([^"\']+)["\'][^>]*>([\s\S]*?)<\/a>/i);
+  let category = (categoryLink ? cleanText(categoryLink[2]) : firstMatch(articleContent, /<div\b[^>]*class=["\'][^"\']*(?:category|text-sm bg-gradient)[^"\']*["\'][^>]*>([\s\S]*?)<\/div>/i)) || "Technology";
   if (/^ai\s*(?:&|and)?\s*technology$/i.test(category.replace(/\s+/g, " "))) category = "AI & Technology";
   const description = meta(html, "og:description") || meta(html, "description");
   const keywords = meta(html, "keywords");
