@@ -110,9 +110,23 @@
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
             background: white;
         }
-        .article-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        /* Hover effects are desktop-only. On touchscreens, :hover can
+           consume the first tap and make links appear unresponsive. */
+        @media (hover: hover) and (pointer: fine) {
+            .article-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            }
+        }
+        @media (hover: none), (pointer: coarse) {
+            .article-card,
+            .article-card:hover {
+                transform: none;
+                transition: box-shadow 0.2s ease;
+            }
+            .article-card:hover {
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            }
         }
         .highlight {
             background-color: #fffbeb;
@@ -161,12 +175,19 @@
             box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22);
             -webkit-tap-highlight-color: transparent;
         }
-        .article-read-link:hover,
         .article-read-link:focus-visible {
             background: #1d4ed8;
             color: #ffffff !important;
             outline: 3px solid rgba(37, 99, 235, 0.22);
             outline-offset: 2px;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .article-read-link:hover {
+                background: #1d4ed8;
+                color: #ffffff !important;
+                outline: 3px solid rgba(37, 99, 235, 0.22);
+                outline-offset: 2px;
+            }
         }
         .article-read-link:active { transform: scale(0.98); }
         @media (max-width: 640px) {
