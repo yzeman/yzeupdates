@@ -1,8 +1,8 @@
-/* YzeUpdates reader ratings: one rating per browser per article. */
+/* YzeUpdates reader ratings: anonymous session-based ratings. */
 (function () {
   "use strict";
   var config = {
-    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    apiKey: "AIzaSySyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
     authDomain: "comment-4e9fa.firebaseapp.com",
     databaseURL: "https://comment-4e9fa-default-rtdb.firebaseio.com",
     projectId: "comment-4e9fa",
@@ -14,9 +14,7 @@
   function loadScript(src) {
     if (window.firebase &&
       ((src.indexOf("firebase-app-compat") !== -1 && window.firebase.initializeApp) ||
-       (src.indexOf("firebase-database-compat") !== -1 && window.firebase.database))) {
-      return Promise.resolve();
-    }
+       (src.indexOf("firebase-database-compat") !== -1 && window.firebase.database))) return Promise.resolve();
     return new Promise(function(resolve, reject) {
       var existing = document.querySelector('script[src="' + src + '"]');
       if (existing) {
@@ -28,10 +26,7 @@
       var script = document.createElement("script");
       script.src = src;
       script.async = true;
-      script.onload = function() {
-        script.dataset.loaded = "1";
-        resolve();
-      };
+      script.onload = function() { script.dataset.loaded = "1"; resolve(); };
       script.onerror = reject;
       document.head.appendChild(script);
     });
@@ -45,210 +40,157 @@
     return window.firebase.database(app);
   }
 
-  // Anonymous voter keys are held only for this page session; no browser storage.
+  // Anonymous voter keys are held only in memory for this page session.
   var voterIds = Object.create(null);
   function browserId(slug) {
-    if (!voterIds[slug]) {
-      voterIds[slug] = "v-" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
-    }
+    if (!voterIds[slug]) voterIds[slug] = "v-" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
     return voterIds[slug];
   }
 
   function summary(snapshot) {
-    var count = 0;
-    var total = 0;
+    var count = 0, total = 0;
     snapshot.forEach(function(child) {
       var vote = child.val() || {};
       var value = Number(vote.stars);
-      if (value >= 1 && value <= 5) {
-        count += 1;
-        total += value;
-      }
+      if (value >= 1 && value <= 5) { count++; total += value; }
     });
     return { count: count, average: count ? total / count : 0 };
   }
 
   function formatSummary(el, data) {
-    el.textContent = data.count
-      ? data.average.toFixed(1) + " ★ · " + data.count + (data.count === 1 ? " rating" : " ratings")
-      : "No rating yet";
+    var value = data.count ? data.average.toFixed(1) + " ★ · " + data.count + (data.count === 1 ? " rating" : " ratings") : "No rating yet";
+    // Avoid creating needless DOM mutations (important for the card observer).
+    if (el.textContent !== value) el.textContent = value;
   }
 
-  /* Build the article widget before Firebase downloads, so it appears immediately. */
   function createArticleWidget(slug) {
     var article = document.querySelector("main article") || document.querySelector("article");
     if (!article || document.getElementById("yze-reader-rating")) return null;
-
     var widget = document.createElement("section");
     widget.id = "yze-reader-rating";
     widget.className = "bg-white rounded-xl border border-gray-200 shadow-sm p-5 my-6";
     widget.setAttribute("aria-labelledby", "yze-rating-title");
-
     var title = document.createElement("h2");
     title.id = "yze-rating-title";
     title.className = "text-lg font-semibold text-gray-900";
     title.textContent = "Rate this article";
-
     var prompt = document.createElement("p");
     prompt.className = "text-sm text-gray-600 mt-1";
     prompt.textContent = "Was this guide helpful? Choose a star rating.";
-
     var stars = document.createElement("div");
     stars.className = "flex items-center gap-2 mt-3";
     stars.setAttribute("role", "group");
     stars.setAttribute("aria-label", "Rate this article from 1 to 5 stars");
-
     var status = document.createElement("p");
     status.className = "text-sm text-gray-600 mt-2";
     status.textContent = "Loading ratings…";
-
-    var buttons = [];
-    var current = 0;
-    var submitVote = function() {};
-
-    for (var n = 1; n <= 5; n++) {
-      (function(value) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.disabled = true;
-        button.className = "text-3xl leading-none text-gray-300 hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 rounded";
-        button.textContent = "★";
-        button.setAttribute("aria-label", value + " out of 5 stars");
-        button.addEventListener("click", function() { submitVote(value); });
-        stars.appendChild(button);
-        buttons.push(button);
-      })(n);
-    }
-
+    var buttons = [], submitVote = function() {};
+    for (var n = 1; n <= 5; n++) (function(value) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.disabled = true;
+      button.className = "text-3xl leading-none text-gray-300 hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 rounded";
+      button.textContent = "★";
+      button.setAttribute("aria-label", value + " out of 5 stars");
+      button.addEventListener("click", function() { submitVote(value); });
+      stars.appendChild(button);
+      buttons.push(button);
+    })(n);
     function paint(value) {
-      current = value;
       buttons.forEach(function(button, index) {
         button.style.color = index < value ? "#d99a00" : "#cbd5e1";
         button.setAttribute("aria-pressed", index + 1 === value ? "true" : "false");
       });
     }
-
     widget.append(title, prompt, stars, status);
     var h1 = article.querySelector("h1");
     if (h1 && h1.parentNode) h1.parentNode.insertBefore(widget, h1.nextSibling);
     else article.insertBefore(widget, article.firstChild);
-
-    return {
-      slug: slug,
-      status: status,
-      prompt: prompt,
-      buttons: buttons,
-      paint: paint,
-      setSubmit: function(fn) { submitVote = fn; }
-    };
+    return { slug: slug, status: status, prompt: prompt, buttons: buttons, paint: paint, setSubmit: function(fn) { submitVote = fn; } };
   }
 
   function connectArticleWidget(db, ui) {
     if (!ui) return;
-    var slug = ui.slug;
-    var ref = db.ref("article-ratings/" + slug);
-    var voter = browserId(slug);
+    var slug = ui.slug, ref = db.ref("article-ratings/" + slug), voter = browserId(slug);
     var existingVote = ref.child("votes/" + voter);
-
     ref.child("votes").on("value", function(snapshot) {
       formatSummary(ui.status, summary(snapshot));
       var own = snapshot.child(voter).val();
       if (own && own.stars) {
         ui.paint(Number(own.stars));
-        ui.prompt.textContent = "Thank you — you have rated this article. One rating is allowed per browser.";
-        ui.buttons.forEach(function(button) {
-          button.disabled = true;
-          button.style.cursor = "default";
-        });
-      } else {
-        ui.buttons.forEach(function(button) { button.disabled = false; });
-      }
-    }, function() {
-      ui.status.textContent = "Ratings are temporarily unavailable.";
-    });
-
+        ui.prompt.textContent = "Thank you — you have rated this article.";
+        ui.buttons.forEach(function(button) { button.disabled = true; button.style.cursor = "default"; });
+      } else ui.buttons.forEach(function(button) { button.disabled = false; });
+    }, function() { ui.status.textContent = "Ratings are temporarily unavailable."; });
     ui.setSubmit(function(value) {
       if (ui.buttons[0].disabled || ui.buttons.some(function(button) { return button.dataset.sending === "1"; })) return;
-      ui.buttons.forEach(function(button) {
-        button.disabled = true;
-        button.dataset.sending = "1";
-      });
-      existingVote.transaction(function(old) {
-        if (old) return;
-        return { stars: value, createdAt: Date.now() };
-      }).then(function(result) {
-        ui.buttons.forEach(function(button) { delete button.dataset.sending; });
-        if (result.committed) {
-          ui.paint(value);
-          ui.prompt.textContent = "Thank you for rating this article!";
-          ui.status.textContent = "Your rating has been saved.";
-        } else {
-          ui.prompt.textContent = "You have already rated this article.";
-        }
-      }).catch(function() {
-        ui.buttons.forEach(function(button) {
-          delete button.dataset.sending;
-          button.disabled = false;
+      ui.buttons.forEach(function(button) { button.disabled = true; button.dataset.sending = "1"; });
+      existingVote.transaction(function(old) { if (old) return; return { stars: value, createdAt: Date.now() }; })
+        .then(function(result) {
+          ui.buttons.forEach(function(button) { delete button.dataset.sending; });
+          if (result.committed) {
+            ui.paint(value);
+            ui.prompt.textContent = "Thank you for rating this article!";
+            ui.status.textContent = "Your rating has been saved.";
+          } else ui.prompt.textContent = "You have already rated this article.";
+        }).catch(function() {
+          ui.buttons.forEach(function(button) { delete button.dataset.sending; button.disabled = false; });
+          ui.status.textContent = "We couldn't save your rating. Please try again later.";
         });
-        ui.status.textContent = "We couldn't save your rating. Please try again later.";
-      });
     });
   }
 
-  /* Keep card ratings synchronized directly with Firebase. */
   function initCards(db) {
     var grid = document.getElementById("articles-grid");
     if (!grid) return;
     var latestSnapshot = null;
     function paintCards(snapshot) {
       grid.querySelectorAll(".article-card").forEach(function(card) {
-        var link = card.querySelector("a[href*=\"article-\"]");
+        var link = card.querySelector('a[href*="article-"]');
         if (!link) return;
         var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html(?:\?.*)?$/i, "");
-        if (!slug) return;
         var ratingEl = card.querySelector("[data-yze-rating]");
-        if (!ratingEl) return;
-        formatSummary(ratingEl, summary(snapshot.child(slug).child("votes")));
+        if (slug && ratingEl) formatSummary(ratingEl, summary(snapshot.child(slug).child("votes")));
       });
     }
-    var ratingsRef = db.ref("article-ratings");
-    ratingsRef.on("value", function(snapshot) {
+    db.ref("article-ratings").on("value", function(snapshot) {
       latestSnapshot = snapshot;
       paintCards(snapshot);
     }, function() {
-      grid.querySelectorAll("[data-yze-rating]").forEach(function(el) { el.textContent = "Ratings unavailable"; });
+      grid.querySelectorAll("[data-yze-rating]").forEach(function(el) {
+        if (el.textContent !== "Ratings unavailable") el.textContent = "Ratings unavailable";
+      });
     });
-    var observer = new MutationObserver(function() {
-      if (latestSnapshot) paintCards(latestSnapshot);
+
+    // Only react when article cards are inserted; ignore text changes made by rating updates.
+    var observer = new MutationObserver(function(records) {
+      var cardsAdded = records.some(function(record) {
+        return Array.from(record.addedNodes).some(function(node) {
+          return node.nodeType === 1 && (node.matches(".article-card") || node.querySelector(".article-card"));
+        });
+      });
+      if (cardsAdded && latestSnapshot) paintCards(latestSnapshot);
     });
     observer.observe(grid, { childList: true, subtree: true });
   }
 
   function start() {
-    var isCatalogue = !!document.getElementById("articles-grid");
-    var articleUi = null;
+    var isCatalogue = !!document.getElementById("articles-grid"), articleUi = null;
     if (!isCatalogue) {
       var slug = location.pathname.split("/").pop().replace(/\.html$/i, "");
       if (slug.indexOf("article-") === 0) articleUi = createArticleWidget(slug);
     }
-
     loadScript("https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js")
-      .then(function() {
-        return loadScript("https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js");
-      })
+      .then(function() { return loadScript("https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"); })
       .then(function() {
         var db = getDatabase();
         if (isCatalogue) initCards(db);
         else connectArticleWidget(db, articleUi);
-      })
-      .catch(function() {
+      }).catch(function() {
         if (articleUi) articleUi.status.textContent = "Ratings are temporarily unavailable.";
-        document.querySelectorAll("#articles-grid [data-yze-rating]").forEach(function(el) {
-          el.textContent = "Ratings unavailable";
-        });
+        document.querySelectorAll("#articles-grid [data-yze-rating]").forEach(function(el) { el.textContent = "Ratings unavailable"; });
       });
   }
-
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
