@@ -8,7 +8,7 @@
 <meta name="description" content="A simple guide to what a VPN actually does, how Amnezia VPN works, what its free plan can and cannot do, and how to download and set it up safely.">
 <meta name="keywords" content="what is a VPN, Amnezia VPN, Amnezia Free, free VPN, VPN for beginners, VPN download, online privacy, AmneziaWG">
 <meta name="author" content="YzeUpdates">
-<meta name="article-priority" content="1">
+<meta name="article-priority" content="100">
 <meta property="og:title" content="What a VPN Really Does — And How to Try Amnezia | YzeUpdates">
 <meta property="og:description" content="A simple guide to what a VPN actually does, how Amnezia VPN works, what its free plan can and cannot do, and how to download and set it up safely.">
 <meta property="og:type" content="article">
@@ -40,6 +40,10 @@ h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}
 .vpn-copy li{padding-left:.2rem;margin:.45rem 0}
 .vpn-step{background:#f5f8fa;border:1px solid #e3eaef;border-radius:1rem;padding:1.1rem}
 @media(hover:hover) and (pointer:fine){.vpn-cta:hover{transform:translateY(-1px)}}
+/* Keep the mobile navigation closed until the hamburger is tapped. */
+.mobile-menu{display:none}
+.mobile-menu.active{display:block}
+@media(min-width:768px){.mobile-menu{display:none!important}}
 </style>
 <!-- YZEUPDATES_ARTICLE_SCHEMA -->
 <script type="application/ld+json">
@@ -75,8 +79,8 @@ h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}
    <a href="/about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
    <a href="/contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
   </div></div>
-  <button class="md:hidden text-gray-300" onclick="toggleMobileMenu()" aria-label="Open navigation menu"><i class="fas fa-bars text-xl"></i></button>
- </div><div id="mobile-menu" class="mobile-menu md:hidden"><div class="px-2 pt-2 pb-3 space-y-1">
+  <button id="mobile-menu-toggle" type="button" class="md:hidden text-gray-300 p-2" onclick="toggleMobileMenu()" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu"><i class="fas fa-bars text-xl" aria-hidden="true"></i></button>
+ </div><div id="mobile-menu" class="mobile-menu md:hidden" hidden><div class="px-2 pt-2 pb-3 space-y-1">
   <a href="/" class="text-gray-300 block px-3 py-2">Home</a><a href="/articles.html" class="text-gray-300 block px-3 py-2">Articles</a><a href="/about.html" class="text-gray-300 block px-3 py-2">About</a><a href="/contact.html" class="text-gray-300 block px-3 py-2">Contact</a>
  </div></div></div>
 </nav>
@@ -193,7 +197,17 @@ h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}
 </div>
 </main>
 <script>
-function toggleMobileMenu(){document.getElementById('mobile-menu').classList.toggle('active');}
+function toggleMobileMenu(){
+ const menu=document.getElementById('mobile-menu');
+ const button=document.getElementById('mobile-menu-toggle');
+ if(!menu||!button)return;
+ const isOpen=menu.classList.toggle('active');
+ menu.hidden=!isOpen;
+ button.setAttribute('aria-expanded',String(isOpen));
+ button.setAttribute('aria-label',isOpen?'Close navigation menu':'Open navigation menu');
+ const icon=button.querySelector('i');
+ if(icon){icon.classList.toggle('fa-bars',!isOpen);icon.classList.toggle('fa-xmark',isOpen);}
+}
 const yzeFirebaseConfig={apiKey:"AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",authDomain:"comment-4e9fa.firebaseapp.com",databaseURL:"https://comment-4e9fa-default-rtdb.firebaseio.com",projectId:"comment-4e9fa",storageBucket:"comment-4e9fa.appspot.com",messagingSenderId:"831081959449",appId:"1:831081959449:web:22f657b7dc6025cb301a88"};
 let yzeCommentsRef;
 try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(yzeFirebaseConfig);yzeCommentsRef=firebase.database(app).ref("amnezia-vpn-guide-comments");yzeCommentsRef.on("value",function(snapshot){const list=document.getElementById("comments-list");if(!list)return;list.replaceChildren();if(!snapshot.exists()){const empty=document.createElement("p");empty.className="text-slate-500";empty.textContent="No comments yet. Be the first to share your thoughts.";list.appendChild(empty);return;}const items=[];snapshot.forEach(function(child){items.push(child.val());});items.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));items.forEach(function(item){const card=document.createElement("div");card.className="border-b border-slate-200 pb-4";const name=document.createElement("p");name.className="font-semibold text-slate-800";name.textContent=item.name||"Reader";const body=document.createElement("p");body.className="text-slate-700 mt-2 whitespace-pre-wrap";body.textContent=item.comment||"";const date=document.createElement("p");date.className="text-sm text-slate-500 mt-2";date.textContent=item.timestamp?new Date(item.timestamp).toLocaleString():"";card.append(name,body,date);list.appendChild(card);});});}catch(error){console.error(error);const list=document.getElementById("comments-list");if(list)list.textContent="Comments are temporarily unavailable.";}
