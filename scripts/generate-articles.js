@@ -148,10 +148,28 @@ if (fs.existsSync(articlesPagePath)) {
   let articlesPage = fs.readFileSync(articlesPagePath, "utf8");
   const marker = "<!-- YZEUPDATES_STATIC_ARTICLE_CARDS -->";
   if (articlesPage.includes(marker)) {
+    const endMarker = "<!-- /YZEUPDATES_STATIC_ARTICLE_CARDS -->";
     const staticCards = articles.map(renderStaticArticleCard).join("\n");
-    articlesPage = articlesPage.replace(marker, marker + "\n" + staticCards);
-    fs.writeFileSync(articlesPagePath, articlesPage);
-    console.log("Rendered " + articles.length + " crawlable article cards into articles.html.");
+    const startIndex = articlesPage.indexOf(marker) + marker.length;
+    let endIndex = articlesPage.indexOf(endMarker, startIndex);
+
+    // Older generator versions appended cards on every run. If no end marker
+    // exists yet, find the article-grid closing tag before the no-results panel
+    // and replace the entire legacy generated section in one pass.
+    if (endIndex === -1) {
+      const noResultsIndex = articlesPage.indexOf('<div id="no-results"', startIndex);
+      endIndex = noResultsIndex === -1 ? -1 : articlesPage.lastIndexOf("</div>", noResultsIndex);
+    }
+
+    if (endIndex !== -1) {
+      articlesPage = articlesPage.slice(0, startIndex) + "\n" +
+        staticCards + "\n" + endMarker + "\n" +
+        articlesPage.slice(endIndex);
+      fs.writeFileSync(articlesPagePath, articlesPage);
+      console.log("Replaced generated article cards with " + articles.length + " current cards.");
+    } else {
+      console.warn("Could not locate the end of the generated article-card section; articles.html was not modified.");
+    }
   } else {
     console.warn("Static article-card marker missing; articles.html was not modified.");
   }
