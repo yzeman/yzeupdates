@@ -201,8 +201,10 @@ for (const file of files) {
   html = /<footer\b[\s\S]*?<\/footer>/i.test(html)
     ? html.replace(/<footer\b[\s\S]*?<\/footer>/i, sharedFooter)
     : html.replace(/<\/body>/i, sharedFooter + "\n</body>");
-  // Remove the click-triggered Monetag zone that was intercepting visitors' first taps.
-  html = html.replace('<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>', '<!-- Click-triggered Monetag zone removed to protect navigation. -->');
+  // Keep the Monetag zone installed on every article page, including newly generated articles.
+  if (!html.includes('<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>')) {
+    html = html.replace(/<\/head>/i, '<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>\n</head>');
+  }
   const canonicalUrl = siteUrl + "/" + file;
   const sourceTitle = firstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || meta(html, "og:title") || firstMatch(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i) || file;
   const title = makeSeoTitle(sourceTitle);
