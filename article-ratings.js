@@ -45,20 +45,13 @@
     return window.firebase.database(app);
   }
 
+  // Anonymous voter keys are held only for this page session; no browser storage.
+  var voterIds = Object.create(null);
   function browserId(slug) {
-    var key = "yzeupdates-rating-v1-" + slug;
-    try {
-      var id = localStorage.getItem(key);
-      if (!id) {
-        id = "v-" + (window.crypto && crypto.randomUUID
-          ? crypto.randomUUID()
-          : Math.random().toString(36).slice(2) + Date.now().toString(36));
-        localStorage.setItem(key, id);
-      }
-      return id;
-    } catch (_) {
-      return "session-" + Math.random().toString(36).slice(2);
+    if (!voterIds[slug]) {
+      voterIds[slug] = "v-" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
     }
+    return voterIds[slug];
   }
 
   function summary(snapshot) {
@@ -202,48 +195,33 @@
     });
   }
 
-  /* Show cached card summaries immediately, then refresh all ratings from Firebase. */
+  /* Keep card ratings synchronized directly with Firebase. */
   function initCards(db) {
-    var cards = [];
-    var cacheKey = "yzeupdates-article-rating-summaries-v1";
-    var cached = {};
-    try {
-      cached = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {};
-    } catch (_) {
-      cached = {};
+    var grid = document.getElementById("articles-grid");
+    if (!grid) return;
+    var latestSnapshot = null;
+    function paintCards(snapshot) {
+      grid.querySelectorAll(".article-card").forEach(function(card) {
+        var link = card.querySelector("a[href*=\"article-\"]");
+        if (!link) return;
+        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html(?:\?.*)?$/i, "");
+        if (!slug) return;
+        var ratingEl = card.querySelector("[data-yze-rating]");
+        if (!ratingEl) return;
+        formatSummary(ratingEl, summary(snapshot.child(slug).child("votes")));
+      });
     }
-
-    document.querySelectorAll("#articles-grid a[href*='article-']").forEach(function(link) {
-      var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html(?:\?.*)?$/i, "");
-      var card = link.closest(".article-card");
-      var ratingEl = card && card.querySelector("[data-yze-rating]");
-      if (!slug || !ratingEl) return;
-      cards.push({ slug: slug, element: ratingEl });
-      if (cached[slug] && Number.isFinite(Number(cached[slug].count)) &&
-          Number.isFinite(Number(cached[slug].average))) {
-        formatSummary(ratingEl, cached[slug]);
-      }
+    var ratingsRef = db.ref("article-ratings");
+    ratingsRef.on("value", function(snapshot) {
+      latestSnapshot = snapshot;
+      paintCards(snapshot);
+    }, function() {
+      grid.querySelectorAll("[data-yze-rating]").forEach(function(el) { el.textContent = "Ratings unavailable"; });
     });
-
-    if (!cards.length) return;
-    db.ref("article-ratings").once("value").then(function(rootSnapshot) {
-      var refreshed = {};
-      cards.forEach(function(card) {
-        var votes = rootSnapshot.child(card.slug).child("votes");
-        var data = summary(votes);
-        refreshed[card.slug] = data;
-        formatSummary(card.element, data);
-      });
-      try {
-        localStorage.setItem(cacheKey, JSON.stringify(refreshed));
-      } catch (_) {
-        /* Ratings still work when browser storage is unavailable. */
-      }
-    }).catch(function() {
-      cards.forEach(function(card) {
-        if (!cached[card.slug]) card.element.textContent = "Ratings unavailable";
-      });
+    var observer = new MutationObserver(function() {
+      if (latestSnapshot) paintCards(latestSnapshot);
     });
+    observer.observe(grid, { childList: true, subtree: true });
   }
 
   function start() {
