@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var config = {
-    apiKey: "AIzaSySyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
+    apiKey: "AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",
     authDomain: "comment-4e9fa.firebaseapp.com",
     databaseURL: "https://comment-4e9fa-default-rtdb.firebaseio.com",
     projectId: "comment-4e9fa",
