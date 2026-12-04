@@ -202,25 +202,47 @@
     });
   }
 
-  /* One read for the entire catalogue instead of one live listener per card. */
+  /* Show cached card summaries immediately, then refresh all ratings from Firebase. */
   function initCards(db) {
     var cards = [];
+    var cacheKey = "yzeupdates-article-rating-summaries-v1";
+    var cached = {};
+    try {
+      cached = JSON.parse(localStorage.getItem(cacheKey) || "{}") || {};
+    } catch (_) {
+      cached = {};
+    }
+
     document.querySelectorAll("#articles-grid a[href*='article-']").forEach(function(link) {
       var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html(?:\?.*)?$/i, "");
       var card = link.closest(".article-card");
       var ratingEl = card && card.querySelector("[data-yze-rating]");
       if (!slug || !ratingEl) return;
       cards.push({ slug: slug, element: ratingEl });
+      if (cached[slug] && Number.isFinite(Number(cached[slug].count)) &&
+          Number.isFinite(Number(cached[slug].average))) {
+        formatSummary(ratingEl, cached[slug]);
+      }
     });
 
     if (!cards.length) return;
     db.ref("article-ratings").once("value").then(function(rootSnapshot) {
+      var refreshed = {};
       cards.forEach(function(card) {
         var votes = rootSnapshot.child(card.slug).child("votes");
-        formatSummary(card.element, summary(votes));
+        var data = summary(votes);
+        refreshed[card.slug] = data;
+        formatSummary(card.element, data);
       });
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(refreshed));
+      } catch (_) {
+        /* Ratings still work when browser storage is unavailable. */
+      }
     }).catch(function() {
-      cards.forEach(function(card) { card.element.textContent = "Ratings unavailable"; });
+      cards.forEach(function(card) {
+        if (!cached[card.slug]) card.element.textContent = "Ratings unavailable";
+      });
     });
   }
 
