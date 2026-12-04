@@ -82,12 +82,37 @@ h1,h2,h3,.brand{font-family:'Manrope',sans-serif}
 <script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>
 </head>
 <body>
-<nav class="bg-slate-950 shadow-lg sticky top-0 z-50">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16">
-<a href="index.html" class="brand text-2xl font-extrabold text-white"><span class="text-lime-300">Yze</span>Updates</a>
-<div class="hidden md:flex items-center gap-3"><a href="index.html" class="text-slate-300 hover:text-white px-3 py-2">Home</a><a href="articles.html" class="text-slate-300 hover:text-white px-3 py-2">Articles</a><a href="about.html" class="text-slate-300 hover:text-white px-3 py-2">About</a><a href="contact.html" class="text-slate-300 hover:text-white px-3 py-2">Contact</a></div>
-<button onclick="toggleMobileMenu()" class="md:hidden text-white p-2" aria-label="Open navigation"><i class="fas fa-bars text-xl"></i></button>
-</div><div id="mobile-menu" class="mobile-menu md:hidden"><div class="pb-4 space-y-1"><a href="index.html" class="block text-slate-200 px-3 py-2">Home</a><a href="articles.html" class="block text-slate-200 px-3 py-2">Articles</a><a href="about.html" class="block text-slate-200 px-3 py-2">About</a><a href="contact.html" class="block text-slate-200 px-3 py-2">Contact</a></div></div></div>
+<nav class="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold text-white font-inter">
+                    <span class="text-blue-400">Yze</span>Updates
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-4">
+                    <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+                    <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Articles</a>
+                    <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Articles</a>
+                <a href="about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </div>
 </nav>
 <main>
 <header class="hero-panel">
