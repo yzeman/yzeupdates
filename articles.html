@@ -1912,16 +1912,7 @@ function initPage() {
     
     window.addEventListener('hashchange', filterByCategory);
     setupEventListeners();
-    
-    // Add fade-in animation to elements
-    setTimeout(() => {
-        const elements = document.querySelectorAll('.article-card');
-        elements.forEach((el, index) => {
-            setTimeout(() => {
-                el.classList.add('fade-in');
-            }, index * 100);
-        });
-    }, 100);
+    // Keep article cards stationary after initial paint so touch taps work immediately.
 }
 
 // Set up event listeners
