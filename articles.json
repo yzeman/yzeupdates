@@ -1,5 +1,17 @@
 [
   {
+    "title": "Build a Website by Typing a Prompt? Meet Abacus AI ChatLLM",
+    "excerpt": "Discover how Abacus AI ChatLLM can turn a written prompt into a website or app, access multiple AI models, and create images and videos. Learn how it works and what to check before publishing.",
+    "category": "AI & Technology",
+    "categoryClass": "bg-gradient-to-r from-purple-500 to-indigo-500",
+    "keywords": "Abacus AI ChatLLM, AI website builder, build website with AI, AI app builder, prompt website generator, AI tools, website without coding",
+    "date": "05/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80",
+    "priority": 0,
+    "url": "article-build-website-with-ai-prompt-abacus-chatllm.html"
+  },
+  {
     "title": "What a VPN Really Does — And How to Try Amnezia VPN",
     "excerpt": "A simple guide to what a VPN actually does, how Amnezia VPN works, what its free plan can and cannot do, and how to download and set it up safely.",
     "category": "Technology",
