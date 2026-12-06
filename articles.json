@@ -1,5 +1,17 @@
 [
   {
+    "title": "Build Apps on Your Phone with AI Using Llama Coder",
+    "excerpt": "Turn an app idea into a working preview from your smartphone. Follow this beginner-friendly Llama Coder walkthrough and learn its limits.",
+    "category": "AI & Technology",
+    "categoryClass": "bg-gradient-to-r from-purple-500 to-indigo-500",
+    "keywords": "Llama Coder, AI app builder, build apps on phone, AI website builder, no-code app creation, smartphone app development, Together AI",
+    "date": "06/12/2026",
+    "rating": null,
+    "image": "https://static.wixstatic.com/media/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg/v1/fill/w_1000%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg",
+    "priority": 270,
+    "url": "article-build-apps-on-phone-with-llama-coder.html"
+  },
+  {
     "title": "Create Faceless AI Videos with Hunyuan Video: A Step-by-Step Guide",
     "excerpt": "Learn how to create faceless videos from images with Hunyuan Video, explore video models such as Seedance 2.5, choose the right aspect ratio and understand.",
     "category": "AI & Technology",
