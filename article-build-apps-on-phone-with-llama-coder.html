@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="canonical" href="https://yzeupdates.onrender.com/article-build-apps-on-phone-with-llama-coder.html">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Apps on Your Phone with AI Using Llama Coder | YzeUpdates</title>
+<meta name="description" content="Learn how to use Llama Coder on your smartphone to turn app ideas into working previews, including a calculator and a children's alphabet learning app.">
+<meta name="keywords" content="Llama Coder, AI app builder, build apps on phone, AI website builder, no-code app creation, smartphone app development, Together AI">
+<meta name="author" content="YzeUpdates"><meta name="article-priority" content="270">
+<meta property="og:title" content="Build Apps on Your Phone with AI Using Llama Coder | YzeUpdates">
+<meta property="og:description" content="Turn an app idea into a working preview from your smartphone. Follow this beginner-friendly Llama Coder walkthrough and learn its limits.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yzeupdates.onrender.com/article-build-apps-on-phone-with-llama-coder.html">
+<meta property="og:image" content="https://static.wixstatic.com/media/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg/v1/fill/w_1000%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Build Apps on Your Phone with AI Using Llama Coder"><meta name="twitter:description" content="A practical guide to turning app ideas into browser previews with AI, using only your smartphone.">
+<meta name="twitter:image" content="https://static.wixstatic.com/media/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg/v1/fill/w_1000%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg">
+<script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3266658502406947" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+<style>
+:root{--ink:#172b3a;--teal:#087f83;--mint:#dff5ef;--paper:#f3f8f7;--orange:#ed9b59}*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 5% 0%,rgba(8,127,131,.13),transparent 34%),#f3f8f7;color:#354b53}
+h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}.vpn-shell{background:#fff;border:1px solid #dcebe7;border-radius:1.5rem;box-shadow:0 26px 80px rgba(18,65,67,.09)}
+.vpn-shell>img{height:260px;object-fit:cover;object-position:center}@media(min-width:640px){.vpn-shell>img{height:370px}}@media(min-width:768px){.vpn-shell>img{height:450px}}
+.vpn-pill{display:inline-flex;align-items:center;background:#e2f5ef;color:#087276;border:1px solid #c9e9df;border-radius:999px;padding:.4rem .85rem;font-size:.76rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.vpn-copy{color:#465b60;line-height:1.9}.vpn-copy h2{color:#173b43;font-size:1.58rem;letter-spacing:-.025em;padding-left:1rem;border-left:4px solid #0c9992;margin:2.8rem 0 1rem;font-weight:800}
+.vpn-copy h3{color:#17656a;font-size:1.15rem;font-weight:800;margin:1.5rem 0 .65rem}.vpn-copy p{margin:0 0 1.05rem}
+.vpn-note{background:#eaf8f4;border-left:4px solid #0b9990}.vpn-warning{background:#fff5eb;border-left:4px solid #e99a52}
+.vpn-cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:#087f83;color:#fff!important;padding:.9rem 1.35rem;border-radius:999px;font-weight:900;text-decoration:none!important;box-shadow:0 8px 22px rgba(8,127,131,.2)}
+.vpn-cta:hover{background:#075e65}.vpn-step{background:linear-gradient(145deg,#fff,#f4fbf8);border:1px solid #dcece5;border-radius:1.1rem;padding:1.2rem;box-shadow:0 8px 24px rgba(26,81,69,.045)}
+.step-number{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#dff4eb;color:#08766e;font-size:.8rem;font-weight:900;margin-bottom:.8rem}
+.article-copy>p:first-child{font-size:1.2rem;color:#233f43;font-weight:500}article.vpn-shell header h1{color:#17343d;letter-spacing:-.04em}article.vpn-shell header{border-color:#e1eeea}
+.mobile-menu{display:none}.mobile-menu.active{display:block}@media(min-width:768px){.mobile-menu{display:none!important}}
+@media(hover:hover) and (pointer:fine){.vpn-step{transition:transform .2s,border-color .2s}.vpn-step:hover{transform:translateY(-3px);border-color:#a8d9c9}.vpn-cta:hover{transform:translateY(-1px)}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://yzeupdates.onrender.com/article-build-apps-on-phone-with-llama-coder.html"},"headline":"Build Apps on Your Phone with AI Using Llama Coder","description":"Learn how to use Llama Coder on your smartphone to turn app ideas into working previews, including a calculator and a children's alphabet learning app.","image":"https://static.wixstatic.com/media/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg/v1/fill/w_1000%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg","author":{"@type":"Organization","name":"YzeUpdates"},"publisher":{"@type":"Organization","name":"YzeUpdates"},"datePublished":"2026-12-06"}</script>
+</head><body>
+<nav class="bg-gradient-to-r from-slate-900 to-slate-800 shadow-lg sticky top-0 z-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16">
+  <a href="/" class="text-2xl font-bold text-white"><span class="text-blue-400">Yze</span>Updates</a>
+  <div class="hidden md:block"><div class="ml-10 flex items-baseline space-x-4">
+   <a href="/" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+   <a href="/articles.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Articles</a>
+   <a href="/about.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+   <a href="/contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+  </div></div>
+  <button id="mobile-menu-toggle" type="button" class="md:hidden text-gray-300 p-2" onclick="toggleMobileMenu()" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu"><i class="fas fa-bars text-xl" aria-hidden="true"></i></button>
+ </div><div id="mobile-menu" class="mobile-menu md:hidden" hidden><div class="px-2 pt-2 pb-3 space-y-1">
+  <a href="/" class="text-gray-300 block px-3 py-2">Home</a><a href="/articles.html" class="text-gray-300 block px-3 py-2">Articles</a><a href="/about.html" class="text-gray-300 block px-3 py-2">About</a><a href="/contact.html" class="text-gray-300 block px-3 py-2">Contact</a>
+ </div></div></div>
+</nav>
+<main class="py-8 sm:py-12"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/articles.html">Articles</a><span>›</span><a href="/articles.html#ai-technology">AI &amp; Technology</a><span>›</span><span>AI app builder guide</span></nav>
+<article class="vpn-shell overflow-hidden mb-8">
+<img class="w-full object-cover" src="https://static.wixstatic.com/media/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg/v1/fill/w_1000%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8667c8_6f0d0c62c647441dacf3f59de7b23543~mv2.jpg" alt="A smartphone and laptop showing an example of an AI-assisted app-building workspace" fetchpriority="high">
+<div class="p-6 sm:p-9 md:p-10"><header class="pb-7 mb-8 border-b"><div class="flex flex-wrap items-center gap-2 mb-5"><span class="vpn-pill">AI &amp; Technology</span><span class="text-xs font-bold uppercase tracking-widest text-slate-400">Build with AI • Smartphone guide</span></div>
+<h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5">Build Apps on Your Phone with AI Using Llama Coder</h1>
+<p class="text-lg sm:text-xl leading-relaxed mb-6 text-slate-600">Have an idea for a calculator, a learning tool, a small business website or another simple app? You can describe what you want in ordinary words and let an AI app builder create a first version for you. This guide shows how to try Llama Coder from your phone, test the result and understand what still needs to happen before you launch it.</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500"><span><i class="far fa-user mr-2"></i>By YzeUpdates</span><span><i class="far fa-calendar mr-2"></i>06/12/2026</span><span><i class="far fa-clock mr-2"></i>6–8 min read</span></div></header>
+<div class="vpn-copy article-copy">
+<p>You no longer have to begin every small app idea by writing every line of code yourself. AI app-building tools can take a description, generate code and show you a preview that you can test in your browser. That means you can experiment with an idea using a smartphone, even if you are not an experienced programmer.</p>
+<p>In this walkthrough, we use <strong>Llama Coder</strong>, a browser-based app generator powered by Together AI. Its homepage invites you to describe an idea and displays example projects such as an expense tracker, team chat and beat maker. The current interface also shows a model selector, so the model available may differ from the one shown in an older video.</p>
+<div class="vpn-note rounded-r-xl p-5 sm:p-6 my-8"><h2 class="!mt-0 text-xl">What you can make</h2><p class="!mb-0">For a first experiment, try a calculator, a simple quiz, a children's alphabet learning page, a personal budget tracker or a basic landing page. Start with a small idea so it is easier to check whether the generated app behaves as expected.</p></div>
+<div class="my-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50/90 p-4 sm:px-5"><div><p class="font-extrabold text-slate-900 !mb-1">Try the AI app builder</p><p class="text-sm text-slate-600 !mb-0">Open it in your phone's browser and start with a simple idea.</p></div><a class="vpn-cta shrink-0" href="https://llamacoder.together.ai/" target="_blank" rel="noopener noreferrer">Open Llama Coder <span aria-hidden="true">↗</span></a></div>
+<h2>What is Llama Coder?</h2><p>Llama Coder is a web-based tool that turns a written app idea into generated code and a browser preview. Instead of opening a code editor and building every screen from scratch, you explain the result you want. The AI then attempts to create an initial version that you can inspect.</p>
+<p>The name can be a little confusing. The project was originally introduced as an app generator built with Meta's Llama model through Together AI. The live homepage now shows a model selector and currently displays DeepSeek V4.1 Flash in the interface. In other words, do not assume that every generation is necessarily using the same model mentioned in older descriptions.</p>
+<p>You can use the browser interface on a phone without installing a separate app. You still need an internet connection because the generation happens through an online service.</p>
+<h2>How to use it on your smartphone</h2>
+<div class="vpn-step my-4"><span class="step-number">01</span><h3 class="!mt-0">Open the website in Chrome</h3><p class="!mb-0">On your phone, open Chrome and search for <strong>Llama Coder</strong>. Choose the result that takes you to the Together AI-hosted app builder. Check that the page title says “Turn your idea into an app” before continuing, so you do not accidentally open an unrelated tool with a similar name.</p></div>
+<div class="vpn-step my-4"><span class="step-number">02</span><h3 class="!mt-0">Choose an example or write your own idea</h3><p class="!mb-0">The homepage may show sample ideas such as Expense Tracker, Team Chat or Beat Maker. You can use one as a starting point, or replace the sample text with an idea of your own. Tap the prompt area and describe what you want the app to do.</p></div>
+<div class="vpn-step my-4"><span class="step-number">03</span><h3 class="!mt-0">Write a clear prompt</h3><p>For example, you could enter: <strong>“Build me a calculator app with a clean mobile design. Include buttons for addition, subtraction, multiplication and division. Show the full calculation and display the correct answer when I tap the equals button.”</strong></p><p class="!mb-0">A detailed prompt gives the AI clearer instructions. Mention the purpose, the main features, the look you prefer and how the buttons should behave.</p></div>
+<div class="vpn-step my-4"><span class="step-number">04</span><h3 class="!mt-0">Start generation and wait</h3><p class="!mb-0">Submit your prompt and allow the tool to generate the project. You may see a loading or coding state while it works. Keep the page open and give it time; generation speed depends on the model, service demand and complexity of your request. A larger idea may take longer or need several attempts.</p></div>
+<div class="vpn-step my-4"><span class="step-number">05</span><h3 class="!mt-0">Test the preview</h3><p class="!mb-0">When the preview appears, interact with it instead of only looking at the design. Tap buttons, enter different values, try invalid inputs and check how the layout looks on your phone. If something is missing, send a follow-up instruction asking the AI to correct or improve that part.</p></div>
+<h2>Try the calculator example</h2><p>A calculator is a useful first test because you can quickly check whether its main functions work. Once the preview is ready, try a few simple calculations. For example, enter 10 × 20 and check that the result is 200. Then try 200 − 50 and confirm that the result is 150. Test division and other operations too.</p><p>If the result is wrong, do not assume the app is ready. Ask the AI to fix the calculation logic, then repeat the tests. A good-looking screen is not enough; the app must also behave correctly.</p>
+<h2>Build a children's alphabet learning app</h2><p>You can also test a more creative idea. Try this prompt: <strong>“Build a colourful alphabet learning app for young children. Show the letters from A to Z. For each letter, display a familiar object or animal, such as A for Apple and B for Bear. Add a large button that lets children hear the letter and the word spoken aloud. Make the buttons large and the design simple for small children.”</strong></p><p>The generated preview may include alphabet cards, pictures, navigation and audio features if the model can implement them. Tap through several letters and test the sound controls. Check that the spoken words match the displayed letters, that the audio actually plays on your device and that the interface is easy for a child to understand.</p>
+<div class="vpn-warning rounded-r-xl p-5 sm:p-6 my-8"><h3 class="!mt-0">A quick note about children's apps</h3><p class="!mb-0">If you plan to make an app for real children to use, review its content, privacy, audio, accessibility and data collection carefully. Do not collect children's personal information or publish the app without understanding the relevant safety and privacy requirements.</p></div>
+<h2>Can you build a website with it?</h2><p>You can try prompts for simple web pages and small interactive web apps. For example, ask for a personal portfolio page, a product landing page or a basic calculator that runs in a browser. Be specific about the sections, colours, text, buttons and mobile layout you want.</p><p>However, a generated preview is not the same as a complete website that is already hosted on the internet. Before a project can serve real visitors, you may need to export or retrieve its code, choose a hosting provider, connect a domain and test it on different devices. Features such as user accounts, payments, databases, email and secure admin access need additional setup and careful testing.</p>
+<h2>Is Llama Coder completely free?</h2><p>The walkthrough demonstrates generating example apps without showing a subscription checkout. However, the current landing page does not clearly publish a complete pricing schedule or guarantee unlimited free generations. Access, usage limits and model availability can change, so check the current terms shown in the tool before relying on it for a large project.</p><p>Also remember that “free to try” does not mean every step of launching a business app is free. Hosting, a custom domain, databases, third-party services or professional review may involve separate costs.</p>
+<h2>Can you make money with the apps you create?</h2><p>AI app builders can help you turn an idea into a prototype faster. You could use that skill to practise, build a portfolio, create a simple tool for a local business or show a client an early concept. But generating a preview does not automatically create a paying customer or a finished product.</p><p>If you want to offer app-building services, learn how to test the generated code, fix problems, protect user data, connect the required services and deploy the project properly. Be honest with clients about what is a prototype and what is ready for production. The value is not only in generating code; it is in delivering something that works reliably.</p>
+<h2>What Llama Coder may not do for you</h2><p>It is best to think of the result as a starting point. A small calculator or learning demo may be possible in a short session, but a full business platform with secure sign-in, payments, customer records and an admin dashboard is a much bigger project. The preview should not be treated as proof that those systems are secure or complete.</p><p>Before sharing a project publicly, check for broken buttons, incorrect calculations, layout problems, missing features and privacy risks. Keep backups of important code and never paste passwords, private keys or sensitive customer information into an AI prompt.</p>
+<h2>Final thoughts</h2><p>You can now experiment with app ideas from a smartphone without first learning every part of a programming language. Llama Coder makes it possible to describe a small project, generate a first version and test the result in a browser preview.</p><p>Start with something simple, such as a calculator or an alphabet learning page. Give the AI clear instructions, test the result carefully and improve it with follow-up prompts. If you later want to turn the project into a real service, take the extra steps needed for code review, hosting, security and ongoing maintenance.</p><p><strong>Our advice:</strong> try one small idea first. Learn what the tool can and cannot do before promising a finished website or app to someone else.</p>
+<p class="text-sm text-slate-500 border-t border-slate-200 pt-5 mt-8">This guide is for informational purposes. AI models, interface options, free access and usage limits can change. Always review generated code and test an app before publishing or using it with real users.</p>
+</div></div></article>
+<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="comments-heading">
+<h2 id="comments-heading" class="font-display text-2xl font-extrabold text-slate-900 mb-2">Join the conversation</h2><p class="text-slate-600 mb-6">Have you tried building an app with AI? Tell us what you created or ask a question below.</p>
+<form id="comment-form" class="mb-8" onsubmit="handleYzeComment(event)"><label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-name">Your name</label><input id="comment-name" name="name" maxlength="60" required class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Enter your name">
+<label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-text">Your comment</label><textarea id="comment-text" name="comment" maxlength="1500" required rows="4" class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Write your comment..."></textarea>
+<button type="submit" class="bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-900">Post comment</button><p id="comment-status" class="text-sm mt-3" aria-live="polite"></p></form><div id="comments-list" class="space-y-4" aria-live="polite"><p class="text-slate-500">Loading comments...</p></div></section>
+</div></main><script>
+function toggleMobileMenu(){
+ const menu=document.getElementById('mobile-menu');
+ const button=document.getElementById('mobile-menu-toggle');
+ if(!menu||!button)return;
+ const isOpen=menu.classList.toggle('active');
+ menu.hidden=!isOpen;
+ button.setAttribute('aria-expanded',String(isOpen));
+ button.setAttribute('aria-label',isOpen?'Close navigation menu':'Open navigation menu');
+ const icon=button.querySelector('i');
+ if(icon){icon.classList.toggle('fa-bars',!isOpen);icon.classList.toggle('fa-xmark',isOpen);}
+}
+const yzeFirebaseConfig={apiKey:"AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",authDomain:"comment-4e9fa.firebaseapp.com",databaseURL:"https://comment-4e9fa-default-rtdb.firebaseio.com",projectId:"comment-4e9fa",storageBucket:"comment-4e9fa.appspot.com",messagingSenderId:"831081959449",appId:"1:831081959449:web:22f657b7dc6025cb301a88"};
+let yzeCommentsRef;
+try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(yzeFirebaseConfig);yzeCommentsRef=firebase.database(app).ref("llama-coder-ai-app-builder-comments");yzeCommentsRef.on("value",function(snapshot){const list=document.getElementById("comments-list");if(!list)return;list.replaceChildren();if(!snapshot.exists()){const empty=document.createElement("p");empty.className="text-slate-500";empty.textContent="No comments yet. Be the first to share your thoughts.";list.appendChild(empty);return;}const items=[];snapshot.forEach(function(child){items.push(child.val());});items.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));items.forEach(function(item){const card=document.createElement("div");card.className="border-b border-slate-200 pb-4";const name=document.createElement("p");name.className="font-semibold text-slate-800";name.textContent=item.name||"Reader";const body=document.createElement("p");body.className="text-slate-700 mt-2 whitespace-pre-wrap";body.textContent=item.comment||"";const date=document.createElement("p");date.className="text-sm text-slate-500 mt-2";date.textContent=item.timestamp?new Date(item.timestamp).toLocaleString():"";card.append(name,body,date);list.appendChild(card);});});}catch(error){console.error(error);const list=document.getElementById("comments-list");if(list)list.textContent="Comments are temporarily unavailable.";}
+function handleYzeComment(event){event.preventDefault();const form=event.target;const name=form.elements.name.value.trim();const comment=form.elements.comment.value.trim();const status=document.getElementById("comment-status");if(!name||!comment)return;if(!yzeCommentsRef){status.textContent="Comments are temporarily unavailable.";return;}status.textContent="Posting...";yzeCommentsRef.push({name,comment,timestamp:Date.now()}).then(function(){form.reset();status.textContent="Your comment has been posted.";}).catch(function(){status.textContent="Your comment could not be posted. Please try again.";});}
+</script>
+<script src="/article-enhancements.js" defer></script>
+<script src="/article-ratings.js" defer></script>
+<footer class="bg-gray-950 text-white py-12 sm:py-14" aria-label="Site footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9 lg:gap-10">
+      <div>
+        <a href="/" class="inline-block text-xl font-bold tracking-tight font-inter mb-4" aria-label="YzeUpdates home">
+          <span class="text-blue-400">Yze</span>Updates
+        </a>
+        <p class="text-gray-300 leading-7 font-roboto max-w-sm">Practical technology guides, AI insights, digital tools, online safety advice, and useful resources for navigating the digital world.</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="text-base font-semibold mb-4">Quick Links</h2>
+        <ul class="space-y-3">
+          <li><a href="/" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Home</a></li>
+          <li><a href="/articles.html" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Articles</a></li>
+          <li><a href="/about.html" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">About</a></li>
+          <li><a href="/contact.html" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Contact</a></li>
+          <li><a href="/privacy.html" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Article categories">
+        <h2 class="text-base font-semibold mb-4">Explore Topics</h2>
+        <ul class="space-y-3">
+          <li><a href="/articles.html#money-making" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Money Making</a></li>
+          <li><a href="/articles.html#ai-technology" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">AI &amp; Technology</a></li>
+          <li><a href="/articles.html#technology" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Technology</a></li>
+          <li><a href="/articles.html#digital-tools" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Digital Tools</a></li>
+          <li><a href="/articles.html#scam-alert" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Online Safety</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="text-base font-semibold mb-4">Follow YzeUpdates</h2>
+        <p class="text-gray-300 leading-6 mb-4">Follow our channels for new guides and updates.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://x.com/oisreal80231?s=21" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on X" class="text-gray-300 hover:text-white focus-visible:text-white text-xl transition-colors"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.967 6.817H1.681l7.73-8.835L1.254 2.25h6.826l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Facebook" class="text-gray-300 hover:text-white focus-visible:text-white text-xl transition-colors"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://youtube.com/@yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on YouTube" class="text-gray-300 hover:text-white focus-visible:text-white text-xl transition-colors"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Instagram" class="text-gray-300 hover:text-white focus-visible:text-white text-xl transition-colors"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center">
+      <p class="text-gray-300 text-sm font-roboto">&copy; <span id="yze-footer-year">2026</span> YzeUpdates. All rights reserved.</p>
+    </div>
+  </div>
+  <script>(function(){var year=document.getElementById('yze-footer-year');if(year)year.textContent=new Date().getFullYear();})();</script>
+</footer>
+</body>
+</html>
