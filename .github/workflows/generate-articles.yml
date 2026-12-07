@@ -26,21 +26,29 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Add site-wide ad tag to HTML pages
+      - name: Apply ad formats to the correct pages
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
 
-          tag = """<script>(function(s){s.dataset.zone='12439156',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"""
+          vignette = """<script>(function(s){s.dataset.zone='12440922',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"""
+          old_tag = re.compile(
+              r"<script>\s*\(function\(s\)\{s\.dataset\.zone=['\"]12439156['\"]\s*,\s*s\.src=['\"]https://al5sm\.com/tag\.min\.js['\"]\}\)\(\[document\.documentElement,\s*document\.body\]\.filter\(Boolean\)\.pop\(\)\.appendChild\(document\.createElement\(['\"]script['\"]\)\)\)</script>",
+              re.I
+          )
+
           for page in Path(".").glob("*.html"):
               content = page.read_text(encoding="utf-8")
-              if "al5sm.com/tag.min.js" in content:
-                  continue
-              if re.search(r"</body\s*>", content, flags=re.I):
-                  content = re.sub(r"</body\s*>", lambda _: tag + "\n</body>", content, count=1, flags=re.I)
-              else:
-                  content += "\n" + tag + "\n"
+              content = old_tag.sub("", content)
+              content = content.replace(vignette, "")
+
+              if not page.name.startswith("article-"):
+                  if re.search(r"</body\s*>", content, flags=re.I):
+                      content = re.sub(r"</body\s*>", lambda _: vignette + "\n</body>", content, count=1, flags=re.I)
+                  else:
+                      content += "\n" + vignette + "\n"
+
               page.write_text(content, encoding="utf-8")
           PY
       - name: Generate article catalogue
