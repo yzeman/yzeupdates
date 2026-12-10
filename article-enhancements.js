@@ -95,7 +95,7 @@ function initGuideShare(){
 }
 function init(){
  initGuideShare();
- const article=document.querySelector("main article"),content=article&&article.querySelector(".prose"),h1=article&&article.querySelector("h1");
+ const article=document.querySelector("main article"),content=article&&article.querySelector(".prose,.phish-copy,.cyber-copy,.story-copy,.article-copy,.article-content,.content"),h1=article&&article.querySelector("h1");
  if(!article||!content||!h1)return;
 
  const bar=document.createElement("div");
@@ -108,8 +108,9 @@ function init(){
  const read=document.createElement("span");read.textContent="◷ "+Math.max(1,Math.ceil(count/220))+" min read";
  const words=document.createElement("span");words.textContent=count.toLocaleString()+" words";
  meta.append(read,words);
- const byline=h1.parentElement&&h1.parentElement.nextElementSibling;
- if(byline&&byline.tagName==="DIV")byline.after(meta);else h1.after(meta);
+ const articleHeader=h1.closest("header");
+ const byline=articleHeader||h1.parentElement;
+ byline.after(meta);
 
  const tools=document.createElement("div");tools.className="yze-article-tools";tools.setAttribute("aria-label","Share article");
  const url=location.href,title=h1.textContent.trim();
