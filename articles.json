@@ -1,5 +1,17 @@
 [
   {
+    "title": "Privnote and Jimpl: Two Websites You Should Understand Before Sharing Messages or Photos",
+    "excerpt": "One tool makes notes disappear after they are read. Another can reveal information stored inside a photo. Here is what that really means for your privacy.",
+    "category": "Technology",
+    "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
+    "keywords": "Privnote, Jimpl, self-destructing messages, photo metadata, EXIF data, GPS photo privacy, online privacy, digital safety",
+    "date": "10/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80",
+    "priority": 280,
+    "url": "article-privnote-jimpl-privacy-tools.html"
+  },
+  {
     "title": "Build Apps on Your Phone with AI Using Llama Coder",
     "excerpt": "Learn how to use Llama Coder on your smartphone to turn app ideas into working previews, including a calculator and a children's alphabet learning app.",
     "category": "AI & Technology",
