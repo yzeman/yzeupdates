@@ -12,6 +12,18 @@
     "url": "article-three-hidden-websites-emailosint-magic-picker-ip-logger.html"
   },
   {
+    "title": "Learn Ethical Hacking with Hack The Box: A Beginner's Guide",
+    "excerpt": "A practical beginner's guide to Hack The Box, HTB Academy, Starting Point, free lessons, Cubes and safe hands-on cybersecurity learning.",
+    "category": "Technology",
+    "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
+    "keywords": "Hack The Box, HTB Academy, ethical hacking for beginners, cybersecurity training, Starting Point, HTB Cubes, penetration testing labs, learn cybersecurity",
+    "date": "11/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80",
+    "priority": 300,
+    "url": "article-learn-ethical-hacking-with-hack-the-box.html"
+  },
+  {
     "title": "NexPhisher Explained: How Fake Social Media Login Pages Steal Passwords",
     "excerpt": "What is NexPhisher, how do fake social media login pages trick people, and how can you protect your Instagram, Facebook, X and LinkedIn accounts?",
     "category": "Scam Alert",
