@@ -1,15 +1,15 @@
 [
   {
-    "title": "3 Websites You Should Understand: EmailOSINT, Magic Picker and IP Logger",
-    "excerpt": "Understand EmailOSINT, Magic Picker and IP Logger: what each tool does, how invisible characters and tracking links work, and how to protect your privacy.",
+    "title": "OwlSec Discord: How to Find and Join the Community",
+    "excerpt": "Learn how to find the OwlSec Discord server, join its community, explore general chat and voice chat, and participate respectfully.",
     "category": "Technology",
     "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
-    "keywords": "EmailOSINT, Magic Picker, invisible characters, IP Logger, IP tracking links, OSINT, online privacy, cybersecurity awareness",
+    "keywords": "OwlSec Discord, join OwlSec, OwlSec community, Discord cybersecurity community, general chat, voice chat",
     "date": "11/12/2026",
     "rating": null,
-    "image": "https://images.unsplash.com/vector-1738925307254-8b32f0308324?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "image": "https://images.unsplash.com/vector-1738324830509-8ec5b04e7297?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     "priority": 300,
-    "url": "article-three-hidden-websites-emailosint-magic-picker-ip-logger.html"
+    "url": "article-join-owlsec-cybersecurity-discord-community.html"
   },
   {
     "title": "Learn Ethical Hacking with Hack The Box: A Beginner's Guide",
@@ -24,30 +24,6 @@
     "url": "article-learn-ethical-hacking-with-hack-the-box.html"
   },
   {
-    "title": "NexPhisher Explained: How Fake Social Media Login Pages Steal Passwords",
-    "excerpt": "What is NexPhisher, how do fake social media login pages trick people, and how can you protect your Instagram, Facebook, X and LinkedIn accounts?",
-    "category": "Scam Alert",
-    "categoryClass": "bg-gradient-to-r from-red-600 to-rose-600",
-    "keywords": "NexPhisher, phishing, fake login page, social media security, Instagram phishing, Facebook phishing, account protection, cybersecurity awareness",
-    "date": "11/12/2026",
-    "rating": null,
-    "image": "https://images.unsplash.com/photo-1762330472502-83efbe1d4478?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    "priority": 300,
-    "url": "article-nexphisher-phishing-awareness.html"
-  },
-  {
-    "title": "OwlSec Discord: How to Find and Join the Community",
-    "excerpt": "Learn how to find the OwlSec Discord server, join its community, explore general chat and voice chat, and participate respectfully.",
-    "category": "Technology",
-    "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
-    "keywords": "OwlSec Discord, join OwlSec, OwlSec community, Discord cybersecurity community, general chat, voice chat",
-    "date": "11/12/2026",
-    "rating": null,
-    "image": "https://images.unsplash.com/vector-1738324830509-8ec5b04e7297?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    "priority": 300,
-    "url": "article-join-owlsec-cybersecurity-discord-community.html"
-  },
-  {
     "title": "Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA",
     "excerpt": "Learn what session hijacking is, how stolen session cookies can let criminals impersonate logged-in users, why 2FA may not stop it, and how to protect your.",
     "category": "Scam Alert",
@@ -58,6 +34,30 @@
     "image": "https://images.unsplash.com/vector-1794696475426-6abb34f254de?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     "priority": 300,
     "url": "article-session-hijacking-two-factor-authentication.html"
+  },
+  {
+    "title": "3 Websites You Should Understand: EmailOSINT, Magic Picker and IP Logger",
+    "excerpt": "Understand EmailOSINT, Magic Picker and IP Logger: what each tool does, how invisible characters and tracking links work, and how to protect your privacy.",
+    "category": "Technology",
+    "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
+    "keywords": "EmailOSINT, Magic Picker, invisible characters, IP Logger, IP tracking links, OSINT, online privacy, cybersecurity awareness",
+    "date": "11/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/vector-1738925307254-8b32f0308324?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "priority": 300,
+    "url": "article-three-hidden-websites-emailosint-magic-picker-ip-logger.html"
+  },
+  {
+    "title": "NexPhisher Explained: How Fake Social Media Login Pages Steal Passwords",
+    "excerpt": "What is NexPhisher, how do fake social media login pages trick people, and how can you protect your Instagram, Facebook, X and LinkedIn accounts?",
+    "category": "Scam Alert",
+    "categoryClass": "bg-gradient-to-r from-red-600 to-rose-600",
+    "keywords": "NexPhisher, phishing, fake login page, social media security, Instagram phishing, Facebook phishing, account protection, cybersecurity awareness",
+    "date": "11/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1762330472502-83efbe1d4478?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "priority": 300,
+    "url": "article-nexphisher-phishing-awareness.html"
   },
   {
     "title": "7 Websites That Reveal How Much of the Internet Is Public",
