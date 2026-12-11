@@ -1,5 +1,17 @@
 [
   {
+    "title": "3 Websites You Should Understand: EmailOSINT, Magic Picker and IP Logger",
+    "excerpt": "A clear, practical explanation of three internet tools, their real capabilities, limitations and privacy risks.",
+    "category": "Technology",
+    "categoryClass": "bg-gradient-to-r from-blue-600 to-green-600",
+    "keywords": "EmailOSINT, Magic Picker, invisible characters, IP Logger, IP tracking links, OSINT, online privacy, cybersecurity awareness",
+    "date": "11/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80",
+    "priority": 300,
+    "url": "article-three-hidden-websites-emailosint-magic-picker-ip-logger.html"
+  },
+  {
     "title": "NexPhisher Explained: How Fake Social Media Login Pages Steal Passwords",
     "excerpt": "What is NexPhisher, how do fake social media login pages trick people, and how can you protect your Instagram, Facebook, X and LinkedIn accounts?",
     "category": "Scam Alert",
