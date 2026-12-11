@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://yzeupdates.onrender.com/article-session-hijacking-two-factor-authentication.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA | YzeUpdates</title>
+<meta name="description" content="Learn what session hijacking is, how stolen session cookies can let criminals impersonate logged-in users, why 2FA may not stop it, and how to protect your accounts.">
+<meta name="keywords" content="session hijacking, session cookie theft, two-factor authentication, 2FA, account security, phishing, cybersecurity, browser cookies">
+<meta name="author" content="YzeUpdates">
+<meta name="article-priority" content="300">
+<meta property="og:title" content="Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA">
+<meta property="og:description" content="A simple guide to session hijacking, session cookies, the limits of 2FA, and practical ways to secure your accounts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yzeupdates.onrender.com/article-session-hijacking-two-factor-authentication.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+<style>
+:root{--ink:#14243b;--muted:#64748b;--paper:#f3f7fb;--blue:#1769aa;--cyan:#27b7c7;--line:#dce6ef}
+*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 8% 0%,rgba(23,105,170,.12),transparent 34%),radial-gradient(ellipse at 95% 22%,rgba(39,183,199,.10),transparent 28%),#f3f7fb;color:#29384c}
+h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}
+.site-article{background:#fff;border:1px solid var(--line);border-radius:1.5rem;overflow:hidden;box-shadow:0 24px 75px rgba(25,45,70,.09)}
+.site-hero{width:100%;height:245px;object-fit:cover;display:block}@media(min-width:640px){.site-hero{height:380px}}@media(min-width:900px){.site-hero{height:440px}}
+.article-copy{color:#4c5b70;line-height:1.9;font-size:1.02rem}.article-copy p{margin:0 0 1.1rem}
+.article-copy h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:850;line-height:1.3;color:#1d3047;margin:2.7rem 0 1rem;padding-left:1rem;border-left:4px solid var(--blue)}
+.article-copy h3{font-size:1.15rem;font-weight:850;color:#1769aa;margin:1.5rem 0 .65rem}
+.article-copy a:not(.tool-cta){color:#1769aa;text-decoration:underline;text-underline-offset:3px}
+.topic-pill{display:inline-flex;align-items:center;border-radius:999px;padding:.4rem .85rem;background:#e8f4ff;color:#155b91;border:1px solid #cce6fa;font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.info-panel,.warning-panel,.safe-panel{border-radius:1rem;padding:1.1rem 1.25rem;margin:1.5rem 0}
+.info-panel{background:#eaf5ff;border-left:4px solid var(--blue)}.warning-panel{background:#fff5e9;border-left:4px solid #e49b43}.safe-panel{background:#eafaf7;border-left:4px solid #22a995}
+.concept-card{height:100%;padding:1.2rem;border:1px solid #e1eaf2;border-radius:1.1rem;background:linear-gradient(145deg,#fff,#f4f9fd)}
+.concept-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.9rem;background:#e8f4ff;color:#1769aa;font-size:1.2rem;margin-bottom:.85rem}
+.tool-cta{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;background:#1769aa;color:#fff!important;text-decoration:none!important;padding:.85rem 1.15rem;border-radius:999px;font-weight:850}
+.article-copy .table{font-size:.94rem}.article-copy .table th{color:#253b53}
+@media(max-width:640px){.site-article{border-radius:1rem}.article-copy{font-size:1rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://yzeupdates.onrender.com/article-session-hijacking-two-factor-authentication.html"},"headline":"Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA","description":"Learn what session hijacking is, how stolen session cookies can let criminals impersonate logged-in users, why 2FA may not stop it, and how to protect your accounts.","image":"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80","author":{"@type":"Organization","name":"YzeUpdates"},"publisher":{"@type":"Organization","name":"YzeUpdates"},"datePublished":"2026-12-11"}
+</script>
+</head>
+<body>
+<nav class="bg-slate-950 shadow-lg sticky top-0 z-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+  <a href="/" class="text-2xl font-extrabold text-white"><span class="text-sky-400">Yze</span>Updates</a>
+  <div class="flex items-center gap-x-5 gap-y-2 text-sm font-semibold">
+   <a href="/" class="text-slate-200 hover:text-sky-300">Home</a><a href="/articles.html" class="text-slate-200 hover:text-sky-300">Articles</a><a href="/contact.html" class="text-slate-200 hover:text-sky-300">Contact</a><a href="/about.html" class="text-slate-200 hover:text-sky-300">About</a>
+  </div>
+ </div>
+</nav>
+<main class="py-8 sm:py-12">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="Breadcrumb"><a href="/" class="hover:text-slate-900">Home</a><span>›</span><a href="/articles.html">Articles</a><span>›</span><a href="/articles.html#scam-alert">Scam Alert</a><span>›</span><span class="text-slate-800">Session hijacking explained</span></nav>
+<article class="site-article mb-8">
+<img class="site-hero" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80" alt="Digital cybersecurity concept representing the protection of online accounts and login sessions" fetchpriority="high">
+<div class="p-6 sm:p-9 md:p-10">
+<header class="pb-7 mb-8 border-b border-slate-200">
+<div class="flex flex-wrap items-center gap-2 mb-5"><span class="topic-pill">Scam Alert</span><span class="text-xs font-bold uppercase tracking-widest text-slate-400">Account security explained</span></div>
+<h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5 text-slate-900">Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA</h1>
+<p class="text-lg sm:text-xl leading-relaxed mb-6 text-slate-600">A strong password and two-factor authentication are important, but there is another part of your login that many people rarely think about: the session that keeps you signed in. Learn how criminals may abuse a stolen session, what the popular demonstration gets right and wrong, and what you can do to protect your accounts.</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500"><span><i class="far fa-user mr-2"></i>By YzeUpdates</span><span><i class="far fa-calendar mr-2"></i>11/12/2026</span><span><i class="far fa-clock mr-2"></i>8–10 min read</span></div>
+</header>
+<div class="article-copy">
+<p class="text-xl text-slate-800 leading-relaxed">Imagine entering a secure building. At the entrance, a guard checks your identity and gives you a pass. Once you have that pass, you do not need to show your identity again every time you walk into another room. You simply present the pass to prove that you have already been approved.</p>
+<p>That is a useful way to understand a website session. When you sign in to an account, the website checks your password and, if enabled, your second authentication factor. After the checks succeed, it creates a session so you can continue using the service without entering your password on every page.</p>
+<p>Now imagine someone gets hold of that pass. They may be able to act as though they are already inside the building. In the online world, this is the basic idea behind <strong>session hijacking</strong>. It is one reason account security involves more than choosing a difficult password.</p>
+<div class="info-panel"><strong>What you will learn:</strong> what a browser session is, what session cookies do, how session hijacking differs from password theft, why 2FA may not stop an attacker who steals an active session, and the practical steps that reduce your risk.</div>
+
+<h2>First, what happens when you log in to a website?</h2>
+<p>When you visit a website that requires an account, the service needs a way to recognise you as you move from one page to another. The internet uses separate requests for these actions. Without a way to connect those requests, the website would repeatedly lose track of who you are.</p>
+<p>After you enter your login details, the website verifies them. If you have two-factor authentication enabled, it also checks the additional proof, such as an authenticator code, a security key or an approval prompt. Once the login is successful, the website creates an authenticated session.</p>
+<p>The browser usually stores a session identifier in a cookie. A cookie is a small piece of data that a website asks the browser to keep and send back when making later requests to that website. The session identifier helps the server find the session it created for you. It is not normally your password, and it should not contain your personal details.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-id-card"></i></div><h3 class="!mt-0">Your password</h3><p class="!mb-0 text-sm">Proves your identity when you sign in. A second factor adds another check, making it harder for someone with only your password to enter.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-ticket"></i></div><h3 class="!mt-0">Your session cookie</h3><p class="!mb-0 text-sm">Helps the website recognise an already authenticated browser, so you do not need to repeat the full login process on every page.</p></div>
+</div>
+<p>Think of the session cookie as a temporary entry pass, not as another password that you should share. If it is exposed while it is still valid, someone else may be able to present it to the website and impersonate the signed-in session.</p>
+
+<h2>What is session hijacking?</h2>
+<p>Session hijacking happens when an unauthorised person obtains or takes control of a valid authenticated session and uses it to act as the legitimate user. Security professionals also use terms such as session theft or session sidejacking for related techniques, depending on how the session is compromised.</p>
+<p>The important detail is that the criminal may not need to know your password. The website has already accepted the original login and created a session. If an attacker obtains the secret session token and the website accepts it, the attacker may be treated as the person who completed that login.</p>
+<p>This is why a very long password cannot solve every account-security problem. Password strength protects the password-based login step. It does not automatically protect every other secret that a website uses after login.</p>
+<h3>A simple example</h3>
+<p>Suppose you sign in to a social media account on your own phone. The service checks your password and your 2FA code, then creates a session. You can now open your profile, read messages and change settings without entering the code again each time.</p>
+<p>If a criminal somehow steals the active session credential, they may try to reuse it from another device. If the service accepts that credential without asking for a fresh login, the criminal could gain access to the existing session. They have not necessarily guessed your password or defeated the mathematical protection of your 2FA code. They have abused the proof that your browser already passed the login checks.</p>
+<div class="warning-panel"><strong>Keep the distinction clear:</strong> Session hijacking does not mean every website can be taken over by simply changing a browser setting. Modern services can detect, restrict or reject suspicious session reuse. The demonstration in the video describes a simplified vulnerable test setup, not a universal method that works on every account or platform.</div>
+
+<h2>Why can session hijacking get around two-factor authentication?</h2>
+<p>Two-factor authentication is designed to make the login process stronger. If someone learns your password, they should still need the second factor to complete a new login. That is a major improvement over password-only security.</p>
+<p>But 2FA is usually checked when a session is created or when a service asks you to verify yourself again. Once the service has accepted your login, it may rely on the session cookie to recognise your browser. If that authenticated session is stolen, the attacker may be trying to reuse an already-approved session rather than starting a fresh login.</p>
+<p>Return to the theme-park wristband example. The ticket checker verifies you at the entrance. Inside the park, staff may check the wristband rather than asking for your passport at every ride. If somebody steals a valid wristband, they may try to use the access it represents. The wristband did not make the original identity check useless; it became another valuable thing that needed protection.</p>
+<p>There are limits to this comparison. Websites can add extra checks, bind sessions to risk signals, require fresh authentication for sensitive actions, or invalidate a session when suspicious behaviour appears. Some authentication systems also provide stronger protection against phishing and token theft. The outcome depends on how the service is designed.</p>
+<h3>Does this mean 2FA is useless?</h3>
+<p>Absolutely not. You should still enable it. Two-factor authentication blocks many attacks that rely on stolen or guessed passwords. It is one of the most useful security steps available to ordinary users.</p>
+<p>The correct lesson is that 2FA is one layer, not a guarantee against every possible attack. Protect your login details, your devices, your browser and the active sessions that keep you signed in. Where available, use passkeys or hardware security keys because they are designed to resist common phishing attacks. They do not remove every risk, but they strengthen the authentication process.</p>
+
+<h2>How do criminals get access to session information?</h2>
+<p>There is no single route. Session information can be exposed when a device or account is compromised, when a website has a security weakness, or when a person is tricked into running untrusted software. The following are broad examples to help you recognise the risks—not instructions for stealing a session.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-bug"></i></div><h3 class="!mt-0">Malicious software</h3><p class="!mb-0 text-sm">Some malware is designed to steal information from infected devices, which may include browser data or active login credentials.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-envelope-open-text"></i></div><h3 class="!mt-0">Phishing</h3><p class="!mb-0 text-sm">Fake login pages and deceptive messages can trick people into revealing credentials or approving access they did not intend to grant.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-code"></i></div><h3 class="!mt-0">Website vulnerabilities</h3><p class="!mb-0 text-sm">A weakness in a website, such as certain forms of cross-site scripting, may expose session-related data or let an attacker act within a user's browser.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-wifi"></i></div><h3 class="!mt-0">Unsafe connections or devices</h3><p class="!mb-0 text-sm">Poorly secured devices, outdated software and unencrypted connections can increase exposure. HTTPS helps protect data while it travels between the browser and website.</p></div>
+</div>
+<p>Public Wi-Fi deserves a little explanation. It is not accurate to say that simply joining any public Wi-Fi network automatically exposes every login session. Modern websites use HTTPS encryption, which protects traffic from ordinary network eavesdropping. However, fake hotspots, malicious captive portals, phishing pages and unsafe websites can still put users at risk. Use trusted networks where possible and do not ignore browser security warnings.</p>
+
+<h2>What was happening in the video demonstration?</h2>
+<p>The video uses browser Developer Tools to make the idea visible. Developer Tools are built into browsers and help developers inspect a website, diagnose errors and understand how a page works. The Application or Storage area can show data that a site stores in the browser, including cookies.</p>
+<p>In the demonstration, the presenter describes taking a session value from one signed-in browser and trying to use it in another browser connected to the same test website. The example is intended to show that a session credential can represent an already-authenticated user. If a deliberately vulnerable test application accepts a copied session credential, it may treat the second browser as the original signed-in user.</p>
+<p>That is the concept worth understanding. The video does not prove that the same action will work against every social network, email provider or banking website. Production services may use additional protections, rotate session identifiers, detect unusual changes, ask for fresh authentication or immediately invalidate suspicious sessions.</p>
+<div class="safe-panel"><strong>For learners and developers:</strong> Study session management in a local application or an authorised training lab that you own or have permission to test. Never copy, export, share or replay another person's session credential. Treat session tokens as secrets—anyone who obtains a usable token may be able to act with the privileges it represents.</div>
+
+<h2>How to protect your accounts from session hijacking</h2>
+<p>You cannot control every security decision made by a website, but you can make it harder for attackers to compromise your devices and active sessions. These habits are useful even if you already have a strong password and 2FA enabled.</p>
+<h3>1. Never share session cookies or login tokens</h3>
+<p>A session cookie is not something to send to a friend, post in a screenshot or paste into a chat for support. Be careful when sharing browser logs or diagnostic files because they may contain sensitive information. If you think a session token has been exposed, treat it like a compromised password and take action immediately.</p>
+<h3>2. Sign out on devices you no longer use</h3>
+<p>When you finish using a shared or public computer, sign out of the account using the website's own logout option. Do not rely only on closing the browser window. If the service provides a page for reviewing active sessions or logged-in devices, check it regularly and remove devices you do not recognise.</p>
+<h3>3. Use the account's “sign out of all devices” feature after a concern</h3>
+<p>If you suspect someone has accessed your account, use the official security settings to end other sessions. Some services offer a button such as “Sign out of all sessions” or “Log out everywhere.” The exact wording differs. If you cannot find it, use the provider's official help centre rather than a link sent by a stranger.</p>
+<h3>4. Keep your phone, computer and browser updated</h3>
+<p>Updates fix security weaknesses that criminals may try to exploit. Install updates from the official operating-system and browser settings. Avoid unofficial browser extensions, cracked applications and unknown downloads, especially those promising free premium features or account access.</p>
+<h3>5. Be careful with links and attachments</h3>
+<p>Phishing messages often create urgency: an account will be closed, a payment failed, or a security alert needs immediate attention. Instead of opening the message link, visit the service by typing its known address or using its official app. Never enter your password or 2FA code on a page reached through an unexpected message.</p>
+<h3>6. Enable 2FA and choose a strong method</h3>
+<p>Use an authenticator app, passkey or security key where supported. A security key or passkey offers strong protection against many fake login pages because it is tied to the legitimate website or service. SMS-based codes are generally better than having no second factor, but they can be exposed to risks such as phone-number takeover.</p>
+<h3>7. Use a screen lock and protect your device</h3>
+<p>Set a strong device passcode, enable automatic locking and avoid leaving a signed-in phone or computer unattended. Do not let other people use your unlocked browser profile if it contains accounts you want to keep private. If a device is lost, use the official device-management tools to secure it and review account sessions.</p>
+<h3>8. Review account alerts and recovery details</h3>
+<p>Pay attention to sign-in notifications, unfamiliar devices, unexpected password-reset emails and changes to recovery phone numbers or email addresses. Make sure your recovery details are current. If something looks wrong, go directly to the official website or app to review the account.</p>
+
+<h2>What should you do if you think your account was hijacked?</h2>
+<p>Act quickly, but do not panic. Use a device you trust and visit the official service directly. If you can still access the account, change the password, end other active sessions and check recovery details. Turn on 2FA if it is not already enabled, and review recent activity for messages, purchases or settings you did not change.</p>
+<p>If you cannot sign in, use the provider's official account-recovery process. Secure the email account connected to the affected service as well, because email is often used to reset other passwords. If you reused the same password elsewhere, change it on those services too. Do not pay someone who contacts you claiming they can recover the account for a fee, and never give them a verification code.</p>
+<div class="warning-panel"><strong>If money or sensitive information is involved:</strong> Contact the relevant bank, payment provider or organisation using a verified phone number or official app. Preserve suspicious messages and alerts as evidence, and report the incident through the appropriate official channel.</div>
+
+<h2>For website owners: how should sessions be protected?</h2>
+<p>Session security is not only the user's responsibility. Developers must design the server-side session system carefully. A secure application should generate unpredictable session identifiers, protect them in transit, limit their lifetime and invalidate them when a user logs out or a security event occurs.</p>
+<p>For example, session cookies should normally use the <strong>Secure</strong> attribute so browsers send them only over HTTPS, and <strong>HttpOnly</strong> so ordinary page scripts cannot read them directly. The <strong>SameSite</strong> attribute can reduce certain cross-site request risks. These settings are useful layers, but they do not replace secure application code or protection against all forms of session theft.</p>
+<p>Applications should also renew session identifiers after authentication and privilege changes, enforce idle and absolute expiration on the server, and require users to reauthenticate before high-risk actions such as changing recovery details or making sensitive account changes. Developers should never write raw session tokens into application logs.</p>
+<p>These controls are part of a broader discipline known as session management. The OWASP guidance linked below explains the technical requirements in much more detail.</p>
+
+<h2>Session hijacking vs. password theft: what is the difference?</h2>
+<div class="overflow-x-auto my-6">
+<table class="table table-bordered align-middle">
+<thead class="table-light"><tr><th>Question</th><th>Password theft</th><th>Session hijacking</th></tr></thead>
+<tbody>
+<tr><td><strong>What is compromised?</strong></td><td>Your login password.</td><td>An active session credential or control of an authenticated session.</td></tr>
+<tr><td><strong>When is it used?</strong></td><td>Often during a new login attempt.</td><td>May be used after a legitimate login has already happened.</td></tr>
+<tr><td><strong>Does 2FA help?</strong></td><td>Yes. It can block an attacker who has only the password.</td><td>It may not stop reuse of an already-authenticated session, depending on the service's protections.</td></tr>
+<tr><td><strong>What should you do?</strong></td><td>Change the password, secure recovery details and enable 2FA.</td><td>End active sessions, secure the device, change credentials if needed and review account activity.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Final thoughts: protect the session, not just the password</h2>
+<p>Session hijacking sounds complicated, but the central idea is simple: after you sign in, a website gives your browser a temporary credential that helps it remember you. If someone steals a valid credential and the website accepts it, that person may be able to impersonate your session.</p>
+<p>This explains why a strong password and two-factor authentication are essential but not the whole story. You also need to protect the device and browser where you stay signed in, avoid suspicious downloads and links, sign out of shared devices, and know how to end active sessions when something feels wrong.</p>
+<p>Most importantly, do not copy the demonstration against real accounts. Learn about session security in an authorised lab, and treat every session token like a private key. A small piece of browser data can carry the authority of a much bigger account.</p>
+
+<h2>Sources and further reading</h2>
+<p>The technical explanations in this guide are based on established browser and application-security guidance. These resources are useful if you want to go deeper:</p>
+<ul class="list-disc pl-6 space-y-2 mb-6">
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Session Management Cheat Sheet</a> — explains session identifiers, cookie protections, expiration, renewal and common session attacks.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies" target="_blank" rel="noopener noreferrer">MDN: HTTP cookies</a> — explains how browsers store and send cookies, including important security attributes.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Session_management" target="_blank" rel="noopener noreferrer">MDN: Session management</a> — introduces session identifiers and secure ways to manage authenticated sessions.</li>
+<li><a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener noreferrer">CISA: Use strong passwords</a> — practical advice for strengthening account security.</li>
+<li><a href="https://www.cisa.gov/mfa" target="_blank" rel="noopener noreferrer">CISA: Multi-factor authentication</a> — explains why MFA matters and how it strengthens account protection.</li>
+</ul>
+</div>
+</div>
+</article>
+<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="comments-heading">
+<h2 id="comments-heading" class="font-display text-2xl font-extrabold text-slate-900 mb-2">Join the conversation</h2>
+<p class="text-slate-600 mb-6">Have you checked which devices are signed in to your accounts? Share your thoughts or ask a question. Please do not post passwords, session tokens or private account details.</p>
+<form id="comment-form" class="mb-8" onsubmit="handleYzeComment(event)">
+<label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-name">Your name</label><input id="comment-name" name="name" maxlength="60" required class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Enter your name">
+<label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-text">Your comment</label><textarea id="comment-text" name="comment" maxlength="1500" required rows="4" class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Write your comment..."></textarea>
+<button type="submit" class="bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-900">Post comment</button><p id="comment-status" class="text-sm mt-3" aria-live="polite"></p>
+</form>
+<div id="comments-list" class="space-y-4" aria-live="polite"><p class="text-slate-500">Loading comments...</p></div>
+</section>
+</div>
+</main>
+<script>
+const yzeFirebaseConfig={apiKey:"AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",authDomain:"comment-4e9fa.firebaseapp.com",databaseURL:"https://comment-4e9fa-default-rtdb.firebaseio.com",projectId:"comment-4e9fa",storageBucket:"comment-4e9fa.appspot.com",messagingSenderId:"831081959449",appId:"1:831081959449:web:22f657b7dc6025cb301a88"};
+let yzeCommentsRef;
+try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(yzeFirebaseConfig);yzeCommentsRef=firebase.database(app).ref("session-hijacking-two-factor-authentication-comments");yzeCommentsRef.on("value",function(snapshot){const list=document.getElementById("comments-list");if(!list)return;list.replaceChildren();if(!snapshot.exists()){const empty=document.createElement("p");empty.className="text-slate-500";empty.textContent="No comments yet. Be the first to share your thoughts.";list.appendChild(empty);return;}const items=[];snapshot.forEach(function(child){items.push(child.val());});items.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));items.forEach(function(item){const card=document.createElement("div");card.className="border-b border-slate-200 pb-4";const name=document.createElement("p");name.className="font-semibold text-slate-800";name.textContent=item.name||"Reader";const body=document.createElement("p");body.className="text-slate-700 mt-2 whitespace-pre-wrap";body.textContent=item.comment||"";const date=document.createElement("p");date.className="text-sm text-slate-500 mt-2";date.textContent=item.timestamp?new Date(item.timestamp).toLocaleString():"";card.append(name,body,date);list.appendChild(card);});});}catch(error){console.error(error);const list=document.getElementById("comments-list");if(list)list.textContent="Comments are temporarily unavailable.";}
+function handleYzeComment(event){event.preventDefault();const form=event.target;const name=form.elements.name.value.trim();const comment=form.elements.comment.value.trim();const status=document.getElementById("comment-status");if(!name||!comment)return;if(!yzeCommentsRef){status.textContent="Comments are temporarily unavailable.";return;}status.textContent="Posting...";yzeCommentsRef.push({name,comment,timestamp:Date.now()}).then(function(){form.reset();status.textContent="Your comment has been posted.";}).catch(function(){status.textContent="Your comment could not be posted. Please try again.";});}
+</script>
+<script src="/article-enhancements.js" defer></script>
+<script src="/article-ratings.js" defer></script>
+<footer class="bg-gray-950 text-white py-12 sm:py-14" aria-label="Site footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9 lg:gap-10">
+      <div><a href="/" class="inline-block text-xl font-bold tracking-tight mb-4"><span class="text-sky-400">Yze</span>Updates</a><p class="text-gray-300 leading-7 max-w-sm">Practical technology guides, AI insights, digital tools, online safety advice, and useful resources for navigating the digital world.</p></div>
+      <nav aria-label="Quick links"><h2 class="text-base font-semibold mb-4">Quick Links</h2><ul class="space-y-3"><li><a href="/" class="text-gray-300 hover:text-white">Home</a></li><li><a href="/articles.html" class="text-gray-300 hover:text-white">Articles</a></li><li><a href="/about.html" class="text-gray-300 hover:text-white">About</a></li><li><a href="/contact.html" class="text-gray-300 hover:text-white">Contact</a></li><li><a href="/privacy.html" class="text-gray-300 hover:text-white">Privacy Policy</a></li></ul></nav>
+      <nav aria-label="Article categories"><h2 class="text-base font-semibold mb-4">Explore Topics</h2><ul class="space-y-3"><li><a href="/articles.html#money-making" class="text-gray-300 hover:text-white">Money Making</a></li><li><a href="/articles.html#ai-technology" class="text-gray-300 hover:text-white">AI &amp; Technology</a></li><li><a href="/articles.html#technology" class="text-gray-300 hover:text-white">Technology</a></li><li><a href="/articles.html#digital-tools" class="text-gray-300 hover:text-white">Digital Tools</a></li><li><a href="/articles.html#scam-alert" class="text-gray-300 hover:text-white">Scam Alert</a></li></ul></nav>
+      <div><h2 class="text-base font-semibold mb-4">Follow YzeUpdates</h2><p class="text-gray-300 leading-6 mb-4">Follow our channels for new guides and updates.</p><div class="flex items-center gap-4"><a href="https://x.com/oisreal80231?s=21" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on X" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-x-twitter"></i></a><a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Facebook" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-facebook-f"></i></a><a href="https://youtube.com/@yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on YouTube" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-youtube"></i></a><a href="https://www.instagram.com/yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Instagram" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-instagram"></i></a></div></div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center"><p class="text-gray-300 text-sm">&copy; <span id="yze-footer-year">2026</span> YzeUpdates. All rights reserved.</p></div>
+  </div>
+  <script>(function(){var year=document.getElementById('yze-footer-year');if(year)year.textContent=new Date().getFullYear();})();</script>
+</footer>
+</body>
+</html>
