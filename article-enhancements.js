@@ -6,6 +6,16 @@ window.__yzeArticleEnhancementsLoaded = true;
 const css = document.createElement("style");
 css.textContent = `
 :root{scroll-padding-top:5.5rem}
+/* Responsive navigation for older article headers that only had inline links. */
+.yze-article-nav-row{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important}
+.yze-article-nav-toggle{display:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:8px 11px;font-size:1.15rem;line-height:1;cursor:pointer}
+.yze-article-nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+@media(max-width:767px){
+ .yze-article-nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .yze-article-nav-links{display:none!important;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 4px}
+ .yze-article-nav-links.yze-nav-open{display:flex!important}
+ .yze-article-nav-links a{display:block;padding:10px 4px}
+}
 #yze-reading-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed);z-index:10000;transition:width .08s linear}
 main article{border:1px solid #e8edf5;border-radius:18px!important;box-shadow:0 12px 38px rgba(15,23,42,.07)!important}
 main article>img:first-child{display:block;width:100%;height:clamp(220px,42vw,440px);object-fit:cover;background:#eef2f7}
@@ -93,7 +103,32 @@ function initGuideShare(){
   });
  });
 }
+function initArticleMobileNav(){
+ const nav=document.querySelector("nav.sticky.top-0");
+ if(!nav||nav.querySelector("#mobile-menu-toggle,[aria-controls='mobile-menu']"))return;
+ const row=nav.firstElementChild;
+ if(!row)return;
+ const brand=Array.from(row.children).find(el=>el.tagName==="A"&&el.querySelector("span,svg")||el.tagName==="A");
+ const links=Array.from(row.children).find(el=>el.tagName==="DIV"&&el.querySelectorAll("a").length>=2);
+ if(!brand||!links)return;
+ row.classList.add("yze-article-nav-row");
+ links.classList.add("yze-article-nav-links");
+ const button=document.createElement("button");
+ button.type="button";
+ button.className="yze-article-nav-toggle";
+ button.setAttribute("aria-label","Open navigation menu");
+ button.setAttribute("aria-expanded","false");
+ button.innerHTML='<i class="fas fa-bars" aria-hidden="true"></i>';
+ button.addEventListener("click",()=>{
+  const open=links.classList.toggle("yze-nav-open");
+  button.setAttribute("aria-expanded",String(open));
+  button.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+  button.innerHTML=open?'<i class="fas fa-xmark" aria-hidden="true"></i>':'<i class="fas fa-bars" aria-hidden="true"></i>';
+ });
+ brand.after(button);
+}
 function init(){
+ initArticleMobileNav();
  initGuideShare();
  const article=document.querySelector("main article"),content=article&&article.querySelector(".prose,.phish-copy,.cyber-copy,.story-copy,.article-copy,.article-content,.content"),h1=article&&article.querySelector("h1");
  if(!article||!content||!h1)return;
