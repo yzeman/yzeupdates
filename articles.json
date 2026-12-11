@@ -24,6 +24,18 @@
     "url": "article-nexphisher-phishing-awareness.html"
   },
   {
+    "title": "Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA",
+    "excerpt": "A simple guide to session hijacking, session cookies, the limits of 2FA, and practical ways to secure your accounts.",
+    "category": "Scam Alert",
+    "categoryClass": "bg-gradient-to-r from-red-600 to-rose-600",
+    "keywords": "session hijacking, session cookie theft, two-factor authentication, 2FA, account security, phishing, cybersecurity, browser cookies",
+    "date": "11/12/2026",
+    "rating": null,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80",
+    "priority": 300,
+    "url": "article-session-hijacking-two-factor-authentication.html"
+  },
+  {
     "title": "7 Websites That Reveal How Much of the Internet Is Public",
     "excerpt": "Explore seven cybersecurity and OSINT websites, what they actually do, what they can reveal, and how to use them safely and ethically.",
     "category": "Technology",
