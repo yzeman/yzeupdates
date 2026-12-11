@@ -1894,9 +1894,7 @@
           <li><a href="/articles.html#ai-technology" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">AI &amp; Technology</a></li>
           <li><a href="/articles.html#technology" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Technology</a></li>
           <li><a href="/articles.html#digital-tools" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Digital Tools</a></li>
-          <li><a href="/articles.html#scam-alert" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Online Safety</a></li>
-          <li><a href="/articles.html#hacking-tools" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Hacking Tools</a></li>
-          <li><a href="/articles.html#scam-alert" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Scam Alert</a></li>
+          <li><a href="/articles.html#cybersecurity" class="text-gray-300 hover:text-white focus-visible:text-white transition-colors">Cybersecurity</a></li>
         </ul>
       </nav>
       <div>
@@ -2026,7 +2024,9 @@ function filterByCategory() {
     
     const filtered = articles.filter(article => {
         const categorySlug = createSlug(article.category);
-        if (hash === "online-safety") return categorySlug === "online-safety" || categorySlug === "scam-alert";
+        if (hash === "cybersecurity" || hash === "online-safety") {
+            return ["hacking-tools", "online-safety", "scam-alert"].includes(categorySlug);
+        }
         return categorySlug === hash;
     });
     
@@ -2051,10 +2051,8 @@ function showSuggestions() {
         suggestionsContainer.innerHTML = `
             <div class="suggestion-item" onclick="setSearchQuery('technology')"><i class="fas fa-tag"></i>Technology</div>
             <div class="suggestion-item" onclick="setSearchQuery('ai technology')"><i class="fas fa-robot"></i>AI</div>
-            <div class="suggestion-item" onclick="setSearchQuery('hacking tools')"><i class="fas fa-lock"></i>Hacking</div>
+            <div class="suggestion-item" onclick="setSearchQuery('cybersecurity')"><i class="fas fa-shield-alt"></i>Cybersecurity</div>
             <div class="suggestion-item" onclick="setSearchQuery('digital tools')"><i class="fas fa-tools"></i>Digital</div>
-            <div class="suggestion-item" onclick="setSearchQuery('online safety')"><i class="fas fa-shield-alt"></i>Online Safety</div>
-            <div class="suggestion-item" onclick="setSearchQuery('scam alert')"><i class="fas fa-money-bill-wave"></i>Scam</div>
             <div class="suggestion-item" onclick="setSearchQuery('money making')"><i class="fas fa-money-bill-wave"></i>Money</div>
         `;
         suggestionsContainer.style.display = 'block';
