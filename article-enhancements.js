@@ -7,8 +7,8 @@ const css = document.createElement("style");
 css.textContent = `
 :root{scroll-padding-top:5.5rem}
 /* Responsive navigation for older article headers that only had inline links. */
-.yze-article-nav-row{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important}
-.yze-article-nav-toggle{display:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:8px 11px;font-size:1.15rem;line-height:1;cursor:pointer}
+.yze-article-nav-row{display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important}
+.yze-article-nav-toggle{display:none;margin-left:auto!important;flex:0 0 auto!important;align-self:center!important;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;padding:8px 11px;font-size:1.15rem;line-height:1;cursor:pointer}
 .yze-article-nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 @media(max-width:767px){
  .yze-article-nav-toggle{display:inline-flex;align-items:center;justify-content:center}
