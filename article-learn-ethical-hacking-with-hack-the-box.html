@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://yzeupdates.onrender.com/article-learn-ethical-hacking-with-hack-the-box.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Ethical Hacking with Hack The Box: A Beginner's Guide | YzeUpdates</title>
+<meta name="description" content="Discover how Hack The Box and HTB Academy teach ethical hacking, how to start with beginner labs, what Cubes are, what is free, and how to learn safely.">
+<meta name="keywords" content="Hack The Box, HTB Academy, ethical hacking for beginners, cybersecurity training, Starting Point, HTB Cubes, penetration testing labs, learn cybersecurity">
+<meta name="author" content="YzeUpdates">
+<meta name="article-priority" content="300">
+<meta property="og:title" content="Learn Ethical Hacking with Hack The Box: A Beginner's Guide | YzeUpdates">
+<meta property="og:description" content="A practical beginner's guide to Hack The Box, HTB Academy, Starting Point, free lessons, Cubes and safe hands-on cybersecurity learning.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yzeupdates.onrender.com/article-learn-ethical-hacking-with-hack-the-box.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Ethical Hacking with Hack The Box: A Beginner's Guide">
+<meta name="twitter:description" content="Understand HTB Labs, Academy, Starting Point, Cubes and how to begin learning cybersecurity safely.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://quge5.com/88/tag.min.js" data-zone="319989" async data-cfasync="false"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+<style>
+:root{--ink:#14243b;--muted:#64748b;--paper:#f3f7fb;--blue:#1769aa;--cyan:#27b7c7;--line:#dce6ef}
+*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 8% 0%,rgba(23,105,170,.12),transparent 34%),radial-gradient(ellipse at 95% 22%,rgba(39,183,199,.10),transparent 28%),#f3f7fb;color:#29384c}
+h1,h2,h3,.font-display{font-family:'Manrope',sans-serif}
+.site-article{background:#fff;border:1px solid var(--line);border-radius:1.5rem;overflow:hidden;box-shadow:0 24px 75px rgba(25,45,70,.09)}
+.site-hero{width:100%;height:245px;object-fit:cover;display:block}@media(min-width:640px){.site-hero{height:380px}}@media(min-width:900px){.site-hero{height:440px}}
+.article-copy{color:#4c5b70;line-height:1.9;font-size:1.02rem}.article-copy p{margin:0 0 1.1rem}
+.article-copy h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:850;line-height:1.3;color:#1d3047;margin:2.7rem 0 1rem;padding-left:1rem;border-left:4px solid var(--blue)}
+.article-copy h3{font-size:1.15rem;font-weight:850;color:#1769aa;margin:1.5rem 0 .65rem}
+.article-copy a:not(.tool-cta){color:#1769aa;text-decoration:underline;text-underline-offset:3px}
+.topic-pill{display:inline-flex;align-items:center;border-radius:999px;padding:.4rem .85rem;background:#e8f4ff;color:#155b91;border:1px solid #cce6fa;font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.info-panel,.warning-panel,.safe-panel{border-radius:1rem;padding:1.1rem 1.25rem;margin:1.5rem 0}
+.info-panel{background:#eaf5ff;border-left:4px solid var(--blue)}.warning-panel{background:#fff5e9;border-left:4px solid #e49b43}.safe-panel{background:#eafaf7;border-left:4px solid #22a995}
+.concept-card{height:100%;padding:1.2rem;border:1px solid #e1eaf2;border-radius:1.1rem;background:linear-gradient(145deg,#fff,#f4f9fd)}
+.concept-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.9rem;background:#e8f4ff;color:#1769aa;font-size:1.2rem;margin-bottom:.85rem}
+.tool-cta{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;background:#1769aa;color:#fff!important;text-decoration:none!important;padding:.85rem 1.15rem;border-radius:999px;font-weight:850;margin:.25rem .25rem .25rem 0}
+.article-copy .table{font-size:.94rem}.article-copy .table th{color:#253b53}
+@media(max-width:640px){.site-article{border-radius:1rem}.article-copy{font-size:1rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://yzeupdates.onrender.com/article-learn-ethical-hacking-with-hack-the-box.html"},"headline":"Learn Ethical Hacking with Hack The Box: A Beginner's Guide","description":"Discover how Hack The Box and HTB Academy teach ethical hacking, how to start with beginner labs, what Cubes are, what is free, and how to learn safely.","image":"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80","author":{"@type":"Organization","name":"YzeUpdates"},"publisher":{"@type":"Organization","name":"YzeUpdates"},"datePublished":"2026-12-11"}
+</script>
+</head>
+<body>
+<nav class="bg-slate-950 shadow-lg sticky top-0 z-50">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+  <a href="/" class="text-2xl font-extrabold text-white"><span class="text-sky-400">Yze</span>Updates</a>
+  <div class="flex items-center gap-x-5 gap-y-2 text-sm font-semibold">
+   <a href="/" class="text-slate-200 hover:text-sky-300">Home</a><a href="/articles.html" class="text-slate-200 hover:text-sky-300">Articles</a><a href="/contact.html" class="text-slate-200 hover:text-sky-300">Contact</a><a href="/about.html" class="text-slate-200 hover:text-sky-300">About</a>
+  </div>
+ </div>
+</nav>
+<main class="py-8 sm:py-12">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="Breadcrumb"><a href="/" class="hover:text-slate-900">Home</a><span>›</span><a href="/articles.html">Articles</a><span>›</span><a href="/articles.html#technology">Technology</a><span>›</span><span class="text-slate-800">Learn ethical hacking with Hack The Box</span></nav>
+<article class="site-article mb-8">
+<img class="site-hero" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80" alt="Digital cybersecurity imagery representing ethical hacking and computer security training" fetchpriority="high">
+<div class="p-6 sm:p-9 md:p-10">
+<header class="pb-7 mb-8 border-b border-slate-200">
+<div class="flex flex-wrap items-center gap-2 mb-5"><span class="topic-pill">Technology</span><span class="text-xs font-bold uppercase tracking-widest text-slate-400">Beginner cybersecurity guide</span></div>
+<h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5 text-slate-900">Learn Ethical Hacking with Hack The Box: A Beginner's Guide</h1>
+<p class="text-lg sm:text-xl leading-relaxed mb-6 text-slate-600">You do not need to attack random websites to learn how hackers think. Hack The Box gives you legal practice environments, while HTB Academy teaches the knowledge behind the techniques. Here is how the two work, where a beginner should start, and what the free Cubes are really for.</p>
+<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500"><span><i class="far fa-user mr-2"></i>By YzeUpdates</span><span><i class="far fa-calendar mr-2"></i>11/12/2026</span><span><i class="far fa-clock mr-2"></i>9–11 min read</span></div>
+</header>
+<div class="article-copy">
+<p class="text-xl text-slate-800 leading-relaxed">If you have ever watched a cybersecurity video and wondered how people discover weaknesses in websites, investigate networks or test whether a system can be broken into, you have probably realised that there is a lot more to hacking than typing a few mysterious commands into a terminal.</p>
+<p>Ethical hacking is a skill. It combines networking, operating systems, web technologies, problem-solving and careful testing. The good news is that you can begin learning these skills without targeting a real company's website or risking somebody else's data.</p>
+<p>One platform that makes this kind of learning practical is <strong>Hack The Box (HTB)</strong>. It provides deliberately designed cybersecurity challenges and training environments. Instead of giving you permission to experiment on random websites, it gives you targets that are created for practice.</p>
+<div class="info-panel"><strong>The big idea:</strong> Hack The Box Labs is where you practise on authorised machines and challenges. HTB Academy is where you learn the concepts through lessons and exercises. They work together, but they are not exactly the same product.</div>
+
+<h2>What exactly is Hack The Box?</h2>
+<p>Hack The Box is a cybersecurity training platform built around hands-on learning. It is used by people who are curious about cybersecurity, students preparing for technical roles, and professionals who want to improve their practical skills.</p>
+<p>On the Labs side, you will find machines and challenges designed to simulate parts of real computer systems. A machine may expose services on a network, run a web application, or contain clues that help you understand how a security weakness could be discovered. Your job is to investigate the environment and solve the challenge within the rules provided by the platform.</p>
+<p>Some challenges are beginner-friendly, while others require more experience. That is why choosing the right starting point matters. If you are completely new, jumping straight into a difficult machine can feel like being asked to solve a puzzle before anyone has explained how the pieces work.</p>
+
+<h2>HTB Labs and HTB Academy: what is the difference?</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-laptop-code"></i></div><h3 class="!mt-0">Hack The Box Labs</h3><p class="!mb-0 text-sm">A practical environment for working through machines, challenges and guided exercises. You apply what you know by investigating systems that HTB has made available for training.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-graduation-cap"></i></div><h3 class="!mt-0">HTB Academy</h3><p class="!mb-0 text-sm">A structured learning platform with lessons, explanations, questions and hands-on exercises. It helps you understand the foundations before and while you practise.</p></div>
+</div>
+<p>Think of Academy as the classroom and Labs as the practical workshop. In a classroom, you learn what a network port is, how Linux permissions work or why a web application might be vulnerable. In a lab, you use that knowledge to examine a controlled target and work out what is happening.</p>
+<p>The video mentions both <strong>Starting Point</strong> and the <strong>Academy Library</strong>. They are two useful places to begin, but they serve different purposes.</p>
+
+<h2>What is Starting Point, and why should beginners use it?</h2>
+<p>Starting Point is a beginner-focused section of HTB Labs. It introduces the style of problem-solving used on the platform without expecting you to already be an experienced penetration tester.</p>
+<p>When you open a Starting Point machine, the platform provides a target in its own training environment. Depending on the exercise, you may be given an IP address for the machine. An IP address is a numerical network address that identifies a device or service on a network. In this case, it points to the practice target assigned by HTB—not a random website you have discovered on the internet.</p>
+<p>Your task is to work through the challenge and understand what the target is exposing. The beginner machines are arranged to help you build confidence, and guided material is available to explain the process when you get stuck.</p>
+<h3>How to begin with Starting Point</h3>
+<ol class="list-decimal pl-6 space-y-3 mb-6">
+<li><strong>Create an account.</strong> Visit the official Hack The Box platform and register or sign in.</li>
+<li><strong>Open Starting Point.</strong> From the Labs area, choose the beginner Starting Point section rather than selecting an advanced machine at random.</li>
+<li><strong>Read the machine information.</strong> Check the task description, difficulty and any instructions before you start.</li>
+<li><strong>Connect using an approved method.</strong> Follow HTB's current connection instructions. The platform may provide a VPN connection option or an in-browser environment such as Pwnbox, depending on the activity and your account access.</li>
+<li><strong>Work through the guided steps.</strong> Take notes, understand why each step matters and use the official hints or walkthrough material when available.</li>
+<li><strong>Review what you learned.</strong> Do not focus only on completing the machine. Make sure you understand the networking, Linux or web concepts behind the solution.</li>
+</ol>
+<div class="warning-panel"><strong>Important:</strong> The IP address provided for a lab is part of an authorised training environment. Do not take techniques from a walkthrough and try them against a school network, company website, neighbour's Wi-Fi or another system without explicit permission. Practise only on targets that you own or are clearly authorised to test.</div>
+<p class="my-5"><a class="tool-cta" href="https://app.hackthebox.com/starting-point" target="_blank" rel="noopener noreferrer">Explore HTB Starting Point <span aria-hidden="true">↗</span></a></p>
+
+<h2>What is HTB Academy's Library?</h2>
+<p>Academy is especially useful if you are starting from zero or want a more organised learning path. Its Library contains training modules covering the building blocks of cybersecurity and more specialised subjects.</p>
+<p>You will find topics such as information security, networking, Linux and Windows fundamentals, web applications, penetration-testing methodology, password security, SQL injection, reconnaissance and open-source intelligence (OSINT). The exact catalogue can change as HTB updates its courses.</p>
+<p>For example, imagine you want to understand SQL injection. Rather than trying random inputs on a live website, you can study how an application handles database queries, learn what makes a query unsafe, and complete exercises in the Academy environment. The same principle applies to password auditing and other sensitive subjects: learn the concepts and practise only inside the authorised exercises.</p>
+<h3>How to find beginner lessons</h3>
+<ol class="list-decimal pl-6 space-y-3 mb-6">
+<li>Open HTB Academy and create an account or sign in.</li>
+<li>Go to the Library and look for introductory or fundamental modules.</li>
+<li>Start with the basics: information security, networking, Linux, Windows and web applications.</li>
+<li>Read each lesson and complete its questions or interactive exercises instead of skipping straight to advanced topics.</li>
+<li>Use the module's difficulty and prerequisites to decide what to study next.</li>
+</ol>
+<p>HTB's beginner learning guidance currently highlights more than 50 free foundational modules, including introductory information security, network foundations, Linux fundamentals, Windows fundamentals and introduction to web applications. That makes Academy a sensible place to build a foundation before spending credits on more advanced content.</p>
+<p class="my-5"><a class="tool-cta" href="https://academy.hackthebox.com/" target="_blank" rel="noopener noreferrer">Open HTB Academy <span aria-hidden="true">↗</span></a></p>
+
+<h2>What are Cubes, and how do they work?</h2>
+<p>The video also talks about something called <strong>Cubes</strong>. Cubes are HTB Academy's virtual learning credits. They are not cryptocurrency, cash or money you can withdraw. They are used to unlock eligible Academy modules when you are using the cube-based learning option.</p>
+<p>HTB's current beginner information says that new Academy accounts receive <strong>200 Cubes</strong>. These credits can help you unlock additional modules beyond the free Tier 0 content. The 200 Cubes are learning credits, not a cash reward, and they do not mean that every course on the platform becomes free.</p>
+<div class="info-panel"><strong>There are two kinds of access to understand:</strong> Tier 0 Academy modules are free to start and do not require Cubes. Other cube-based modules have a stated credit cost. Subscription plans may provide access according to their tier instead of requiring you to unlock every module individually.</div>
+<h3>Why does Academy give some Cubes back?</h3>
+<p>On eligible cube-based modules, you spend Cubes to unlock the material and can earn some Cubes back as you complete the module. The amount depends on the module's tier. It is a reward that reduces the effective credit cost, not a promise that you will receive every Cube back.</p>
+<div class="overflow-x-auto my-6">
+<table class="table table-bordered align-middle">
+<thead class="table-light"><tr><th>Module tier</th><th>Unlock cost</th><th>Completion reward</th></tr></thead>
+<tbody>
+<tr><td><strong>Tier 0</strong></td><td>0 Cubes (free)</td><td>0 Cubes</td></tr>
+<tr><td><strong>Tier I</strong></td><td>50 Cubes</td><td>10 Cubes</td></tr>
+<tr><td><strong>Tier II</strong></td><td>100 Cubes</td><td>20 Cubes</td></tr>
+<tr><td><strong>Tier III</strong></td><td>500 Cubes</td><td>100 Cubes</td></tr>
+<tr><td><strong>Tier IV</strong></td><td>1,000 Cubes</td><td>200 Cubes</td></tr>
+</tbody>
+</table>
+<p class="text-sm text-slate-500">These are the published cube unlock and reward amounts in HTB Academy's current help documentation. Check the module page before enrolling, because access models and platform offerings can change.</p>
+</div>
+<p>Here is a simple example. If a Tier I module costs 50 Cubes and awards 10 Cubes for completion, you spend 50 to unlock it and can earn 10 back by completing it. The effective cost after the reward is 40 Cubes. A Tier II module costs more, so it is worth checking the tier and your balance before you enrol.</p>
+<p>One more detail: HTB has changed parts of its subscription model. A subscription can offer access to a range of modules without spending Cubes on each one. That is different from the pay-as-you-go Cube system. Read the plan details carefully so you understand what you are paying for and whether the access is monthly or annual.</p>
+
+<h2>Is Hack The Box really free?</h2>
+<p>Yes, you can begin without paying, but it is more accurate to say that HTB offers free learning and practice alongside paid options. Academy has free Tier 0 modules, and new accounts currently receive 200 Cubes for eligible additional Academy content. Some Labs activities and platform features may also have access limits depending on the account type.</p>
+<p>Free access is enough to explore the platform, learn fundamentals and decide whether cybersecurity interests you. You do not need to buy a subscription on your first day. In fact, it is sensible to use the free lessons first, understand the learning style and identify what you actually want to study before paying.</p>
+<p>Also remember that the 200 Cubes mentioned here are specifically associated with HTB Academy. Do not assume they are a general wallet balance that can be spent across every Hack The Box product.</p>
+
+<h2>Is there really a 10% subscription discount?</h2>
+<p>There is an official promotion matching the offer mentioned in the video. As of the date of this article, Hack The Box has advertised <strong>10% off HTB Academy Silver Annual and Gold Annual subscriptions</strong> using the code <strong>ACAD10OFF2026</strong>.</p>
+<p>The published offer says it is valid until <strong>31 December 2026 at 20:00 UTC</strong>. It applies to the Silver Annual and Gold Annual plans—not automatically to every plan, monthly subscription or standalone Cube purchase. The offer may be available for longer to certain users, but you should check the official checkout page to confirm eligibility before paying.</p>
+<div class="safe-panel"><strong>Before you subscribe:</strong> Compare the plan's access level, annual commitment, included certification vouchers and renewal terms. A discount does not automatically make a subscription the right choice for every learner. If you are just starting, use the free modules first.</div>
+<p class="my-5"><a class="tool-cta" href="https://academy.hackthebox.com/news/get-10-off-htb-academy-silver-and-gold-annual-subscriptions" target="_blank" rel="noopener noreferrer">Check the official 10% offer <span aria-hidden="true">↗</span></a></p>
+
+<h2>A beginner learning path that makes sense</h2>
+<p>If all these topics sound like too much, do not try to learn everything at once. A simple order can make the journey easier:</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-network-wired"></i></div><h3 class="!mt-0">1. Learn networking</h3><p class="!mb-0 text-sm">Understand IP addresses, ports, DNS, HTTP and how devices communicate. These ideas appear throughout cybersecurity.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-brands fa-linux"></i></div><h3 class="!mt-0">2. Learn Linux basics</h3><p class="!mb-0 text-sm">Practise navigating folders, managing files, understanding permissions and using the command line.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-globe"></i></div><h3 class="!mt-0">3. Understand web applications</h3><p class="!mb-0 text-sm">Learn how browsers, servers, requests, responses, forms and databases fit together.</p></div>
+<div class="concept-card"><div class="concept-icon"><i class="fa-solid fa-shield-halved"></i></div><h3 class="!mt-0">4. Practise in beginner labs</h3><p class="!mb-0 text-sm">Use Starting Point and guided Academy exercises to apply the fundamentals in a controlled environment.</p></div>
+</div>
+<p>After that, explore subjects such as web security, defensive monitoring, digital forensics or penetration testing. You may discover that you enjoy defending systems just as much as testing them. Cybersecurity is a broad field, and ethical hacking is only one part of it.</p>
+
+<h2>What should you have before you start?</h2>
+<p>You do not need an expensive computer setup or years of experience to begin learning the fundamentals. A reasonably modern computer and a stable internet connection make hands-on labs easier, but Academy's reading and theory sections are a useful place to start if you are still learning the basics.</p>
+<p>Be patient with yourself. You may see unfamiliar words, spend time troubleshooting a connection or fail to solve a machine on your first attempt. That is normal. The point of a training platform is to give you room to make mistakes, understand them and improve without putting real systems at risk.</p>
+<p>Keep notes as you learn. Write down what a command is meant to do, what a network service is, why a particular security issue matters and how the recommended fix works. Understanding the reason behind a technique is far more valuable than copying a sequence of commands without knowing what they mean.</p>
+
+<h2>Final thoughts: learn the skill, respect the boundaries</h2>
+<p>The video makes Hack The Box look exciting because it turns cybersecurity into something you can explore rather than just read about. That is the platform's real value: it gives learners a structured way to study security concepts and practise them on systems designed for training.</p>
+<p>If you are a beginner, start with HTB Academy's free fundamentals and then explore Starting Point when you are ready to work through practical challenges. Understand how Cubes work before spending them, and do not rush into a paid plan just because a promotion is available.</p>
+<p>Most importantly, remember what makes hacking ethical: permission. A lab IP address supplied by HTB is an authorised target for that exercise. A public website, company server or someone else's device is not automatically fair game. Build your skills in the right environment, and you can learn a great deal without putting other people at risk.</p>
+
+<h2>Sources and further reading</h2>
+<ul class="list-disc pl-6 space-y-2 mb-6">
+<li><a href="https://www.hackthebox.com/hacker/htb-for-beginners" target="_blank" rel="noopener noreferrer">Hack The Box: Beginner learning guide</a> — explains free foundational modules and the 200-Cube new-account offer.</li>
+<li><a href="https://academy.hackthebox.com/faq" target="_blank" rel="noopener noreferrer">HTB Academy FAQ</a> — explains Academy, free modules, Cubes and completion rewards.</li>
+<li><a href="https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy" target="_blank" rel="noopener noreferrer">HTB Help Center: Introduction to Academy</a> — details module tiers, Cube costs and rewards.</li>
+<li><a href="https://academy.hackthebox.com/news/get-10-off-htb-academy-silver-and-gold-annual-subscriptions" target="_blank" rel="noopener noreferrer">HTB Academy: 10% annual subscription offer</a> — official promotion details and expiry.</li>
+</ul>
+</div>
+</div>
+</article>
+<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-8" aria-labelledby="comments-heading">
+<h2 id="comments-heading" class="font-display text-2xl font-extrabold text-slate-900 mb-2">Join the conversation</h2>
+<p class="text-slate-600 mb-6">Have you tried a cybersecurity learning platform, or are you just getting started? Share your experience or ask a question. Do not post passwords, private account details or information about systems you do not own.</p>
+<form id="comment-form" class="mb-8" onsubmit="handleYzeComment(event)">
+<label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-name">Your name</label><input id="comment-name" name="name" maxlength="60" required class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Enter your name">
+<label class="block text-sm font-semibold text-slate-700 mb-2" for="comment-text">Your comment</label><textarea id="comment-text" name="comment" maxlength="1500" required rows="4" class="w-full px-3 py-3 border border-slate-300 rounded-lg mb-4" placeholder="Write your comment..."></textarea>
+<button type="submit" class="bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-900">Post comment</button><p id="comment-status" class="text-sm mt-3" aria-live="polite"></p>
+</form>
+<div id="comments-list" class="space-y-4" aria-live="polite"><p class="text-slate-500">Loading comments...</p></div>
+</section>
+</div>
+</main>
+<script>
+const yzeFirebaseConfig={apiKey:"AIzaSyB4TTREoQLxpPOJ6V45oFH8BoPso27dQ0I",authDomain:"comment-4e9fa.firebaseapp.com",databaseURL:"https://comment-4e9fa-default-rtdb.firebaseio.com",projectId:"comment-4e9fa",storageBucket:"comment-4e9fa.appspot.com",messagingSenderId:"831081959449",appId:"1:831081959449:web:22f657b7dc6025cb301a88"};
+let yzeCommentsRef;
+try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(yzeFirebaseConfig);yzeCommentsRef=firebase.database(app).ref("learn-ethical-hacking-hack-the-box-comments");yzeCommentsRef.on("value",function(snapshot){const list=document.getElementById("comments-list");if(!list)return;list.replaceChildren();if(!snapshot.exists()){const empty=document.createElement("p");empty.className="text-slate-500";empty.textContent="No comments yet. Be the first to share your thoughts.";list.appendChild(empty);return;}const items=[];snapshot.forEach(function(child){items.push(child.val());});items.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));items.forEach(function(item){const card=document.createElement("div");card.className="border-b border-slate-200 pb-4";const name=document.createElement("p");name.className="font-semibold text-slate-800";name.textContent=item.name||"Reader";const body=document.createElement("p");body.className="text-slate-700 mt-2 whitespace-pre-wrap";body.textContent=item.comment||"";const date=document.createElement("p");date.className="text-sm text-slate-500 mt-2";date.textContent=item.timestamp?new Date(item.timestamp).toLocaleString():"";card.append(name,body,date);list.appendChild(card);});});}catch(error){console.error(error);const list=document.getElementById("comments-list");if(list)list.textContent="Comments are temporarily unavailable.";}
+function handleYzeComment(event){event.preventDefault();const form=event.target;const name=form.elements.name.value.trim();const comment=form.elements.comment.value.trim();const status=document.getElementById("comment-status");if(!name||!comment)return;if(!yzeCommentsRef){status.textContent="Comments are temporarily unavailable.";return;}status.textContent="Posting...";yzeCommentsRef.push({name,comment,timestamp:Date.now()}).then(function(){form.reset();status.textContent="Your comment has been posted.";}).catch(function(){status.textContent="Your comment could not be posted. Please try again.";});}
+</script>
+<script src="/article-enhancements.js" defer></script>
+<script src="/article-ratings.js" defer></script>
+<footer class="bg-gray-950 text-white py-12 sm:py-14" aria-label="Site footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9 lg:gap-10">
+      <div><a href="/" class="inline-block text-xl font-bold tracking-tight font-inter mb-4" aria-label="YzeUpdates home"><span class="text-blue-400">Yze</span>Updates</a><p class="text-gray-300 leading-7 font-roboto max-w-sm">Practical technology guides, AI insights, digital tools, online safety advice, and useful resources for navigating the digital world.</p></div>
+      <nav aria-label="Quick links"><h2 class="text-base font-semibold mb-4">Quick Links</h2><ul class="space-y-3"><li><a href="/" class="text-gray-300 hover:text-white">Home</a></li><li><a href="/articles.html" class="text-gray-300 hover:text-white">Articles</a></li><li><a href="/about.html" class="text-gray-300 hover:text-white">About</a></li><li><a href="/contact.html" class="text-gray-300 hover:text-white">Contact</a></li><li><a href="/privacy.html" class="text-gray-300 hover:text-white">Privacy Policy</a></li></ul></nav>
+      <nav aria-label="Article categories"><h2 class="text-base font-semibold mb-4">Explore Topics</h2><ul class="space-y-3"><li><a href="/articles.html#money-making" class="text-gray-300 hover:text-white">Money Making</a></li><li><a href="/articles.html#ai-technology" class="text-gray-300 hover:text-white">AI &amp; Technology</a></li><li><a href="/articles.html#technology" class="text-gray-300 hover:text-white">Technology</a></li><li><a href="/articles.html#digital-tools" class="text-gray-300 hover:text-white">Digital Tools</a></li><li><a href="/articles.html#scam-alert" class="text-gray-300 hover:text-white">Scam Alert</a></li></ul></nav>
+      <div><h2 class="text-base font-semibold mb-4">Follow YzeUpdates</h2><p class="text-gray-300 leading-6 mb-4">Follow our channels for new guides and updates.</p><div class="flex items-center gap-4"><a href="https://x.com/oisreal80231?s=21" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on X" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-x-twitter"></i></a><a href="https://www.facebook.com/share/1Fc4CNucQ8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Facebook" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-facebook-f"></i></a><a href="https://youtube.com/@yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on YouTube" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-youtube"></i></a><a href="https://www.instagram.com/yzeupdates" target="_blank" rel="noopener noreferrer" aria-label="YzeUpdates on Instagram" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-instagram"></i></a></div></div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center"><p class="text-gray-300 text-sm font-roboto">&copy; <span id="yze-footer-year">2026</span> YzeUpdates. All rights reserved.</p></div>
+  </div>
+  <script>(function(){var year=document.getElementById('yze-footer-year');if(year)year.textContent=new Date().getFullYear();})();</script>
+</footer>
+</body>
+</html>
