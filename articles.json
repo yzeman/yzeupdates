@@ -25,7 +25,7 @@
   },
   {
     "title": "Session Hijacking Explained: How Stolen Login Sessions Can Get Around 2FA",
-    "excerpt": "A simple guide to session hijacking, session cookies, the limits of 2FA, and practical ways to secure your accounts.",
+    "excerpt": "Learn what session hijacking is, how stolen session cookies can let criminals impersonate logged-in users, why 2FA may not stop it, and how to protect your.",
     "category": "Scam Alert",
     "categoryClass": "bg-gradient-to-r from-red-600 to-rose-600",
     "keywords": "session hijacking, session cookie theft, two-factor authentication, 2FA, account security, phishing, cybersecurity, browser cookies",
