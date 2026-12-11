@@ -6,6 +6,17 @@ const sharedFooter = "<footer class=\"bg-gray-950 text-white py-12 sm:py-14\" ar
 
 const files = fs.readdirSync(root).filter((name) => /^article-.*\.html$/i.test(name));
 
+// Use each article file's last meaningful Git change as a tie-breaker when several posts share the same calendar date.
+const { execFileSync } = require("node:child_process");
+const articleUpdatedAt = new Map(files.map((file) => {
+  try {
+    const timestamp = Number(execFileSync("git", ["log", "-1", "--format=%ct", "--", file], { encoding: "utf8" }).trim());
+    return [file, timestamp || 0];
+  } catch {
+    return [file, 0];
+  }
+}));
+
 function decodeHtml(value = "") {
   return value.replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<")
@@ -108,7 +119,7 @@ articles.sort((a, b) => {
     const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     return match ? new Date(+match[3], +match[2] - 1, +match[1]).getTime() : 0;
   };
-  return parseDate(b.date) - parseDate(a.date) || (b.priority || 0) - (a.priority || 0) || a.title.localeCompare(b.title);
+  return parseDate(b.date) - parseDate(a.date) || (articleUpdatedAt.get(b.url) || 0) - (articleUpdatedAt.get(a.url) || 0) || (b.priority || 0) - (a.priority || 0) || a.title.localeCompare(b.title);
 });
 fs.writeFileSync(path.join(root, "articles.json"), JSON.stringify(articles, null, 2) + "\n");
 console.log("Generated articles.json with " + articles.length + " article pages.");
