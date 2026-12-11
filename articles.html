@@ -2026,7 +2026,7 @@ function filterByCategory() {
     const filtered = articles.filter(article => {
         const categorySlug = createSlug(article.category);
         if (hash === "cybersecurity" || hash === "online-safety") {
-            return ["hacking-tools", "online-safety", "scam-alert"].includes(categorySlug);
+            return ["cybersecurity", "hacking-tools", "online-safety", "scam-alert"].includes(categorySlug);
         }
         return categorySlug === hash;
     });
